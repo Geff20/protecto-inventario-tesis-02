@@ -1,0 +1,87 @@
+package com.cbx.inventario.Helpers;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.BatteryManager;
+import android.os.Build;
+
+import androidx.appcompat.widget.Toolbar;
+
+public class Helpers {
+
+
+    public static boolean setTitleToolbarTop(Context context, Toolbar toolbar, String title) {
+        toolbar.setTitle(title);
+        toolbar.setSubtitle("Batería " + getStateBattery(context) + " %");
+        return true;
+    }
+
+    public static String getConnectivityStatusString(Context context) {
+        String status = null;
+        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        if (activeNetwork != null) {
+            if (activeNetwork.getType() == ConnectivityManager.TYPE_WIFI) {
+                status = "Wi-Fi habilitado";
+                return status;
+            } else if (activeNetwork.getType() == ConnectivityManager.TYPE_MOBILE) {
+                status = "Datos móviles habilitados";
+                return status;
+            }
+        } else {
+            status = "No hay internet disponible";
+            return status;
+        }
+        return status;
+    }
+
+    public static boolean validateInternetConnection(Context context) {
+
+        boolean connected = false;
+        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        if (activeNetwork != null) {
+            connected = true;
+        }
+        return connected;
+    }
+
+    public static int getStateBattery(Context context) {
+
+        int percentage = 0;
+        if (Build.VERSION.SDK_INT >= 21) {
+            BatteryManager bm = (BatteryManager) context.getSystemService(context.BATTERY_SERVICE);
+            percentage = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+        } else {
+            IntentFilter iFilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+            Intent batteryStatus = context.registerReceiver(null, iFilter);
+
+            int level = batteryStatus != null ? batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) : -1;
+            int scale = batteryStatus != null ? batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, -1) : -1;
+
+            double batteryPct = level / (double) scale;
+
+            percentage = (int) (batteryPct * 100);
+        }
+
+        return percentage;
+    }
+
+    public static boolean validateEmail(String email) {
+        Boolean valid = false;
+        String Expn =
+                "^(([\\w-]+\\.)+[\\w-]+|([a-zA-Z]{1}|[\\w-]{2,}))@"
+                        + "((([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\.([0-1]?"
+                        + "[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\."
+                        + "([0-1]?[0-9]{1,2}|25[0-5]|2[0-4][0-9])\\.([0-1]?"
+                        + "[0-9]{1,2}|25[0-5]|2[0-4][0-9])){1}|"
+                        + "([a-zA-Z]+[\\w-]+\\.)+[a-zA-Z]{2,4})$";
+        if (email.matches(Expn) && email.length() > 0) {
+            valid = true;
+        }
+        return valid;
+    }
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menuUtilitarioToolbar"
+        app:showAsAction="ifRoom|withText"
+        android:icon="@drawable/ic_note_add_white_24dp"
+        android:title="Utilitario">
+    </item>
+
+    <item
+        android:id="@+id/menuAlmacenToolbar"
+        app:showAsAction="ifRoom|withText"
+        android:icon="@drawable/ic_kitchen_white_24dp"
+        android:title="Almacen">
+    </item>
+
+
+    <group android:id="@+id/appGroup">
+        <item
+            android:title="Inventario"
+            android:id="@+id/menuInventory">
+        </item>
+
+        <item
+            android:title="Almacen"
+            android:id="@+id/menuAlmacenBottomBar">
+        </item>
+
+        <item
+            android:id="@+id/menuConsultaResumida"
+            android:title="Consulta Resumida">
+        </item>
+
+        <item
+            android:id="@+id/menuConsultaDetallada"
+            android:title="Consulta detallada">
+        </item>
+
+        <item
+            android:id="@+id/menuUtilitario"
+            android:title="Utilitarios">
+        </item>
+
+        <item
+            android:id="@+id/menuGenerarArchivo"
+            android:title="Generar Archivo">
+        </item>
+    </group>
+
+    <group android:id="@+id/userGroup">
+        <item
+            android:id="@+id/menuCerrarSesion"
+            android:title="Salir">
+        </item>
+    </group>
+</menu>

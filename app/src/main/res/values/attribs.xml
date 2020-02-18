@@ -1,0 +1,5 @@
+<resources>
+    <item name="input_height" type="dimen">35dp</item>
+    <item name="buttonCornerRadius" type="dimen">5dp</item>
+    <item name="marginLayout" type="dimen">6dp</item>
+</resources>

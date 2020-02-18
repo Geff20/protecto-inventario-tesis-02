@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="almacen_array">
+        <item >Al1</item>
+        <item>Al2</item>
+        <item>Al3</item>
+    </string-array>
+</resources>
