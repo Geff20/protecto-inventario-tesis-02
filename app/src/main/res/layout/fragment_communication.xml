@@ -66,7 +66,7 @@
                         android:layout_weight="1"
                         android:layout_marginLeft="2dp"
                         app:cornerRadius="@dimen/buttonCornerRadius"
-                        app:icon="@drawable/ic_save_white_24dp"
+                        app:icon="@drawable/ic_save_24px"
                         app:strokeColor="@color/colorPrimary" />
 
                 </LinearLayout>

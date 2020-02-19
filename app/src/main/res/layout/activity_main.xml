@@ -19,7 +19,7 @@
             android:paddingLeft="24dp"
             android:paddingRight="24dp">
 
-            <!--
+
             <ImageView
                 android:id="@+id/imageViewLogo"
                 android:layout_width="wrap_content"
@@ -27,17 +27,6 @@
                 android:layout_marginBottom="24dp"
                 android:src="@drawable/logo3"
                 android:layout_gravity="center_horizontal" />
-                -->
-
-            <EditText
-                android:id="@+id/loginEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ems="10"
-                android:hint="Correo"
-                android:inputType="textEmailAddress"
-                android:text="alvarez25leo@gmail.com" />
-
 
             <EditText
                 android:id="@+id/loginPassword"
@@ -45,8 +34,7 @@
                 android:layout_height="wrap_content"
                 android:ems="10"
                 android:hint="Contraseña"
-                android:inputType="textPassword"
-                tools:text="alvarez25leo@gmail.com" />
+                android:inputType="textPassword" />
 
             <Button
                 android:id="@+id/loginBtn"
@@ -59,13 +47,7 @@
                 android:background="@color/colorWhite"
                 android:textAlignment="center" />
 
-            <TextView android:id="@+id/link_signup"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:text="¿No tienes cuenta aún? Crea uno"
-                android:gravity="center"
-                android:textSize="16dip"/>
+
 
         </LinearLayout>
     </ScrollView>

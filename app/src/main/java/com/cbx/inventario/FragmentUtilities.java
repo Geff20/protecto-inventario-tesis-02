@@ -80,9 +80,9 @@ public class FragmentUtilities extends Fragment {
         viewPager.setAdapter(utilitiesCollectionPagerAdapter);
         TabLayout tabLayout = view.findViewById(R.id.tab_layout);
         tabLayout.setupWithViewPager(viewPager);
-        tabLayout.getTabAt(0).setIcon(R.drawable.ic_settings_white_24dp);
+        tabLayout.getTabAt(0).setIcon(R.drawable.ic_settings_24px);
         tabLayout.getTabAt(1).setIcon(R.drawable.ic_center_focus_strong_white_24dp);
-        tabLayout.getTabAt(2).setIcon(R.drawable.ic_screen_share_white_24dp);
+        tabLayout.getTabAt(2).setIcon(R.drawable.ic_screen_share_24px);
     }
 
 

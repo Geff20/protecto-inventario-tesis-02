@@ -60,11 +60,15 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAgregar"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content"
-                        android:text="Agregar"
+                        android:layout_marginRight="5dp"
+                        android:gravity="center"
                         app:cornerRadius="@dimen/buttonCornerRadius"
+                        app:icon="@drawable/ic_add_circle_white_24dp"
+                        app:iconGravity="textStart"
                         app:strokeColor="@color/colorPrimary" />
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -208,11 +212,15 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnGrabar"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
+                        android:layout_width="50dp"
                         android:layout_height="wrap_content"
-                        android:text="Buscar"
+                        android:layout_marginRight="5dp"
+                        android:gravity="center"
                         app:cornerRadius="@dimen/buttonCornerRadius"
+                        app:icon="@drawable/ic_search_white_24dp"
+                        app:iconGravity="textStart"
                         app:strokeColor="@color/colorPrimary" />
+
                 </LinearLayout>
 
                 <LinearLayout
