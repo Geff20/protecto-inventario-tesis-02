@@ -68,7 +68,6 @@ public class DashboardActivity extends AppCompatActivity implements
         floatingActionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
                 transaction.replace(R.id.fragmentMainContainer, fragmentInventory).commit();
                 Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Inventario");
@@ -80,6 +79,7 @@ public class DashboardActivity extends AppCompatActivity implements
             public void onClick(View v) {
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
                 transaction.replace(R.id.fragmentMainContainer, fragmentUtilities).commit();
+                //Helpers.enableButtonBack(toolbarTop);
                 Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Utilitarios");
             }
         });
@@ -125,11 +125,7 @@ public class DashboardActivity extends AppCompatActivity implements
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Generar archivo");
                         break;
                     case R.id.menuCerrarSesion:
-                        new MaterialAlertDialogBuilder(DashboardActivity.this, R.style.materialAlertCustom)
-                                .setTitle("Cerrar Sesión")
-                                .setMessage("¿Esta seguro de cerrar el sesión?")
-                                .setNegativeButton("Cancelar", null)
-                                .setPositiveButton("Cerrar sesión", null).show();
+                        Helpers.closeSessionApp(DashboardActivity.this);
                         break;
 
                     default:
@@ -183,5 +179,10 @@ public class DashboardActivity extends AppCompatActivity implements
         }
 
 
+    }
+
+    @Override
+    public void onBackPressed() {
+        Helpers.closeSessionApp(DashboardActivity.this);
     }
 }

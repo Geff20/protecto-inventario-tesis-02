@@ -2,21 +2,26 @@ package com.cbx.inventario;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import com.cbx.inventario.Config.app;
 import com.cbx.inventario.Helpers.Helpers;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 public class MainActivity extends AppCompatActivity { //eli
 
-    // usuario de prueba alvarez25leo@gmail.com     clave => alvarez25leo@gmail.com
-
-    EditText txtPassword;
+    TextInputLayout txtPassword;
+    TextView txtViewVersion;
     Button btnIngresar;
 
     @Override
@@ -24,13 +29,16 @@ public class MainActivity extends AppCompatActivity { //eli
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        txtPassword = (EditText) findViewById(R.id.loginPassword);
+        txtViewVersion = (TextView) findViewById(R.id.textVersionApp);
+        txtPassword = (TextInputLayout) findViewById(R.id.loginPassword);
         btnIngresar = (Button) findViewById(R.id.loginBtn);
+
+        txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String lvclave = txtPassword.getText().toString();
+                String lvclave = txtPassword.getEditText().getText().toString();
                 if (lvclave.equals("")) {
                     Toast.makeText(MainActivity.this, "Ingrese su clave", Toast.LENGTH_SHORT).show();
                     txtPassword.requestFocus();
@@ -43,13 +51,22 @@ public class MainActivity extends AppCompatActivity { //eli
     }
 
     public void authUser(String password) {
-        //btnIngresar.setEnabled(false);
         Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
-        intent.putExtra("userId", "id");
-        intent.putExtra("userName", "User demo");
-        intent.putExtra("userEmail", "email@gmail.com");
         startActivity(intent);
-        //authRequest(email, password);
+    }
+
+    @Override
+    public void onBackPressed() {
+        new MaterialAlertDialogBuilder(MainActivity.this, R.style.materialAlertCustom)
+                .setTitle("Cerrar aplicación")
+                .setMessage("¿Desea salir de la aplicación?")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Cerrar", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        MainActivity.this.finishAndRemoveTask();
+                    }
+                }).show();
     }
 
 }

@@ -18,7 +18,7 @@
             android:name=".DashboardActivity"
             android:theme="@style/AppThemeMaterial"
             android:windowSoftInputMode="adjustPan"/>
-        <activity android:name=".MainActivity">
+        <activity android:name=".MainActivity" android:theme="@style/AppThemeMaterial">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

@@ -1,14 +1,21 @@
 package com.cbx.inventario.Helpers;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
 import android.os.Build;
+import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
+
+import com.cbx.inventario.DashboardActivity;
+import com.cbx.inventario.MainActivity;
+import com.cbx.inventario.R;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class Helpers {
 
@@ -18,6 +25,28 @@ public class Helpers {
         toolbar.setSubtitle("Batería " + getStateBattery(context) + " %");
         return true;
     }
+
+    public static boolean enableButtonBack(Toolbar toolbar){
+        toolbar.setNavigationIcon(R.drawable.ic_arrow_back_white_24dp);
+        return true;
+    }
+
+    public  static  boolean closeSessionApp(Context context){
+        new MaterialAlertDialogBuilder(context, R.style.materialAlertCustom)
+                .setTitle("Cerrar Sesión")
+                .setMessage("¿Esta seguro de cerrar el sesión?")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Cerrar sesión", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Intent intent = new Intent(context, MainActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                        context.startActivity(intent);
+                    }
+                }).show();
+        return  true;
+    }
+
 
     public static String getConnectivityStatusString(Context context) {
         String status = null;
