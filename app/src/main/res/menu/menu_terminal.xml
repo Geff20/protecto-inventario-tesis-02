@@ -6,7 +6,11 @@
         android:id="@+id/menuNumberTerminal"
         app:showAsAction="ifRoom|withText"
         android:icon="@drawable/ic_phone_android_white_24dp"
-        android:title="1">
+        android:title="Terminal">
     </item>
+    <item android:id="@+id/menuAyudaTopBar"
+        app:showAsAction="ifRoom|withText"
+        android:icon="@drawable/ic_live_help_24px"
+        android:title="Ayuda"></item>
 
 </menu>

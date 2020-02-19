@@ -21,7 +21,9 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 public class DashboardActivity extends AppCompatActivity implements
         FragmentUtilities.OnFragmentInteractionListener,
         FragmentConsultDetailed.OnFragmentInteractionListener,
-        FragmentInventory.OnFragmentInteractionListener {
+        FragmentInventory.OnFragmentInteractionListener,
+        FragmentConsultSummary.OnFragmentInteractionListener,
+FragmentGenerateFile.OnFragmentInteractionListener{
 
     FloatingActionButton floatingActionButton;
     BottomAppBar bottomAppBar;
@@ -31,6 +33,7 @@ public class DashboardActivity extends AppCompatActivity implements
     FragmentConsultDetailed fragmentConsultDetailed;
     FragmentConsultSummary fragmentConsultSummary;
     FragmentUtilities fragmentUtilities;
+    FragmentGenerateFile fragmentGenerateFile;
 
 
     @Override
@@ -38,11 +41,13 @@ public class DashboardActivity extends AppCompatActivity implements
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
-        fragmentConsultDetailed = new FragmentConsultDetailed();
-        fragmentWarehouse = new FragmentWarehouse();
-        fragmentConsultSummary = new FragmentConsultSummary();
+
         fragmentInventory = new FragmentInventory();
+        fragmentWarehouse = new FragmentWarehouse();
+        fragmentConsultDetailed = new FragmentConsultDetailed();
+        fragmentConsultSummary = new FragmentConsultSummary();
         fragmentUtilities = new FragmentUtilities();
+        fragmentGenerateFile = new FragmentGenerateFile();
 
         Toolbar toolbarTop = (Toolbar) findViewById(R.id.toolbar);
 
@@ -88,10 +93,13 @@ public class DashboardActivity extends AppCompatActivity implements
                         transaction.replace(R.id.fragmentMainContainer, fragmentInventory);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Inventario");
                         break;
+                    case R.id.menuConsultaDetalladaToolbar:
+                        transaction.replace(R.id.fragmentMainContainer, fragmentConsultDetailed);
+                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Consulta detallada");
+                        break;
                     case R.id.menuAlmacenToolbar:
                         transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Registro de almacén");
-                        //intent = new Intent(getApplicationContext(), WarehouseActivity.class);
                         break;
                     case R.id.menuAlmacenBottomBar:
                         transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
@@ -101,8 +109,24 @@ public class DashboardActivity extends AppCompatActivity implements
                         transaction.replace(R.id.fragmentMainContainer, fragmentUtilities);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Utilitarios");
                         break;
+                    case R.id.menuConsultaDetallada:
+                        transaction.replace(R.id.fragmentMainContainer, fragmentConsultDetailed);
+                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Consulta detallada");
+                        break;
+                    case R.id.menuConsultaResumida:
+                        transaction.replace(R.id.fragmentMainContainer, fragmentConsultSummary);
+                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Consulta resumida");
+                        break;
+                    case R.id.menuGenerarArchivo:
+                        transaction.replace(R.id.fragmentMainContainer, fragmentGenerateFile);
+                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Generar archivo");
+                        break;
                     case R.id.menuCerrarSesion:
-                        new MaterialAlertDialogBuilder(DashboardActivity.this, R.style.materialAlertCustom).setTitle("Cerrar Sesión").setMessage("Esta seguro de cerrar el sesión.").setPositiveButton("OK", null).show();
+                        new MaterialAlertDialogBuilder(DashboardActivity.this, R.style.materialAlertCustom)
+                                .setTitle("Cerrar Sesión")
+                                .setMessage("Esta seguro de cerrar el sesión.")
+                                .setNegativeButton("Cancelar",null)
+                                .setPositiveButton("Cerrar sesión", null).show();
                         break;
 
                     default:
@@ -127,6 +151,7 @@ public class DashboardActivity extends AppCompatActivity implements
         getMenuInflater().inflate(R.menu.menu_terminal, menu);
         bottomAppBar.inflateMenu(R.menu.menu_main);
         MenuCompat.setGroupDividerEnabled(bottomAppBar.getMenu(), true);
+
         return true;
     }
 
@@ -137,7 +162,21 @@ public class DashboardActivity extends AppCompatActivity implements
             finish();
         }
 
-        return super.onOptionsItemSelected(item);
+        switch (item.getItemId()) {
+            case R.id.menuNumberTerminal:
+                new MaterialAlertDialogBuilder(DashboardActivity.this)
+                        .setTitle("Numero de terminal")
+                        .setMessage("Su numero de terminal es : 8")
+                        .setPositiveButton("Cerrar", /* listener = */ null).show();
+
+                return true;
+            case R.id.menuAyudaTopBar:
+                Toast.makeText(getApplicationContext(),"Ayuda", Toast.LENGTH_SHORT).show();
+                return true;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+
 
     }
 }

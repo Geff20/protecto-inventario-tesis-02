@@ -57,7 +57,8 @@
             app:itemIconTint="@color/colorIcons"
             app:itemTextColor="@color/colorPrimaryText"
             app:layout_scrollFlags="scroll|enterAlways"
-            app:navigationIcon="@drawable/ic_settings_24px" />
+            app:navigationIcon="@drawable/ic_settings_24px"
+            app:title="Utilitarios"/>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab"

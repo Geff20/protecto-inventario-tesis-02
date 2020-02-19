@@ -2,10 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/menuUtilitarioToolbar"
+        android:id="@+id/menuConsultaDetalladaToolbar"
         app:showAsAction="ifRoom|withText"
         android:icon="@drawable/ic_note_add_24px"
-        android:title="Utilitario">
+        android:title="Consulta detallada">
     </item>
 
     <item
@@ -29,22 +29,20 @@
 
         <item
             android:id="@+id/menuConsultaResumida"
-            android:title="Consulta Resumida">
+            android:title="Consulta resumida">
         </item>
 
         <item
             android:id="@+id/menuConsultaDetallada"
             android:title="Consulta detallada">
         </item>
-
+        <item
+            android:id="@+id/menuGenerarArchivo"
+            android:title="Generar archivo">
+        </item>
         <item
             android:id="@+id/menuUtilitario"
             android:title="Utilitarios">
-        </item>
-
-        <item
-            android:id="@+id/menuGenerarArchivo"
-            android:title="Generar Archivo">
         </item>
     </group>
 
