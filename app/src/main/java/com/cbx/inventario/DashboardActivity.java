@@ -23,10 +23,12 @@ public class DashboardActivity extends AppCompatActivity implements
         FragmentConsultDetailed.OnFragmentInteractionListener,
         FragmentInventory.OnFragmentInteractionListener,
         FragmentConsultSummary.OnFragmentInteractionListener,
-FragmentGenerateFile.OnFragmentInteractionListener{
+        FragmentGenerateFile.OnFragmentInteractionListener,
+        FragmentHelp.OnFragmentInteractionListener {
 
     FloatingActionButton floatingActionButton;
     BottomAppBar bottomAppBar;
+    Toolbar toolbarTop;
 
     FragmentInventory fragmentInventory;
     FragmentWarehouse fragmentWarehouse;
@@ -34,7 +36,7 @@ FragmentGenerateFile.OnFragmentInteractionListener{
     FragmentConsultSummary fragmentConsultSummary;
     FragmentUtilities fragmentUtilities;
     FragmentGenerateFile fragmentGenerateFile;
-
+    FragmentHelp fragmentHelp;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,8 +50,9 @@ FragmentGenerateFile.OnFragmentInteractionListener{
         fragmentConsultSummary = new FragmentConsultSummary();
         fragmentUtilities = new FragmentUtilities();
         fragmentGenerateFile = new FragmentGenerateFile();
+        fragmentHelp = new FragmentHelp();
 
-        Toolbar toolbarTop = (Toolbar) findViewById(R.id.toolbar);
+        toolbarTop = findViewById(R.id.toolbar);
 
         floatingActionButton = findViewById(R.id.fab);
         bottomAppBar = findViewById(R.id.bottomAppBar);
@@ -124,8 +127,8 @@ FragmentGenerateFile.OnFragmentInteractionListener{
                     case R.id.menuCerrarSesion:
                         new MaterialAlertDialogBuilder(DashboardActivity.this, R.style.materialAlertCustom)
                                 .setTitle("Cerrar Sesión")
-                                .setMessage("Esta seguro de cerrar el sesión.")
-                                .setNegativeButton("Cancelar",null)
+                                .setMessage("¿Esta seguro de cerrar el sesión?")
+                                .setNegativeButton("Cancelar", null)
                                 .setPositiveButton("Cerrar sesión", null).show();
                         break;
 
@@ -171,7 +174,9 @@ FragmentGenerateFile.OnFragmentInteractionListener{
 
                 return true;
             case R.id.menuAyudaTopBar:
-                Toast.makeText(getApplicationContext(),"Ayuda", Toast.LENGTH_SHORT).show();
+                FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+                transaction.replace(R.id.fragmentMainContainer, fragmentHelp).commit();
+                Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Ayuda");
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
