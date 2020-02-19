@@ -1,14 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".FragmentGenerateFile">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_margin="@dimen/marginLayout"
+        android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/ly_headerContent"
+                android:layout_width="match_parent"
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:textColor="@color/colorBlackText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Almacén"/>
+
+                <EditText
+                    android:layout_marginTop="5dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@drawable/edit_text_border"/>
+
+                <TextView
+                    android:textColor="@color/colorBlackText"
+                    android:layout_marginTop="5dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Campos opcionales"/>
+
+                <CheckBox
+                    android:id="@+id/checkBoxZSelectAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:text="Selecionar todas" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_contenedorBusquedaProducto"
+                android:layout_marginTop="5dp"
+                android:layout_below="@+id/ly_headerContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+
+                <CheckBox
+                android:id="@+id/checkBoxAlmacen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Almacén" />
+
+                <CheckBox
+                    android:id="@+id/checkBoxFecha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Fecha" />
+
+                <CheckBox
+                    android:id="@+id/checkBoxCampoAuxiliar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Campo.Aux" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_contendorDeChexboxm"
+                android:layout_below="@+id/ly_contenedorBusquedaProducto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <CheckBox
+                    android:id="@+id/checkBoxUbicacion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Ubicación" />
+
+                <CheckBox
+                    android:id="@+id/checkBoxIdTerminal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Id terminal" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_contenedorTipoDeArchivo"
+                android:layout_below="@+id/ly_contendorDeChexboxm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioGroup
+                    android:id="@+id/opcionesTipoArchivo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" >
+
+                    <TextView
+                        android:textColor="@color/colorBlackText"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Campos opcionales"/>
+
+                    <RadioButton
+                        android:id="@+id/radioTypeFileTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="16dp"
+                        android:text="Texto (delimitado po ; ) (*.txt)" />
+
+                    <RadioButton
+                        android:id="@+id/radioTypeFileTextCodigo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Texto (solo codigo) (*.txt)" />
+
+                    <RadioButton
+                        android:id="@+id/radioTypeFileCSV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="16dp"
+                        android:checked="true"
+                        android:text="CSV (delimitado po ; ) (*.csv)" />
+
+                    <RadioButton
+                        android:id="@+id/radioTypeFileCSVSoloCodigo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="16dp"
+                        android:text="CSV (solo codigo) (*.csv)" />
+
+                </RadioGroup>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_listadoDeProductos"
+                android:layout_below="@+id/ly_contenedorTipoDeArchivo"
+                android:layout_marginTop="5dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ListView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </LinearLayout>
+
+
+    </RelativeLayout>
+
 
 </FrameLayout>

@@ -12,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
 
-import com.cbx.inventario.DashboardActivity;
 import com.cbx.inventario.MainActivity;
 import com.cbx.inventario.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;

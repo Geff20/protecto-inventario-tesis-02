@@ -167,7 +167,6 @@ public class DashboardActivity extends AppCompatActivity implements
                         .setTitle("Numero de terminal")
                         .setMessage("Su numero de terminal es : 8")
                         .setPositiveButton("Cerrar", /* listener = */ null).show();
-
                 return true;
             case R.id.menuAyudaTopBar:
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
@@ -177,8 +176,6 @@ public class DashboardActivity extends AppCompatActivity implements
             default:
                 return super.onOptionsItemSelected(item);
         }
-
-
     }
 
     @Override

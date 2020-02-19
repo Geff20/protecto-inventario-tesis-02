@@ -24,7 +24,6 @@
                 android:paddingLeft="24dp"
                 android:paddingRight="24dp">
 
-
                 <ImageView
                     android:id="@+id/imageViewLogo"
                     android:layout_width="wrap_content"
@@ -32,9 +31,6 @@
                     android:layout_marginBottom="24dp"
                     android:src="@drawable/tecflex_logo"
                     android:layout_gravity="center_horizontal" />
-
-
-
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/loginPassword"
