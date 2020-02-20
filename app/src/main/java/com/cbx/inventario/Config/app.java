@@ -26,4 +26,7 @@ public final class app {
     public static final String FLAVOR = "";
     public static final int VERSION_CODE = 1;
     public static final String VERSION_NAME = "0.0.0.9";
+
+    public static final String DATE_FORMAT = "dd-MMM-yyyy";
+
 }

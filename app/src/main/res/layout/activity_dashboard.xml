@@ -56,7 +56,6 @@
             app:hideOnScroll="true"
             app:itemIconTint="@color/colorIcons"
             app:itemTextColor="@color/colorPrimaryText"
-            app:layout_scrollFlags="scroll|enterAlways"
             app:navigationIcon="@drawable/ic_settings_24px"
             app:title="Utilitarios"/>
 
