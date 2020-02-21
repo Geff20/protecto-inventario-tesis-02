@@ -48,25 +48,13 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnImportar"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Importar"
                         android:layout_weight="1"
                         app:cornerRadius="@dimen/buttonCornerRadius"
                         app:icon="@drawable/ic_file_upload_white_24dp"
                         android:layout_marginRight="2dp"
-                        app:strokeColor="@color/colorPrimary" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGrabar"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="Guardar"
-                        android:layout_weight="1"
-                        android:layout_marginLeft="2dp"
-                        app:cornerRadius="@dimen/buttonCornerRadius"
-                        app:icon="@drawable/ic_save_24px"
                         app:strokeColor="@color/colorPrimary" />
 
                 </LinearLayout>

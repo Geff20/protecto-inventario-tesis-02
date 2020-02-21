@@ -6,8 +6,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
-import android.widget.TwoLineListItem;
+
 import com.cbx.inventario.Models.ScanDemo;
+
 import java.util.ArrayList;
 
 public class ScanDemoAdapter extends BaseAdapter {
@@ -37,20 +38,15 @@ public class ScanDemoAdapter extends BaseAdapter {
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
 
-        TwoLineListItem twoLineListItem;
-        if (convertView == null) {
-            LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-            twoLineListItem = (TwoLineListItem) inflater.inflate(android.R.layout.simple_list_item_2, null);
-        } else {
-            twoLineListItem = (TwoLineListItem) convertView;
-        }
+        convertView = LayoutInflater.from(context).inflate(android.R.layout.simple_list_item_2, parent, false);
 
-        TextView text1 = twoLineListItem.getText1();
-        TextView text2 = twoLineListItem.getText2();
+        TextView textCodigo = convertView.findViewById(android.R.id.text1);
+        TextView textLongitud = convertView.findViewById(android.R.id.text2);
 
-        text1.setText(scanDemo.get(position).getCodigo());
-        text2.setText(scanDemo.get(position).getLongitud());
+        textCodigo.setText(scanDemo.get(position).getCodigo());
+        textLongitud.setText(scanDemo.get(position).getLongitud());
 
-        return twoLineListItem;
+        return convertView;
     }
+
 }

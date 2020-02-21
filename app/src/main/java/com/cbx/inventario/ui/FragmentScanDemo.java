@@ -86,7 +86,7 @@ public class FragmentScanDemo extends Fragment {
         listviewScanDemo.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Toast.makeText(getContext(),"Click" + codigos.get(position).getCodigo(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), "Click" + codigos.get(position).getCodigo(), Toast.LENGTH_LONG).show();
             }
         });
 
@@ -101,12 +101,15 @@ public class FragmentScanDemo extends Fragment {
             public boolean onKey(View v, int keyCode, KeyEvent event) {
                 if ((event.getAction() == KeyEvent.ACTION_DOWN) && (keyCode == KeyEvent.KEYCODE_ENTER)) {
 
-                    scanDemo = new ScanDemo();
-                    scanDemo.setCodigo(edittext.getText().toString());
-                    scanDemo.setLongitud("Longitud " + edittext.getText().toString().length());
-                    codigos.add(0,scanDemo);
-
-                    myListAdapter.notifyDataSetChanged();
+                    if (edittext.getText().toString().equals("")) {
+                        Toast.makeText(getContext(), "Campo vacío", Toast.LENGTH_SHORT).show();
+                    } else {
+                        scanDemo = new ScanDemo();
+                        scanDemo.setCodigo(edittext.getText().toString());
+                        scanDemo.setLongitud("Longitud " + edittext.getText().toString().length());
+                        codigos.add(0, scanDemo);
+                        myListAdapter.notifyDataSetChanged();
+                    }
 
                     edittext.setText("");
                     edittext.post(new Runnable() {
