@@ -5,4 +5,9 @@
 
     <dimen name="list_item_padding_sides">16dp</dimen>
     <dimen name="list_item_height">80dp</dimen>
+
+    <dimen name="default_margin" type="dimen">16dp</dimen>
+    <dimen name="drawable_padding" type="dimen">24dp</dimen>
+    <dimen name="text_size" type="dimen">16sp</dimen>
+    <dimen name="normal_padding" type="dimen">16dp</dimen>
 </resources>

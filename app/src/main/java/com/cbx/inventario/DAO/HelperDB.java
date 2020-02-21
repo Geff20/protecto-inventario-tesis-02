@@ -15,7 +15,7 @@ public class HelperDB extends SQLiteOpenHelper {
     SQLiteDatabase db;
 
     public HelperDB(Context context) {
-        super(context, "INVENTARIODB", null, 3);
+        super(context, "DBInventario", null, 3);
     }
 
     @Override

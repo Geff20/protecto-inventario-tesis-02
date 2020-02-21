@@ -6,10 +6,14 @@
     android:layout_height="match_parent"
     tools:context=".FragmentGenerateFile">
 
-    <RelativeLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_margin="@dimen/marginLayout"
         android:layout_height="match_parent">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_margin="@dimen/marginLayout"
+            android:paddingBottom="100dp"
+            android:layout_height="match_parent">
 
             <LinearLayout
                 android:id="@+id/ly_headerContent"
@@ -57,11 +61,11 @@
 
 
                 <CheckBox
-                android:id="@+id/checkBoxAlmacen"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Almacén" />
+                    android:id="@+id/checkBoxAlmacen"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Almacén" />
 
                 <CheckBox
                     android:id="@+id/checkBoxFecha"
@@ -156,16 +160,27 @@
                 android:layout_below="@+id/ly_contenedorTipoDeArchivo"
                 android:layout_marginTop="5dp"
                 android:layout_width="match_parent"
+                android:orientation="vertical"
                 android:layout_height="match_parent">
 
-                <ListView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonShowConfig"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+                    android:layout_height="wrap_content"
+                    android:text="Configuración avanzada"
+                    app:icon="@drawable/ic_settings_24px"
+                    app:iconGravity="textStart"
+                    app:cornerRadius="@dimen/buttonCornerRadius"
+                    app:strokeColor="@color/colorPrimary" />
+
 
             </LinearLayout>
 
 
-    </RelativeLayout>
+        </RelativeLayout>
+    </ScrollView>
+
 
 
 </FrameLayout>

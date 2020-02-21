@@ -30,9 +30,8 @@ public class FragmentScanDemo extends Fragment {
     ListView listviewScanDemo;
     private  ArrayAdapter myListAdapter;
     private ArrayList<ScanDemo> codigos;
-
-
     ScanDemo scanDemo;
+
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
@@ -75,8 +74,8 @@ public class FragmentScanDemo extends Fragment {
             @Override
             public View getView(int position, View convertView, ViewGroup parent) {
                 View view = super.getView(position, convertView, parent);
-                TextView text1 = (TextView) view.findViewById(android.R.id.text1);
-                TextView text2 = (TextView) view.findViewById(android.R.id.text2);
+                TextView text1 = view.findViewById(android.R.id.text1);
+                TextView text2 =  view.findViewById(android.R.id.text2);
                 text1.setText(scanDemo.getCodigo());
                 text2.setText(scanDemo.getLongitud());
                 return view;

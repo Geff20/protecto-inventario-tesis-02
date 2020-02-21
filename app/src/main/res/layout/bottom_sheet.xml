@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="8dp"
+    >
+   <RelativeLayout
+       android:layout_width="match_parent"
+       android:paddingTop="15dp"
+       android:paddingLeft="24dp"
+       android:paddingRight="24dp"
+       android:layout_height="match_parent">
+
+       <LinearLayout
+           android:id="@+id/ly_titleModalContainer"
+           android:layout_width="match_parent"
+           android:orientation="vertical"
+           android:layout_height="wrap_content">
+           <TextView
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginTop="8dp"
+               android:textSize="19dp"
+               android:text="Configuración avanzada"
+               android:textColor="@color/colorBlackText"
+               />
+
+           <TextView
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginTop="8dp"
+               android:text="Ingreso al sistema"
+               android:textColor="@color/colorBlackText"
+               />
+       </LinearLayout>
+       <LinearLayout
+           android:layout_below="@+id/ly_titleModalContainer"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:orientation="vertical">
+
+
+
+
+           <TextView
+               android:id="@+id/textView"
+               android:layout_marginTop="8dp"
+               android:drawableTint="@color/colorBlackText"
+               android:drawableLeft="@drawable/ic_live_help_24px"
+               android:drawableStart="@drawable/ic_live_help_24px"
+               android:text="@string/action_share"
+               style="@style/ActionItem"
+               />
+
+           <TextView
+               android:id="@+id/textView2"
+               android:drawableTint="@color/colorBlackText"
+               android:drawableLeft="@drawable/ic_search_white_24dp"
+               android:drawableStart="@drawable/ic_search_white_24dp"
+               android:text="@string/action_upload"
+               style="@style/ActionItem"
+               />
+           <TextView
+               android:id="@+id/textView3"
+               android:drawableTint="@color/colorBlackText"
+               android:drawableLeft="@drawable/ic_kitchen_24px"
+               android:drawableStart="@drawable/ic_kitchen_24px"
+               android:text="@string/action_copy"
+               style="@style/ActionItem"
+               />
+           <TextView
+               android:id="@+id/textView4"
+               android:drawableTint="@color/colorBlackText"
+               android:drawableLeft="@drawable/ic_note_add_24px"
+               android:drawableStart="@drawable/ic_note_add_24px"
+               android:text="@string/action_print"
+               style="@style/ActionItem"
+               />
+
+
+
+       </LinearLayout>
+
+   </RelativeLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

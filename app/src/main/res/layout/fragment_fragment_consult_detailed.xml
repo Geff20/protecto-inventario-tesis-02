@@ -22,11 +22,13 @@
                 android:layout_height="wrap_content"
                 android:text="Almacén"/>
 
-            <EditText
-                android:layout_marginTop="5dp"
+
+            <Spinner
+                android:id="@+id/almacenSpinner"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/input_height"
-                android:background="@drawable/edit_text_border"/>
+                android:layout_marginTop="5dp"
+                android:background="@drawable/background_spinner" />
 
             <TextView
                 android:textColor="@color/colorBlackText"
