@@ -13,12 +13,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.cbx.inventario.Config.app;
+import com.cbx.inventario.DAO.HelperDB;
+import com.cbx.inventario.DAO.UserDAO;
 import com.cbx.inventario.Helpers.Helpers;
+import com.cbx.inventario.Models.User;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-public class MainActivity extends AppCompatActivity { //eli
+public class MainActivity extends AppCompatActivity {
 
     TextInputLayout txtPassword;
     TextView txtViewVersion;
@@ -34,6 +36,9 @@ public class MainActivity extends AppCompatActivity { //eli
         btnIngresar = (Button) findViewById(R.id.loginBtn);
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
+
+        Toast.makeText(this,"Fecha " + Helpers.getCurrentDate(),Toast.LENGTH_LONG).show();
+        //createUser();
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -67,6 +72,28 @@ public class MainActivity extends AppCompatActivity { //eli
                         MainActivity.this.finishAndRemoveTask();
                     }
                 }).show();
+    }
+
+    public void createUser(){
+        User objUser = new User(
+                0,
+                "Leonardo",
+                "Manuel Alvarez",
+                1,
+                0,
+                "123demo",
+                null,
+                "2020-02-10 22:20:33",
+                "2020-02-10 22:20:33"
+        );
+
+        UserDAO objData = new UserDAO(MainActivity.this);
+        objData.openSQLite(true);
+        objData.createUser(objUser);
+        objData.closeSQLite();
+        objData=null;
+
+        Toast.makeText(MainActivity.this, "Registrado usuario", Toast.LENGTH_SHORT).show();
     }
 
 }

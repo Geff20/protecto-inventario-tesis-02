@@ -8,6 +8,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
 import android.os.Build;
+import android.util.Config;
 import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
@@ -16,8 +17,21 @@ import com.cbx.inventario.MainActivity;
 import com.cbx.inventario.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.TimeZone;
+
+import com.cbx.inventario.Config.app;
+
 public class Helpers {
 
+    public  static String getCurrentDate(){
+        SimpleDateFormat dateFormat = new SimpleDateFormat(app.DATE_FORMAT_APP);
+        dateFormat.setTimeZone(TimeZone.getTimeZone(app.DATE_TIME_ZONE));
+        Date today = Calendar.getInstance().getTime();
+        return dateFormat.format(today);
+    }
 
     public static boolean setTitleToolbarTop(Context context, Toolbar toolbar, String title) {
         toolbar.setTitle(title);

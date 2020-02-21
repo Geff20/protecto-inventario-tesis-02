@@ -12,7 +12,6 @@ public class HelperDB extends SQLiteOpenHelper {
                     "isadmin integer NOT NULL DEFAULT 1, password varchar(191) NOT NULL, deleted_at varchar(191) DEFAULT NULL," +
                     " created_at varchar(191) DEFAULT NULL, updated_at varchar(191) DEFAULT NULL );";
 
-
     SQLiteDatabase db;
 
     public HelperDB(Context context) {
