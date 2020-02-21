@@ -2,15 +2,25 @@ package com.cbx.inventario.DAO;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class HelperDB extends SQLiteOpenHelper {
 
+    String timestamp = "deleted_at VARCHAR(50) DEFAULT NULL, created_at varchar(50) DEFAULT NULL, updated_at VARCHAR(50) DEFAULT NULL";
+
     String table_users =
-            "create table users(id integer primary key autoincrement NOT NULL," +
-                    "name varchar(191) DEFAULT NULL, lastname varchar(191) DEFAULT NULL, id_terminal integer NOT NULL DEFAULT 0," +
-                    "isadmin integer NOT NULL DEFAULT 1, password varchar(191) NOT NULL, deleted_at varchar(191) DEFAULT NULL," +
-                    " created_at varchar(191) DEFAULT NULL, updated_at varchar(191) DEFAULT NULL );";
+            "CREATE TABLE users(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+                    "name varchar(191) DEFAULT NULL, lastname VARCHAR(191) DEFAULT NULL, id_terminal INTEGER NOT NULL DEFAULT 0," +
+                    "isadmin INTEGER NOT NULL DEFAULT 0, password VARCHAR(191) NOT NULL," +
+                    timestamp +
+                    ");";
+
+    String table_tminven = "CREATE TABLE tminven_i(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
+            "nvcNoAlmac VARCHAR(50), nvcNoUbica VARCHAR(50), nvcCoCampoAux VARCHAR(30), nvcCoProdu VARCHAR(20)," +
+            "intNuRegis VARCHAR(20), intNuTermi VARCHAR(20), dttFeRegis VARCHAR (20), intFlNuevo INTEGER," +
+            timestamp +
+            ");";
 
     SQLiteDatabase db;
 
@@ -21,6 +31,7 @@ public class HelperDB extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(table_users);
+        db.execSQL(table_tminven);
     }
 
     @Override

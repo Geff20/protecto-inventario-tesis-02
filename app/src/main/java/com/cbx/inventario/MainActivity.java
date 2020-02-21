@@ -37,8 +37,7 @@ public class MainActivity extends AppCompatActivity {
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
-        //Toast.makeText(this,"Fecha " + Helpers.getCurrentDate(),Toast.LENGTH_LONG).show();
-        //createUser();
+        createUser();
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -83,8 +82,8 @@ public class MainActivity extends AppCompatActivity {
                 0,
                 "123demo",
                 null,
-                "2020-02-10 22:20:33",
-                "2020-02-10 22:20:33"
+                Helpers.getCurrentDate(),
+                Helpers.getCurrentDate()
         );
 
         UserDAO objData = new UserDAO(MainActivity.this);
