@@ -77,13 +77,13 @@ public class FragmentWarehouse extends Fragment {
         TextView textViewCantidadResultado = getView().findViewById(R.id.textCantidadResultado);
 
         textViewCantidadResultado.setText("Se encontraron "+ (almacen.size() - 1) + " registros");
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(getActivity().getApplicationContext(), android.R.layout.simple_expandable_list_item_1,almacen);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(getContext(), android.R.layout.simple_expandable_list_item_1,almacen);
         listviewAlmacen.setAdapter(adapter);
 
         listviewAlmacen.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Toast.makeText(getActivity().getApplicationContext(), "Has pulsado: "+ almacen.get(position)+ " => "+position, Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), "Has pulsado: "+ almacen.get(position)+ " => "+position, Toast.LENGTH_LONG).show();
             }
         });
 

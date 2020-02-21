@@ -12,13 +12,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
 
+import com.cbx.inventario.Adapters.ScanDemoAdapter;
 import com.cbx.inventario.Models.ScanDemo;
 import com.cbx.inventario.R;
 
@@ -28,9 +31,13 @@ public class FragmentScanDemo extends Fragment {
 
     EditText edittext;
     ListView listviewScanDemo;
-    private  ArrayAdapter myListAdapter;
-    private ArrayList<ScanDemo> codigos;
+
+    //private  ArrayAdapter myListAdapter;
+    ScanDemoAdapter myListAdapter;
+    private ArrayList<ScanDemo> codigos = new ArrayList<>();
+
     ScanDemo scanDemo;
+    //ScanDemo scanDemo;
 
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -43,6 +50,7 @@ public class FragmentScanDemo extends Fragment {
     public FragmentScanDemo() {
         // Required empty public constructor
     }
+
 
     public static FragmentScanDemo newInstance(String param1, String param2) {
         FragmentScanDemo fragment = new FragmentScanDemo();
@@ -68,24 +76,19 @@ public class FragmentScanDemo extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_scan_demo, container, false);
 
-        codigos = new ArrayList<ScanDemo>();
-
-        myListAdapter = new ArrayAdapter(getActivity().getApplicationContext(), android.R.layout.simple_list_item_2, android.R.id.text1, codigos) {
-            @Override
-            public View getView(int position, View convertView, ViewGroup parent) {
-                View view = super.getView(position, convertView, parent);
-                TextView text1 = view.findViewById(android.R.id.text1);
-                TextView text2 =  view.findViewById(android.R.id.text2);
-                text1.setText(scanDemo.getCodigo());
-                text2.setText(scanDemo.getLongitud());
-                return view;
-            }
-        };
-
         listviewScanDemo = view.findViewById(R.id.lisviewScanDemo);
+
+        myListAdapter = new ScanDemoAdapter(getContext(), codigos);
         listviewScanDemo.setAdapter(myListAdapter);
         edittext = view.findViewById(R.id.editTextScanDemo);
         edittext.requestFocus();
+
+        listviewScanDemo.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Toast.makeText(getContext(),"Click" + codigos.get(position).getCodigo(), Toast.LENGTH_LONG).show();
+            }
+        });
 
         return view;
     }
@@ -97,15 +100,18 @@ public class FragmentScanDemo extends Fragment {
             @Override
             public boolean onKey(View v, int keyCode, KeyEvent event) {
                 if ((event.getAction() == KeyEvent.ACTION_DOWN) && (keyCode == KeyEvent.KEYCODE_ENTER)) {
+
                     scanDemo = new ScanDemo();
                     scanDemo.setCodigo(edittext.getText().toString());
-                    scanDemo.setLongitud("Longitud "+ edittext.getText().toString().length());
+                    scanDemo.setLongitud("Longitud " + edittext.getText().toString().length());
                     codigos.add(0,scanDemo);
+
                     myListAdapter.notifyDataSetChanged();
+
                     edittext.setText("");
                     edittext.post(new Runnable() {
                         @Override
-                        public void run(){
+                        public void run() {
                             edittext.requestFocus();
                         }
                     });
@@ -114,7 +120,9 @@ public class FragmentScanDemo extends Fragment {
                 return false;
             }
         });
-    };
+    }
+
+    ;
 
 
     public void onButtonPressed(Uri uri) {
