@@ -37,10 +37,10 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        view.findViewById(R.id.textView).setOnClickListener(this);
-        view.findViewById(R.id.textView2).setOnClickListener(this);
-        view.findViewById(R.id.textView3).setOnClickListener(this);
-        view.findViewById(R.id.textView4).setOnClickListener(this);
+       // view.findViewById(R.id.textView).setOnClickListener(this);
+        //view.findViewById(R.id.textView2).setOnClickListener(this);
+        //view.findViewById(R.id.textView3).setOnClickListener(this);
+        //view.findViewById(R.id.textView4).setOnClickListener(this);
     }
 
 

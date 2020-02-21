@@ -9,13 +9,17 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 
 public class FragmentGenerateFile extends Fragment {
 
     Button buttonShowConfig;
+    Spinner spinnerAlmacen;
+
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
@@ -53,6 +57,11 @@ public class FragmentGenerateFile extends Fragment {
         View view = inflater.inflate(R.layout.fragment_generate_file, container, false);
 
         buttonShowConfig = view.findViewById(R.id.buttonShowConfig);
+        spinnerAlmacen = view.findViewById(R.id.almacenSpinner);
+
+        ArrayAdapter<CharSequence> adapterSpinner = ArrayAdapter.createFromResource(getActivity().getApplicationContext(), R.array.almacen_array, android.R.layout.simple_spinner_item);
+        adapterSpinner.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerAlmacen.setAdapter(adapterSpinner);
 
         buttonShowConfig.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -61,6 +70,8 @@ public class FragmentGenerateFile extends Fragment {
                 addPhotoBottomDialogFragment.show(getChildFragmentManager(), ActionBottomDialogFragment.TAG);
             }
         });
+
+
         return view;
     }
 

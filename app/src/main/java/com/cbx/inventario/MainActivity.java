@@ -37,7 +37,7 @@ public class MainActivity extends AppCompatActivity {
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
-        Toast.makeText(this,"Fecha " + Helpers.getCurrentDate(),Toast.LENGTH_LONG).show();
+        //Toast.makeText(this,"Fecha " + Helpers.getCurrentDate(),Toast.LENGTH_LONG).show();
         //createUser();
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {

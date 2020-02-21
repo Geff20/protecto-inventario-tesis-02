@@ -10,12 +10,17 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import android.widget.Spinner;
+
+import java.util.ArrayList;
 
 
 public class FragmentConsultDetailed extends Fragment {
 
     Spinner spinnerAlmacen;
+    private ListView listviewProductos;
+    private ArrayList<String> producto;
 
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -60,6 +65,22 @@ public class FragmentConsultDetailed extends Fragment {
 
         return view;
     }
+
+
+    @Override
+    public void onActivityCreated(Bundle state) {
+        super.onActivityCreated(state);
+
+        listviewProductos = getView().findViewById(R.id.listviewProductoDetallado);
+
+        producto = new ArrayList<String>();
+
+        for (int i = 1; i <= 1000; ++i) {
+            producto.add("Producto M" + i);
+        }
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(getActivity().getApplicationContext(), android.R.layout.simple_expandable_list_item_1,producto);
+        listviewProductos.setAdapter(adapter);
+    };
 
     public void onButtonPressed(Uri uri) {
         if (mListener != null) {
