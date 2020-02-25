@@ -12,6 +12,7 @@ import com.cbx.inventario.Models.ScanDemo;
 import java.util.ArrayList;
 
 public class ScanDemoAdapter extends BaseAdapter {
+
     private Context context;
     private ArrayList<ScanDemo> scanDemo;
 

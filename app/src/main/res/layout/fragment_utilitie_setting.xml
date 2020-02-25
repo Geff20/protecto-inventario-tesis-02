@@ -62,7 +62,8 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Guardar"
+                        app:icon="@drawable/ic_save_24px"
+                        app:iconGravity="textStart"
                         app:cornerRadius="@dimen/buttonCornerRadius"
                         app:strokeColor="@color/colorPrimary" />
 
@@ -160,7 +161,8 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Guardar cambios"
+                        app:icon="@drawable/ic_save_24px"
+                        app:iconGravity="textStart"
                         app:cornerRadius="@dimen/buttonCornerRadius"
                         app:strokeColor="@color/colorPrimary" />
 
