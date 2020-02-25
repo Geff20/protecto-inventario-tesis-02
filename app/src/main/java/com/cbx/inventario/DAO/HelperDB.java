@@ -1,9 +1,7 @@
 package com.cbx.inventario.DAO;
 
 import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteException;
-import android.database.sqlite.SQLiteOpenHelper;
+import android.database.sqlite.*;
 
 public class HelperDB extends SQLiteOpenHelper {
 
@@ -59,7 +57,6 @@ public class HelperDB extends SQLiteOpenHelper {
             "flgInstalado VARCHAR(50) DEFAULT NULL," +
             timestamp +
             ");";
-
 
     SQLiteDatabase db;
 

@@ -20,7 +20,6 @@ import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
 import com.cbx.inventario.Adapters.ScanDemoAdapter;
 import com.cbx.inventario.Models.ScanDemo;
 import com.cbx.inventario.R;
@@ -32,12 +31,10 @@ public class FragmentScanDemo extends Fragment {
     EditText edittext;
     ListView listviewScanDemo;
 
-    //private  ArrayAdapter myListAdapter;
     ScanDemoAdapter myListAdapter;
     private ArrayList<ScanDemo> codigos = new ArrayList<>();
 
     ScanDemo scanDemo;
-    //ScanDemo scanDemo;
 
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -50,7 +47,6 @@ public class FragmentScanDemo extends Fragment {
     public FragmentScanDemo() {
         // Required empty public constructor
     }
-
 
     public static FragmentScanDemo newInstance(String param1, String param2) {
         FragmentScanDemo fragment = new FragmentScanDemo();
@@ -68,8 +64,6 @@ public class FragmentScanDemo extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
-
-
     }
 
     @Override
@@ -82,6 +76,7 @@ public class FragmentScanDemo extends Fragment {
         listviewScanDemo.setAdapter(myListAdapter);
         edittext = view.findViewById(R.id.editTextScanDemo);
         edittext.requestFocus();
+
 
         listviewScanDemo.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -96,6 +91,7 @@ public class FragmentScanDemo extends Fragment {
     @Override
     public void onActivityCreated(Bundle state) {
         super.onActivityCreated(state);
+
         edittext.setOnKeyListener(new View.OnKeyListener() {
             @Override
             public boolean onKey(View v, int keyCode, KeyEvent event) {
@@ -123,9 +119,7 @@ public class FragmentScanDemo extends Fragment {
                 return false;
             }
         });
-    }
-
-    ;
+    };
 
 
     public void onButtonPressed(Uri uri) {
@@ -134,13 +128,11 @@ public class FragmentScanDemo extends Fragment {
         }
     }
 
-
     @Override
     public void onDetach() {
         super.onDetach();
         mListener = null;
     }
-
 
     public interface OnFragmentInteractionListener {
         void onFragmentInteraction(Uri uri);

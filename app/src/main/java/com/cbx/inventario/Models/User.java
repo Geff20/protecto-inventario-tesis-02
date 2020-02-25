@@ -15,6 +15,16 @@ public class User {
     public User() {
     }
 
+    public User(int id, String name, String lastname, int id_terminal, int isadmin, String password, String updated_at) {
+        this.id = id;
+        this.name = name;
+        this.lastname = lastname;
+        this.id_terminal = id_terminal;
+        this.isadmin = isadmin;
+        this.password = password;
+        this.updated_at = updated_at;
+    }
+
     public User(int id, String name, String lastname, int id_terminal, int isadmin, String password, String deleted_at, String created_at, String updated_at) {
         this.id = id;
         this.name = name;

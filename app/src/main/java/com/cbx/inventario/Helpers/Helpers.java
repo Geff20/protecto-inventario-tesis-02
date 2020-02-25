@@ -1,17 +1,20 @@
 package com.cbx.inventario.Helpers;
 
+import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
 import android.os.Build;
-import android.util.Config;
-import android.widget.Toast;
+import android.telephony.TelephonyManager;
 
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.ActivityCompat;
 
 import com.cbx.inventario.MainActivity;
 import com.cbx.inventario.R;
@@ -26,25 +29,24 @@ import com.cbx.inventario.Config.app;
 
 public class Helpers {
 
-    public  static String getCurrentDate(){
-        SimpleDateFormat dateFormat = new SimpleDateFormat(app.DATE_FORMAT_APP);
+    public static String getCurrentDate() {
+        @SuppressLint("SimpleDateFormat") SimpleDateFormat dateFormat = new SimpleDateFormat(app.DATE_FORMAT_APP);
         dateFormat.setTimeZone(TimeZone.getTimeZone(app.DATE_TIME_ZONE));
         Date today = Calendar.getInstance().getTime();
         return dateFormat.format(today);
     }
 
-    public static boolean setTitleToolbarTop(Context context, Toolbar toolbar, String title) {
+    public static void setTitleToolbarTop(Context context, Toolbar toolbar, String title) {
         toolbar.setTitle(title);
         toolbar.setSubtitle("Batería " + getStateBattery(context) + " %");
-        return true;
     }
 
-    public static boolean enableButtonBack(Toolbar toolbar){
+    public static boolean enableButtonBack(Toolbar toolbar) {
         toolbar.setNavigationIcon(R.drawable.ic_arrow_back_white_24dp);
         return true;
     }
 
-    public  static  boolean closeSessionApp(Context context){
+    public static void closeSessionApp(Context context) {
         new MaterialAlertDialogBuilder(context, R.style.materialAlertCustom)
                 .setTitle("Cerrar Sesión")
                 .setMessage("¿Esta seguro de cerrar el sesión?")
@@ -57,7 +59,6 @@ public class Helpers {
                         context.startActivity(intent);
                     }
                 }).show();
-        return  true;
     }
 
 
@@ -95,7 +96,7 @@ public class Helpers {
 
         int percentage = 0;
         if (Build.VERSION.SDK_INT >= 21) {
-            BatteryManager bm = (BatteryManager) context.getSystemService(context.BATTERY_SERVICE);
+            BatteryManager bm = (BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
             percentage = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
         } else {
             IntentFilter iFilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
@@ -110,6 +111,19 @@ public class Helpers {
         }
 
         return percentage;
+    }
+
+    public static String getIMEIPhone(Context context) {
+        String imiPhone = "";
+        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                imiPhone = telephonyManager.getImei();
+            } else {
+                imiPhone = telephonyManager.getDeviceId();
+            }
+        }
+        return imiPhone;
     }
 
     public static boolean validateEmail(String email) {

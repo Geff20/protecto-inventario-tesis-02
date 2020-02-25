@@ -70,7 +70,6 @@ public class FragmentGenerateFile extends Fragment {
             }
         });
 
-
         return view;
     }
 

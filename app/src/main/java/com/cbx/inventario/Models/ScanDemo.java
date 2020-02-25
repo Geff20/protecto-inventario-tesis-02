@@ -1,11 +1,16 @@
 package com.cbx.inventario.Models;
 
 public class ScanDemo {
+
     private String codigo;
     private String longitud;
 
     public ScanDemo() {
 
+    }
+
+    public ScanDemo(String codigo) {
+        this.codigo = codigo;
     }
 
     public ScanDemo(String codigo, String longitud) {
