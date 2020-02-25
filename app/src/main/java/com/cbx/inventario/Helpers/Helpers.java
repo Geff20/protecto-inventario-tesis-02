@@ -2,6 +2,7 @@ package com.cbx.inventario.Helpers;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -11,15 +12,21 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
 import android.os.Build;
+import android.os.Environment;
 import android.telephony.TelephonyManager;
+import android.util.Log;
+import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.cbx.inventario.MainActivity;
 import com.cbx.inventario.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
+import java.io.FileWriter;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -28,6 +35,7 @@ import java.util.TimeZone;
 import com.cbx.inventario.Config.app;
 
 public class Helpers {
+    private static final int MY_PERMISSIONS_REQUEST_READ_EXTERNAL_STORAGE = 7;
 
     public static String getCurrentDate() {
         @SuppressLint("SimpleDateFormat") SimpleDateFormat dateFormat = new SimpleDateFormat(app.DATE_FORMAT_APP);
@@ -139,5 +147,29 @@ public class Helpers {
             valid = true;
         }
         return valid;
+    }
+
+
+    public static void checkFolder(Context context, Activity activity) {
+
+        String path = Environment.getExternalStorageDirectory()+"/Tecflex/Inventario/";
+
+        Toast.makeText(context, "=> " + path, Toast.LENGTH_LONG).show();
+
+        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            if (ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.READ_EXTERNAL_STORAGE)) {
+                // Mostrar una explicación al usuario * asincrónicamente * - no bloquear
+                // este hilo esperando la respuesta del usuario! Después del usuario
+                // ve la explicación, intente nuevamente para solicitar el permiso.
+            } else {
+                ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 100);
+            }
+        } else {
+            File dir = new File(path);
+            boolean isDirectoryCreated = dir.exists();
+            if (!isDirectoryCreated) {
+                dir.mkdirs();
+            }
+        }
     }
 }

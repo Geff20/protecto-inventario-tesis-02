@@ -2,9 +2,11 @@ package com.cbx.inventario;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.annotation.SuppressLint;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Environment;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -20,11 +22,16 @@ import com.cbx.inventario.Models.User;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+
 public class MainActivity extends AppCompatActivity {
 
     TextInputLayout txtPassword;
     TextView txtViewVersion;
     Button btnIngresar;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
-        createUser();
+        Helpers.checkFolder(this,MainActivity.this);
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
