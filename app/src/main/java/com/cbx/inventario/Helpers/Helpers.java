@@ -21,6 +21,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.cbx.inventario.LoginExitActivity;
 import com.cbx.inventario.MainActivity;
 import com.cbx.inventario.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -62,7 +63,8 @@ public class Helpers {
                 .setPositiveButton("Cerrar sesión", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        Intent intent = new Intent(context, MainActivity.class);
+                        //Intent intent = new Intent(context, MainActivity.class);
+                        Intent intent = new Intent(context, LoginExitActivity.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                         context.startActivity(intent);
                     }
@@ -149,23 +151,17 @@ public class Helpers {
         return valid;
     }
 
-
     public static void checkFolder(Context context, Activity activity) {
-
-        String path = Environment.getExternalStorageDirectory()+"/Tecflex/Inventario/";
-
-        Toast.makeText(context, "=> " + path, Toast.LENGTH_LONG).show();
+        String urlFile = Environment.getExternalStorageDirectory()+"/Tecflex SAC/Inventario/";
 
         if (ContextCompat.checkSelfPermission(activity, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             if (ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                // Mostrar una explicación al usuario * asincrónicamente * - no bloquear
-                // este hilo esperando la respuesta del usuario! Después del usuario
-                // ve la explicación, intente nuevamente para solicitar el permiso.
+
             } else {
                 ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 100);
             }
         } else {
-            File dir = new File(path);
+            File dir = new File(urlFile);
             boolean isDirectoryCreated = dir.exists();
             if (!isDirectoryCreated) {
                 dir.mkdirs();

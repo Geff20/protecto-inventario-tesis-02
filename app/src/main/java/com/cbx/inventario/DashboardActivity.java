@@ -182,4 +182,9 @@ public class DashboardActivity extends AppCompatActivity implements
     public void onBackPressed() {
         Helpers.closeSessionApp(DashboardActivity.this);
     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+    }
 }

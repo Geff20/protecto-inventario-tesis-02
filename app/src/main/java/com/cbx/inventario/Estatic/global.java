@@ -1,0 +1,10 @@
+package com.cbx.inventario.Estatic;
+
+import com.cbx.inventario.Models.User;
+
+import java.util.List;
+
+public class global {
+    public static  int idUser;
+    public static List<User> userList;
+}

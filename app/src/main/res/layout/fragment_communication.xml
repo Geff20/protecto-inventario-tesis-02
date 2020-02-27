@@ -29,13 +29,37 @@
                 <LinearLayout
                     android:id="@+id/ly_titleImportarDatos"
                     android:layout_width="match_parent"
+                    android:orientation="vertical"
                     android:layout_height="wrap_content">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Carda de datos"
+                        android:textSize="16dp"
                         android:textColor="@color/colorBlackText" />
+
+                    <RadioGroup
+                        android:id="@+id/opcionesTipoArchivoImportar"
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_height="match_parent" >
+
+                        <RadioButton
+                            android:id="@+id/radioTypeFileCSVPorComa"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true"
+                            android:text='CSV (delimitado por coma",")' />
+
+                        <RadioButton
+                            android:id="@+id/radioTypeCSV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="16dp"
+                            android:text="CSV" />
+
+                    </RadioGroup>
 
                 </LinearLayout>
 
@@ -43,7 +67,7 @@
                     android:layout_below="@+id/ly_titleImportarDatos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="vertical">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnImportar"
@@ -57,6 +81,11 @@
                         android:layout_marginRight="2dp"
                         app:strokeColor="@color/colorPrimary" />
 
+                    <TextView
+                        android:id="@+id/textViewImportarDirectory"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
                 </LinearLayout>
 
 
@@ -86,18 +115,69 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Previsualizar datos"
+                        android:textSize="16dp"
                         android:textColor="@color/colorBlackText" />
 
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_below="@+id/ly_titlePrevisualizar"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
+                    android:orientation="vertical"
                     android:layout_height="match_parent">
 
-                    <ListView
+                    <TextView
+                        android:layout_marginTop="5dp"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+                        android:text="Nombre del archivo importado"
+                        android:textColor="@color/colorBlackText"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/textViewImportarFileName"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:text="Tamaño del archivo"
+                        android:textColor="@color/colorBlackText"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/textViewImportarFileSize"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:text="Tipo archivo"
+                        android:textColor="@color/colorBlackText"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/textViewImportarFileType"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:textColor="@color/colorBlackText"
+                        android:text="Cantidad de datos importados"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:id="@+id/textViewImportarCantItems"
+                        android:layout_marginTop="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
 
                 </LinearLayout>
 

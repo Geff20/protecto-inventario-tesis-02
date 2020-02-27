@@ -21,7 +21,7 @@ public class HelperDB extends SQLiteOpenHelper {
     private static final String table_users =
             "CREATE TABLE " + TABLE_USERS + "(id INTEGER  PRIMARY KEY AUTOINCREMENT NOT NULL," +
                     "name varchar(191) DEFAULT NULL, lastname VARCHAR(191) DEFAULT NULL, id_terminal INTEGER NOT NULL DEFAULT 0," +
-                    "isadmin INTEGER NOT NULL DEFAULT 0, password VARCHAR(191) NOT NULL," +
+                    "isadmin INTEGER NOT NULL DEFAULT 0, password_input VARCHAR(191) NOT NULL, password_exit VARCHAR(191) NOT NULL," +
                     timestamp +
                     ");";
 

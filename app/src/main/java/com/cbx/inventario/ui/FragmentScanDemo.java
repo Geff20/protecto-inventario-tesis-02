@@ -73,6 +73,7 @@ public class FragmentScanDemo extends Fragment {
         listviewScanDemo = view.findViewById(R.id.lisviewScanDemo);
 
         myListAdapter = new ScanDemoAdapter(getContext(), codigos);
+
         listviewScanDemo.setAdapter(myListAdapter);
         edittext = view.findViewById(R.id.editTextScanDemo);
         edittext.requestFocus();

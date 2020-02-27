@@ -7,7 +7,8 @@ public class User {
     private String lastname;
     private int id_terminal;
     private int isadmin;
-    private String password;
+    private String password_input;
+    private String password_exit;
     private String deleted_at;
     private String created_at;
     private String updated_at;
@@ -15,24 +16,23 @@ public class User {
     public User() {
     }
 
-    public User(int id, String name, String lastname, int id_terminal, int isadmin, String password, String updated_at) {
+    public User(int id, String name, String lastname, int id_terminal, int isadmin, String password_input, String password_exit, String deleted_at, String created_at, String updated_at) {
         this.id = id;
         this.name = name;
         this.lastname = lastname;
         this.id_terminal = id_terminal;
         this.isadmin = isadmin;
-        this.password = password;
+        this.password_input = password_input;
+        this.password_exit = password_exit;
+        this.deleted_at = deleted_at;
+        this.created_at = created_at;
         this.updated_at = updated_at;
     }
 
-    public User(int id, String name, String lastname, int id_terminal, int isadmin, String password, String deleted_at, String created_at, String updated_at) {
+    public User(int id, String password_input, String password_exit, String created_at, String updated_at) {
         this.id = id;
-        this.name = name;
-        this.lastname = lastname;
-        this.id_terminal = id_terminal;
-        this.isadmin = isadmin;
-        this.password = password;
-        this.deleted_at = deleted_at;
+        this.password_input = password_input;
+        this.password_exit = password_exit;
         this.created_at = created_at;
         this.updated_at = updated_at;
     }
@@ -77,12 +77,20 @@ public class User {
         this.isadmin = isadmin;
     }
 
-    public String getPassword() {
-        return password;
+    public String getPassword_input() {
+        return password_input;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPassword_input(String password_input) {
+        this.password_input = password_input;
+    }
+
+    public String getPassword_exit() {
+        return password_exit;
+    }
+
+    public void setPassword_exit(String password_exit) {
+        this.password_exit = password_exit;
     }
 
     public String getDeleted_at() {

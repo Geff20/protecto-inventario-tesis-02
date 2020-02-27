@@ -32,7 +32,8 @@ public class UserDAO {
         content.put("lastname", objE.getLastname());
         content.put("id_terminal", objE.getId_terminal());
         content.put("isadmin", objE.getIsadmin());
-        content.put("password", objE.getPassword());
+        content.put("password_input", objE.getPassword_input());
+        content.put("password_exit", objE.getPassword_exit());
         content.put("deleted_at", objE.getDeleted_at());
         content.put("created_at", objE.getCreated_at());
         content.put("updated_at", objE.getUpdated_at());
@@ -47,7 +48,8 @@ public class UserDAO {
         content.put("lastname", objE.getLastname());
         content.put("id_terminal", objE.getId_terminal());
         content.put("isadmin", objE.getIsadmin());
-        content.put("password", objE.getPassword());
+        content.put("password_input", objE.getPassword_input());
+        content.put("password_exit", objE.getPassword_exit());
         content.put("deleted_at", objE.getDeleted_at());
         content.put("created_at", objE.getCreated_at());
         content.put("updated_at", objE.getUpdated_at());
@@ -76,12 +78,35 @@ public class UserDAO {
                     c.getString(5),
                     c.getString(6),
                     c.getString(7),
-                    c.getString(8)
+                    c.getString(8),
+                    c.getString(9)
             ));
         }
         c.close();
         return lista;
     }
+
+    public List<User> getUserAuth(int id) {
+        Cursor c = midb.rawQuery("select * from users where id="+id, null);
+        List<User> lista = new ArrayList<User>();
+        while (c.moveToNext()) {
+            lista.add(new User(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getInt(3),
+                    c.getInt(4),
+                    c.getString(5),
+                    c.getString(6),
+                    c.getString(7),
+                    c.getString(8),
+                    c.getString(9)
+            ));
+        }
+        c.close();
+        return lista;
+    }
+
 
     public void closeSQLite()
     {

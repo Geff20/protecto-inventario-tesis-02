@@ -15,11 +15,15 @@ import java.util.ArrayList;
 public class ScanDemoAdapter extends BaseAdapter {
 
     private Context context;
+    LayoutInflater layoutInflater;
     private ArrayList<ScanDemo> scanDemo;
+
+    TextView tvCodigo, tvLongitud;
 
     public ScanDemoAdapter(Context context, ArrayList<ScanDemo> scandemo) {
         this.context = context;
         this.scanDemo = scandemo;
+        this.layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
     }
 
     @Override
@@ -39,17 +43,16 @@ public class ScanDemoAdapter extends BaseAdapter {
 
     @SuppressLint("ViewHolder")
     @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
+    public View getView(int position, View view, ViewGroup viewGroup) {
+        ViewGroup viegroup = (ViewGroup) layoutInflater.inflate(android.R.layout.simple_list_item_2, null);
 
-        convertView = LayoutInflater.from(context).inflate(android.R.layout.simple_list_item_2, parent, false);
+        tvCodigo = viegroup.findViewById(android.R.id.text1);
+        tvLongitud = viegroup.findViewById(android.R.id.text2);
 
-        TextView textCodigo = convertView.findViewById(android.R.id.text1);
-        TextView textLongitud = convertView.findViewById(android.R.id.text2);
+        tvCodigo.setText(scanDemo.get(position).getCodigo());
+        tvLongitud.setText(scanDemo.get(position).getLongitud());
 
-        textCodigo.setText(scanDemo.get(position).getCodigo());
-        textLongitud.setText(scanDemo.get(position).getLongitud());
-
-        return convertView;
+        return viegroup;
     }
 
 }
