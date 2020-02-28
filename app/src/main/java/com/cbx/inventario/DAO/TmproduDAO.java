@@ -33,4 +33,9 @@ public class TmproduDAO {
 
         return midb.insert("tmprodu", null, content);
     }
+
+    public void closeSQLite()
+    {
+        helper.close();
+    }
 }

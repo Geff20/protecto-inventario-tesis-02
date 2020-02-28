@@ -49,7 +49,7 @@ public class HelperDB extends SQLiteOpenHelper {
             ");";
 
     private static final String table_tmtipoarchivo = "CREATE TABLE " + TABLE_TMTIPOARCHIVO + "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
-            "intTipoArchivo NUMERIC(50) DEFAULT NULL, strTipoArchivo VARCHAR(50) DEFAULT NULL," +
+            "intTipoArchivo NUMERIC(200) DEFAULT NULL, strTipoArchivo VARCHAR(230) DEFAULT NULL," +
             timestamp +
             ");";
 

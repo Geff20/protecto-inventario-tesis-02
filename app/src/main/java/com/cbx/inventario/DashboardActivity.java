@@ -5,12 +5,15 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.MenuCompat;
 import androidx.fragment.app.FragmentTransaction;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import com.cbx.inventario.Helpers.Helpers;
@@ -37,7 +40,9 @@ public class DashboardActivity extends AppCompatActivity implements
     FragmentUtilities fragmentUtilities;
     FragmentGenerateFile fragmentGenerateFile;
     FragmentHelp fragmentHelp;
+    LinearLayout relativeLayoutProgress;
 
+    ProgressDialog progressDialog;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,6 +61,8 @@ public class DashboardActivity extends AppCompatActivity implements
 
         floatingActionButton = findViewById(R.id.fab);
         bottomAppBar = findViewById(R.id.bottomAppBar);
+
+        relativeLayoutProgress = findViewById(R.id.ly_progressBg);
 
         setSupportActionBar(toolbarTop);
 
@@ -139,6 +146,18 @@ public class DashboardActivity extends AppCompatActivity implements
         });
     }
 
+    public void showRelativeLayout() {
+//     final   ProgressDialog progressDialog  = new ProgressDialog(this);
+//        progressDialog.setMessage("Importando...");
+//        progressDialog.setCanceledOnTouchOutside(false);
+//        progressDialog.setCancelable(false);
+//        progressDialog.show();
+        relativeLayoutProgress.setVisibility(View.VISIBLE);
+    };
+
+    public void hideRelativeLayout() {
+        relativeLayoutProgress.setVisibility(View.GONE);
+    };
 
     @Override
     public void onFragmentInteraction(Uri uri) {

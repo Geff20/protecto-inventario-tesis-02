@@ -1,12 +1,15 @@
 package com.cbx.inventario.ui;
 
 import android.annotation.SuppressLint;
+import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -20,11 +23,20 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.cbx.inventario.Config.app;
+import com.cbx.inventario.DAO.HelperDB;
+import com.cbx.inventario.DAO.TmproduDAO;
+import com.cbx.inventario.DAO.UserDAO;
+import com.cbx.inventario.DashboardActivity;
+import com.cbx.inventario.Helpers.Helpers;
+import com.cbx.inventario.Models.Tmprodu;
+import com.cbx.inventario.Models.User;
 import com.cbx.inventario.R;
 import com.google.android.material.button.MaterialButton;
 import com.opencsv.CSVParser;
@@ -49,12 +61,18 @@ public class FragmentCommunication extends Fragment {
 
     public static final int requestcodeCSV = 1;
 
+    MaterialButton btnImportar;
     private RadioGroup radioGrupoCCV;
+
     private TextView textViewImportarFileName, textViewImportarFileSize,
             textViewImportarFileType, textViewImportarCantItems,
             textViewImportarDirectory;
 
-   private String urlCSV = "/Tecflex SAC/Inventario/TMPRODU.csv";
+    AsyncTask<?, ?, ?> runningTask;
+
+    private String urlCSV = "/Tecflex SAC/Inventario/TMPRODU.csv";
+
+    HelperDB HelperDB;
 
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -93,84 +111,22 @@ public class FragmentCommunication extends Fragment {
 
         radioGrupoCCV = view.findViewById(R.id.opcionesTipoArchivoImportar);
 
-        MaterialButton btnImportar = view.findViewById(R.id.btnImportar);
+        btnImportar = view.findViewById(R.id.btnImportar);
         textViewImportarFileName = view.findViewById(R.id.textViewImportarFileName);
         textViewImportarFileSize = view.findViewById(R.id.textViewImportarFileSize);
         textViewImportarFileType = view.findViewById(R.id.textViewImportarFileType);
         textViewImportarCantItems = view.findViewById(R.id.textViewImportarCantItems);
         textViewImportarDirectory = view.findViewById(R.id.textViewImportarDirectory);
-
         textViewImportarDirectory.setText(urlCSV);
 
         btnImportar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                textViewImportarFileName.setText("");
-                textViewImportarFileSize.setText("");
-                textViewImportarFileType.setText("CSV");
-                textViewImportarCantItems.setText("");
-
-                char separadorCSV= ';';
-                if (radioGrupoCCV.getCheckedRadioButtonId() == R.id.radioTypeFileCSVPorComa) {
-                    separadorCSV= ',';
+                if (runningTask != null){
+                    runningTask.cancel(true);
+                }else{
+                    runningTask = new RegisterOperation().execute("");
                 }
-                String urlFile = Environment.getExternalStorageDirectory() + urlCSV;
-
-                File fileExist = new File(urlFile);
-
-                if (fileExist.exists()) {
-                    String mimeFileName= fileExist.getName();
-                    double mimeFileSize= fileExist.length();
-
-                    try {
-                        btnImportar.setEnabled(false);
-                        int cantItemsImport = 0;
-                        FileReader file = new FileReader(urlFile);
-                        CSVParser parser = new CSVParserBuilder().withSeparator(separadorCSV).build();
-                        CSVReader reader = new CSVReaderBuilder(file).withCSVParser(parser).build();
-                        String[] nextLine;
-                        while ((nextLine = reader.readNext()) != null) {
-                            if(nextLine.length <2){
-                                break;
-                            };
-                            cantItemsImport++;
-                            Log.d("codigo ==>", nextLine[0]);
-                        }
-
-                        textViewImportarFileName.setText(mimeFileName);
-                        textViewImportarFileSize.setText(""+mimeFileSize);
-                        textViewImportarFileType.setText("CSV");
-                        textViewImportarCantItems.setText("" + cantItemsImport);
-                        btnImportar.setEnabled(true);
-                    } catch (FileNotFoundException e) {
-                        e.printStackTrace();
-                        Toast.makeText(getContext(), "Error: El archivo TMPRODU.csv no existe. ", Toast.LENGTH_SHORT).show();
-                        btnImportar.setEnabled(true);
-                    } catch (CsvValidationException e) {
-                        e.printStackTrace();
-                        Toast.makeText(getContext(), "Error: No se pudo leer el archivo", Toast.LENGTH_SHORT).show();
-                        btnImportar.setEnabled(true);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                        btnImportar.setEnabled(true);
-                    }
-                } else {
-                    Toast.makeText(getContext(), "Error: El archivo TMPRODU.csv no existe. ", Toast.LENGTH_SHORT).show();
-                }
-
-
-// =================INICIO======ESTO FUNIONA CON EL EXPLORADOR DE ARCHIVOS============================
-
-//                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-//                intent.addCategory(Intent.CATEGORY_OPENABLE);
-//                intent.setType("text/*");
-//                try {
-//                    startActivityForResult(intent, requestcodeCSV);
-//                } catch (ActivityNotFoundException e) {
-//                    Toast.makeText(getContext(),"Ninguna actividad puede manejar la selección de un archivo. Mostrando alternativas.", Toast.LENGTH_SHORT).show();
-//                }
-// =================FIN======ESTO FUNIONA CON EL EXPLORADOR DE ARCHIVOS============================
             }
         });
 
@@ -239,4 +195,115 @@ public class FragmentCommunication extends Fragment {
         }
     }
 
+    public void registerProduct (String codProd, String descProd) {
+        Tmprodu objProd = new Tmprodu(
+                0,
+                codProd,
+                descProd,
+                null,
+                Helpers.getCurrentDate(),
+                Helpers.getCurrentDate()
+        );
+        TmproduDAO objData = new TmproduDAO(getContext());
+        objData.openSQLite(true);
+        objData.createProduct(objProd);
+        objData.closeSQLite();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (runningTask != null)
+            runningTask.cancel(true);
+    }
+
+    private class RegisterOperation extends AsyncTask<String, Void, String>  {
+        @Override
+        protected String doInBackground(String... params) {
+            for(int i=0;i<5;i++) {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+            textViewImportarFileName.setText("");
+            textViewImportarFileSize.setText("");
+            textViewImportarFileType.setText("");
+            textViewImportarCantItems.setText("");
+            btnImportar.setText("Importando...");
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String result) {
+            String separadorCSV = ";";
+            if (radioGrupoCCV.getCheckedRadioButtonId() == R.id.radioTypeFileCSVPorComa) {
+                separadorCSV = ",";
+            }
+
+            String urlFile = Environment.getExternalStorageDirectory() + urlCSV;
+            File fileExist = new File(urlFile);
+
+            if (fileExist.exists()) {
+
+                String mimeFileName = fileExist.getName();
+                double mimeFileSize = fileExist.length();
+
+                try {
+                    btnImportar.setEnabled(false);
+                    int cantItemsImport = 0;
+
+                    BufferedReader buffer = new BufferedReader(new FileReader(urlFile));
+                    String line = "";
+                    while ((line = buffer.readLine()) != null) {
+                        String[] str = line.split(separadorCSV, 2);
+//                           if(str.length !=2){
+//                                break;
+//                           };
+                        registerProduct(str[0], str[1]);
+                        cantItemsImport++;
+                    }
+
+                    textViewImportarFileName.setText(mimeFileName);
+                    textViewImportarFileSize.setText("" + mimeFileSize);
+                    textViewImportarFileType.setText("CSV");
+                    textViewImportarCantItems.setText("" + cantItemsImport);
+                    btnImportar.setEnabled(true);
+                    btnImportar.setText("Importar");
+                    ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
+                    Toast.makeText(getContext(), "Se importaron con éxito.", Toast.LENGTH_SHORT).show();
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                    Toast.makeText(getContext(), "Error: El archivo TMPRODU.csv no existe. ", Toast.LENGTH_SHORT).show();
+                    ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
+                    btnImportar.setEnabled(true);
+                    btnImportar.setText("Importar");
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
+                    btnImportar.setEnabled(true);
+                    btnImportar.setText("Importar");
+                }
+            } else {
+                Toast.makeText(getContext(), "Error: El archivo TMPRODU.csv no existe. ", Toast.LENGTH_SHORT).show();
+                ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
+            }
+        }
+
+        @Override
+        protected void onPreExecute() {
+            ((DashboardActivity) Objects.requireNonNull(getActivity())).showRelativeLayout();
+            Toast.makeText(getContext(), "Empezo a importar la data, por favor manténgan abierto la ventana.", Toast.LENGTH_LONG).show();
+        }
+
+        @Override
+        protected void onProgressUpdate(Void... values) {
+
+        }
+    }
+
 }
+
+

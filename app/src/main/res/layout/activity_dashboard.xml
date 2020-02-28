@@ -73,5 +73,29 @@
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
+    <LinearLayout
+        android:id="@+id/ly_progressBg"
+        android:layout_width="match_parent"
+        android:background="#EE000000"
+        android:gravity="center"
+        android:clickable="true"
+        android:visibility="gone"
+        android:orientation="vertical"
+        android:layout_height="match_parent">
 
+        <ProgressBar
+            android:id="@+id/importBarProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            android:progress="25"/>
+
+        <TextView
+            android:layout_marginTop="5dp"
+            android:layout_width="match_parent"
+            android:text="Importando..."
+            android:textColor="@color/colorWhite"
+            android:gravity="center"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
 </RelativeLayout>

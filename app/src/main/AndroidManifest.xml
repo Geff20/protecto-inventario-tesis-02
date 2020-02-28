@@ -22,7 +22,8 @@
         <activity
             android:name=".DashboardActivity"
             android:theme="@style/AppThemeMaterial"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustPan"
+            android:hardwareAccelerated="true"/>
         <activity
             android:name=".MainActivity"
             android:theme="@style/AppThemeMaterial">
