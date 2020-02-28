@@ -153,6 +153,7 @@ public class DashboardActivity extends AppCompatActivity implements
 //        progressDialog.setCancelable(false);
 //        progressDialog.show();
         relativeLayoutProgress.setVisibility(View.VISIBLE);
+        // esto es demo
     };
 
     public void hideRelativeLayout() {
