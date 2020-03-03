@@ -22,7 +22,8 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/marginLayout">
+                android:layout_margin="@dimen/marginLayout"
+                android:layout_marginBottom="5dp">
 
                 <LinearLayout
                     android:id="@+id/rl_title"
@@ -45,19 +46,18 @@
                     android:gravity="center">
 
                     <EditText
-                        android:id="@+id/editText2"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/editTextNombreAlmacen"
+                        android:layout_width="0dp"
                         android:layout_height="@dimen/input_height"
-                        android:layout_marginRight="5dp"
+                        android:layout_marginEnd="5dp"
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
-
                         android:ems="10"
                         android:inputType="textAutoComplete"
                         android:paddingLeft="8dp" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGrabar"
+                        android:id="@+id/btnGuadarAlmacen"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -73,6 +73,7 @@
                     android:layout_below="@+id/ly_contenedorBusqueda"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:orientation="vertical"
                     android:gravity="center">
 
                     <TextView
@@ -82,11 +83,13 @@
                         android:text="Registros"
                         android:textColor="@color/colorBlackText" />
 
+                    <CheckBox
+                        android:id="@+id/checkBoxEliminarDataTmProduc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Se eliminará los registros que contiene el almacen." />
+
                 </LinearLayout>
-
-
-
-
 
             </RelativeLayout>
 
@@ -97,12 +100,16 @@
             android:layout_marginTop="8dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingBottom="50dp"
             android:gravity="center">
 
-            <ListView
-                android:id="@+id/listViewAlmacen"
+
+            <com.baoyz.swipemenulistview.SwipeMenuListView
+                android:id="@+id/listViewSwipAlmacen"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_key_custom"/>
+
         </LinearLayout>
 
     </LinearLayout>

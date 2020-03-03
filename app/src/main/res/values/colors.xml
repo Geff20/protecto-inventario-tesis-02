@@ -17,4 +17,13 @@
     <color name="colorPrimaryLightTwo">#B3E5FC</color>
     <color name="colorAccentTwo">#009688</color>
     <color name="floatingButtonBgTwo">#F44336</color>
+
+    <color name="colorError">#ff4444</color>
+    <color name="colorWarningDark">#FF8800</color>
+    <color name="colorSuccessColor">#00C851</color>
+
+    <color name="pressed_color">#4d90fe</color>
+    <color name="default_color">#ffffff</color>
+
+
 </resources>

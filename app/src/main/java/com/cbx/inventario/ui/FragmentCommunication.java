@@ -1,49 +1,35 @@
 package com.cbx.inventario.ui;
 
 import android.annotation.SuppressLint;
-import android.app.ProgressDialog;
-import android.content.ActivityNotFoundException;
-import android.content.ContentValues;
-import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.os.AsyncTask;
-import android.os.Build;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
 import android.os.Environment;
-import android.os.FileUtils;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.cbx.inventario.Config.app;
+
 import com.cbx.inventario.DAO.HelperDB;
 import com.cbx.inventario.DAO.TmproduDAO;
-import com.cbx.inventario.DAO.UserDAO;
 import com.cbx.inventario.DashboardActivity;
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.Tmprodu;
-import com.cbx.inventario.Models.User;
 import com.cbx.inventario.R;
 import com.google.android.material.button.MaterialButton;
-import com.opencsv.CSVParser;
-import com.opencsv.CSVParserBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.opencsv.CSVReader;
-import com.opencsv.CSVReaderBuilder;
-import com.opencsv.exceptions.CsvValidationException;
+
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -51,8 +37,7 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.nio.channels.FileChannel;
-import java.nio.charset.Charset;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 
@@ -119,14 +104,14 @@ public class FragmentCommunication extends Fragment {
         textViewImportarDirectory = view.findViewById(R.id.textViewImportarDirectory);
         textViewImportarDirectory.setText(urlCSV);
 
+
         btnImportar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (runningTask != null){
                     runningTask.cancel(true);
-                }else{
-                    runningTask = new RegisterOperation().execute("");
                 }
+                runningTask = new RegisterOperation().execute("");
             }
         });
 
@@ -217,6 +202,25 @@ public class FragmentCommunication extends Fragment {
             runningTask.cancel(true);
     }
 
+    public void openSnackbarLongClose(String mensaje){
+    Snackbar.make(Objects.requireNonNull(getActivity()).findViewById(android.R.id.content), mensaje, Snackbar.LENGTH_LONG)
+            .setAction("Cerrar", new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                }
+            }).show();
+    };
+
+    public void openSnackbarLong(String mensaje){
+        Snackbar snackBar = Snackbar.make(Objects.requireNonNull(getActivity()).findViewById(android.R.id.content), mensaje, Snackbar.LENGTH_LONG);
+        snackBar.show();
+    }
+
+    public void openSnackbarShort(String mensaje){
+        Snackbar snackBar = Snackbar.make(Objects.requireNonNull(getActivity()).findViewById(android.R.id.content), mensaje, Snackbar.LENGTH_SHORT);
+        snackBar.show();
+    }
+
     private class RegisterOperation extends AsyncTask<String, Void, String>  {
         @Override
         protected String doInBackground(String... params) {
@@ -227,6 +231,7 @@ public class FragmentCommunication extends Fragment {
                     e.printStackTrace();
                 }
             }
+
             textViewImportarFileName.setText("");
             textViewImportarFileSize.setText("");
             textViewImportarFileType.setText("");
@@ -252,17 +257,18 @@ public class FragmentCommunication extends Fragment {
                 double mimeFileSize = fileExist.length();
 
                 try {
+                    TmproduDAO objData = new TmproduDAO(getContext());
+                    objData.openSQLite(true);
+                    objData.deleteProductAll();
+                    objData.closeSQLite();
+
                     btnImportar.setEnabled(false);
                     int cantItemsImport = 0;
-
                     BufferedReader buffer = new BufferedReader(new FileReader(urlFile));
                     String line = "";
                     while ((line = buffer.readLine()) != null) {
                         String[] str = line.split(separadorCSV, 2);
-//                           if(str.length !=2){
-//                                break;
-//                           };
-                        registerProduct(str[0], str[1]);
+                        registerProduct(str[0].trim(), str[1].trim());
                         cantItemsImport++;
                     }
 
@@ -273,10 +279,16 @@ public class FragmentCommunication extends Fragment {
                     btnImportar.setEnabled(true);
                     btnImportar.setText("Importar");
                     ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
-                    Toast.makeText(getContext(), "Se importaron con éxito.", Toast.LENGTH_SHORT).show();
+
+                    if(cantItemsImport>1){
+                        openSnackbarLong("Se importaron con éxito.");
+                    }else{
+                        openSnackbarLongClose("El archivo no tiene contenido");
+                    }
+
                 } catch (FileNotFoundException e) {
                     e.printStackTrace();
-                    Toast.makeText(getContext(), "Error: El archivo TMPRODU.csv no existe. ", Toast.LENGTH_SHORT).show();
+                    openSnackbarLong("El archivo TMPRODU.csv no existe.");
                     ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
                     btnImportar.setEnabled(true);
                     btnImportar.setText("Importar");
@@ -287,15 +299,17 @@ public class FragmentCommunication extends Fragment {
                     btnImportar.setText("Importar");
                 }
             } else {
-                Toast.makeText(getContext(), "Error: El archivo TMPRODU.csv no existe. ", Toast.LENGTH_SHORT).show();
+                btnImportar.setEnabled(true);
+                btnImportar.setText("Importar");
+                openSnackbarLong("El archivo TMPRODU.csv no existe.");
                 ((DashboardActivity) Objects.requireNonNull(getActivity())).hideRelativeLayout();
             }
         }
 
         @Override
         protected void onPreExecute() {
+            Toast.makeText(getContext(), "Empezo a importar la data, por favor manténga abierto la ventana.", Toast.LENGTH_SHORT).show();
             ((DashboardActivity) Objects.requireNonNull(getActivity())).showRelativeLayout();
-            Toast.makeText(getContext(), "Empezo a importar la data, por favor manténgan abierto la ventana.", Toast.LENGTH_LONG).show();
         }
 
         @Override

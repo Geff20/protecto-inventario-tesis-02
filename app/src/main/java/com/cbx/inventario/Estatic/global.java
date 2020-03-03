@@ -1,5 +1,6 @@
 package com.cbx.inventario.Estatic;
 
+import com.cbx.inventario.Models.Setting;
 import com.cbx.inventario.Models.User;
 
 import java.util.List;
@@ -7,4 +8,5 @@ import java.util.List;
 public class global {
     public static  int idUser;
     public static List<User> userList;
+    public static List<Setting> settingList;
 }

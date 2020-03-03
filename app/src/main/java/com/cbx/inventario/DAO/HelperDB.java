@@ -9,8 +9,8 @@ public class HelperDB extends SQLiteOpenHelper {
     private static final int DATABASE_VERSION = 3;
 
     private static final String TABLE_USERS = "users";
-    private static final String TABLE_ALMACEN = "almacen";
-    private static final String TABLE_TMINVEN = "tminven_i";
+    private static final String TABLE_ALMACEN = "tmalmacen";
+    private static final String TABLE_TMINVEN = "tminventario";
     private static final String TABLE_TMCONFIG = "tmconfig";
     private static final String TABLE_TMPRODU = "tmprodu";
     private static final String TABLE_TMTIPOARCHIVO = "tmtipoarchivo";
@@ -31,15 +31,15 @@ public class HelperDB extends SQLiteOpenHelper {
             ");";
 
     private static final String table_tminven = "CREATE TABLE " + TABLE_TMINVEN + "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
-            "nvcNoAlmac INTEGER DEFAULT NULL REFERENCES " + TABLE_ALMACEN + " (id) ON UPDATE CASCADE ON DELETE SET NULL," +
-            "nvcNoUbica VARCHAR(50) DEFAULT NULL, nvcCoCampoAux VARCHAR(30) DEFAULT NULL, nvcCoProdu VARCHAR(20) DEFAULT NULL," +
-            "intNuRegis VARCHAR(20) DEFAULT NULL, intNuTermi VARCHAR(20) DEFAULT NULL, dttFeRegis VARCHAR (20) DEFAULT NULL, intFlNuevo INTEGER DEFAULT NULL," +
+            "nvcNoAlmac VARCHAR(191) DEFAULT NULL," +
+            "nvcNoUbica VARCHAR(191) DEFAULT NULL, nvcCoCampoAux VARCHAR(191) DEFAULT NULL, nvcCoProdu VARCHAR(191) DEFAULT NULL," +
+            "intNuRegis VARCHAR(191) DEFAULT NULL, intNuTermi VARCHAR(191) DEFAULT NULL, dttFeRegis VARCHAR (191) DEFAULT NULL, intFlNuevo INTEGER DEFAULT NULL," +
             timestamp +
             ");";
 
     private static final String table_config = "CREATE TABLE " + TABLE_TMCONFIG + "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
-            "strDescripcion VARCHAR(50) DEFAULT NULL, flgEstado VARCHAR(5) DEFAULT NULL, strValor VARCHAR(30) DEFAULT NULL," +
-            "strSeparador VARCHAR(50) DEFAULT NULL, intCabecera NUMERIC(30) DEFAULT NULL," +
+            "strDescripcion VARCHAR(200) DEFAULT NULL, flgEstado INTEGER NOT NULL DEFAULT  0, strValor VARCHAR(200) DEFAULT NULL," +
+            "strSeparador VARCHAR(200) DEFAULT NULL, intCabecera NUMERIC(200) DEFAULT NULL," +
             timestamp +
             ");";
 

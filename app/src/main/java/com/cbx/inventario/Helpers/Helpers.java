@@ -31,9 +31,11 @@ import java.io.FileWriter;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Objects;
 import java.util.TimeZone;
 
 import com.cbx.inventario.Config.app;
+import com.muddzdev.styleabletoast.StyleableToast;
 
 public class Helpers {
     private static final int MY_PERMISSIONS_REQUEST_READ_EXTERNAL_STORAGE = 7;
@@ -168,4 +170,28 @@ public class Helpers {
             }
         }
     }
+
+
+
+    public static void Toast(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.defaultToast).show();
+    }
+
+    public static void ToastError(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorToast).show();
+    }
+
+    public static void ToastErrorIcon(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorToastIcon).show();
+    }
+
+    public static void ToastWarning(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorWarning).show();
+    }
+
+    public static void ToastWarningIcon(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorWarningIcon).show();
+    }
+
+
 }

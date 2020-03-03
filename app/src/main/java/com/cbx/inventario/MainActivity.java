@@ -12,6 +12,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -22,8 +23,10 @@ import android.widget.Toast;
 import com.cbx.inventario.Config.app;
 import com.cbx.inventario.DAO.HelperDB;
 import com.cbx.inventario.DAO.UserDAO;
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Auth;
 import com.cbx.inventario.Helpers.Helpers;
+import com.cbx.inventario.Helpers.SettingHelper;
 import com.cbx.inventario.Models.User;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
@@ -48,20 +51,22 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        SettingHelper.setSettingGlobal(MainActivity.this);
+
         txtViewVersion = (TextView) findViewById(R.id.textVersionApp);
         txtPassword = (TextInputLayout) findViewById(R.id.loginPassword);
         btnIngresar = (Button) findViewById(R.id.loginBtn);
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
-        //Helpers.checkFolder(this, MainActivity.this);
+
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String lvclave = txtPassword.getEditText().getText().toString();
                 if (lvclave.equals("")) {
-                    Toast.makeText(MainActivity.this, "Ingrese su Contraseña", Toast.LENGTH_SHORT).show();
+                    Helpers.ToastErrorIcon(MainActivity.this,"Ingrese su contraseña");
                     txtPassword.requestFocus();
                     return;
                 } else {
@@ -76,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
             startActivity(intent);
         } else {
-            Toast.makeText(MainActivity.this, "Contraseña incorrecto", Toast.LENGTH_SHORT).show();
+            Helpers.ToastErrorIcon(MainActivity.this,"Contraseña incorrecto");
         }
     }
 

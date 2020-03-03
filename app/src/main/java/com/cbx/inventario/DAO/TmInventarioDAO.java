@@ -1,0 +1,84 @@
+package com.cbx.inventario.DAO;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import com.cbx.inventario.Helpers.Helpers;
+import com.cbx.inventario.Models.TmInventario;
+
+import java.util.ArrayList;
+
+public class TmInventarioDAO {
+    private final String tableName = "tminventario";
+    private String dateTime = Helpers.getCurrentDate();
+    private Context context;
+    private HelperDB helper;
+    private SQLiteDatabase midb;
+
+    public TmInventarioDAO(Context contexto) {
+        this.context = contexto;
+    }
+
+    public TmInventarioDAO openSQLite(boolean accion) {
+        helper = new HelperDB(context);
+        midb = helper.openBD(accion);
+        return this;
+    }
+
+    public void closeSQLite() {
+        helper.close();
+    }
+
+    public void deleteTmInventarioAll() {
+        midb.execSQL("delete from " + tableName);
+        midb.execSQL("delete from sqlite_sequence where name='" + tableName + "'");
+    }
+
+    public long createInventario(TmInventario objE) {
+        ContentValues content = new ContentValues();
+        content.put("nvcNoAlmac", objE.getNvcNoAlmac());
+        content.put("nvcNoUbica", objE.getNvcNoUbica());
+        content.put("nvcCoCampoAux", objE.getNvcCoCampoAux());
+        content.put("nvcCoProdu", objE.getNvcCoProdu());
+        content.put("intNuRegis", objE.getIntNuRegis());
+        content.put("intNuTermi", objE.getIntNuTermi());
+        content.put("dttFeRegis", dateTime);
+        content.put("intFlNuevo", objE.getIntFlNuevo());
+        content.put("created_at", dateTime);
+        content.put("updated_at", dateTime);
+        return midb.insert(tableName, null, content);
+    }
+
+    public boolean deleteInventarioRelacion(String nomAlmacen) {
+        String clausula_where = "nvcNoAlmac=?";
+        String[] argumentos_where = {nomAlmacen + ""};
+        int i = midb.delete(tableName, clausula_where, argumentos_where);
+        return i > 0;
+    }
+
+    public ArrayList<TmInventario> getInventarioList() {
+        Cursor c = midb.rawQuery("select * from " + tableName +" ORDER BY id DESC", null);
+        ArrayList<TmInventario> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new TmInventario(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getString(3),
+                    c.getString(4),
+                    c.getString(5),
+                    c.getString(6),
+                    c.getString(7),
+                    c.getInt(8),
+                    c.getString(9),
+                    c.getString(10),
+                    c.getString(11)
+            ));
+        }
+        c.close();
+        return lista;
+    }
+
+}

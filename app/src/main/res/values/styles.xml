@@ -72,5 +72,56 @@
     </style>
 
 
+    <style name="defaultToast">
+        <item name="stTextColor">#fff</item>
+        <item name="stTextSize">13sp</item>
+        <item name="stColorBackground">#323232</item>
+        <item name="stSolidBackground">true</item>
+        <item name="stStrokeWidth">0dp</item>
+        <item name="stRadius">6dp</item>
+        <item name="android:elevation">34dp</item>
+    </style>
+
+    <style name="errorToast">
+        <item name="stTextColor">#fff</item>
+        <item name="stTextSize">13sp</item>
+        <item name="stColorBackground">@color/colorError</item>
+        <item name="stSolidBackground">true</item>
+        <item name="stStrokeWidth">0dp</item>
+        <item name="stRadius">6dp</item>
+        <item name="android:elevation">34dp</item>
+    </style>
+
+    <style name="errorToastIcon">
+        <item name="stTextColor">#fff</item>
+        <item name="stTextSize">13sp</item>
+        <item name="stIconStart">@drawable/ic_error_outline_24px</item>
+        <item name="stColorBackground">@color/colorError</item>
+        <item name="stSolidBackground">true</item>
+        <item name="stStrokeWidth">0dp</item>
+        <item name="stRadius">6dp</item>
+        <item name="android:elevation">34dp</item>
+    </style>
+
+    <style name="errorWarning">
+        <item name="stTextColor">#fff</item>
+        <item name="stTextSize">13sp</item>
+        <item name="stColorBackground">@color/colorWarningDark</item>
+        <item name="stSolidBackground">true</item>
+        <item name="stStrokeWidth">0dp</item>
+        <item name="stRadius">6dp</item>
+        <item name="android:elevation">34dp</item>
+    </style>
+
+    <style name="errorWarningIcon">
+        <item name="stTextColor">#fff</item>
+        <item name="stTextSize">13sp</item>
+        <item name="stIconStart">@drawable/ic_warning_24px</item>
+        <item name="stColorBackground">@color/colorWarningDark</item>
+        <item name="stSolidBackground">true</item>
+        <item name="stStrokeWidth">0dp</item>
+        <item name="stRadius">6dp</item>
+        <item name="android:elevation">34dp</item>
+    </style>
 
 </resources>

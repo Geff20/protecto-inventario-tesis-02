@@ -10,13 +10,38 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
+import android.widget.TextView;
+
+import com.cbx.inventario.Adapters.SpinAlmacenAdapter;
+import com.cbx.inventario.DAO.TmInventarioDAO;
+import com.cbx.inventario.DAO.WarehouseDAO;
+import com.cbx.inventario.Estatic.GlobalEstatic;
+import com.cbx.inventario.Helpers.Helpers;
+import com.cbx.inventario.Helpers.SettingHelper;
+import com.cbx.inventario.Models.Setting;
+import com.cbx.inventario.Models.TmInventario;
+import com.cbx.inventario.Models.Warehouse;
+import com.google.android.material.button.MaterialButton;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 
 public class FragmentInventory extends Fragment {
 
+    ArrayList<TmInventario> inventarioData = new ArrayList<>();
+    TmInventario tmInventario;
 
     Spinner spinnerAlmacen;
+    MaterialButton btnAgregarNuevoAlmacen;
+    TextView textViewCampoAuxiliar;
+    LinearLayout ly_campoAuxiliarContainer;
+
+    List<Warehouse> spinnerData;
+    SpinAlmacenAdapter mySpinAdapter;
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
@@ -27,7 +52,7 @@ public class FragmentInventory extends Fragment {
     private OnFragmentInteractionListener mListener;
 
     public FragmentInventory() {
-        // Required empty public constructor
+
     }
 
 
@@ -49,19 +74,77 @@ public class FragmentInventory extends Fragment {
         }
     }
 
+    private void getListaInventario(){
+        TmInventarioDAO db = new TmInventarioDAO(getContext()).openSQLite(false);
+        inventarioData = db.getInventarioList();
+    }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_fragment_inventory, container, false);
 
+        textViewCampoAuxiliar = view.findViewById(R.id.textViewCampoAuxiliar);
+        ly_campoAuxiliarContainer = view.findViewById(R.id.ly_estadoContainer);
+        btnAgregarNuevoAlmacen = view.findViewById(R.id.btnAgregarNuevoAlmacen);
         spinnerAlmacen = view.findViewById(R.id.almacenSpinner);
-        ArrayAdapter<CharSequence> adapterSpinner = ArrayAdapter.createFromResource(getActivity().getApplicationContext(), R.array.almacen_array, android.R.layout.simple_spinner_item);
-        adapterSpinner.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerAlmacen.setAdapter(adapterSpinner);
+        setDataSpinnerAlm();
+        getListaInventario();
+        setConfigInventarioControls();
 
+        btnAgregarNuevoAlmacen.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ((DashboardActivity) Objects.requireNonNull(getActivity())).changeFragmentAlmacen();
+            }
+        });
 
         return view;
     }
 
+    public void createDataFaik(){
+        TmInventarioDAO dataDAO = new TmInventarioDAO(getContext()).openSQLite(true);
+
+        dataDAO.createInventario(new TmInventario(
+                "A1",
+                "Ubicacion",
+                null,
+                "091",
+                "1",
+                "8",
+                4
+        ));
+        dataDAO.createInventario(new TmInventario(
+                "A1",
+                "Ubicacion A1",
+                null,
+                "092",
+                "1",
+                "8",
+                4
+        ));
+
+        dataDAO.createInventario(new TmInventario(
+                "A3",
+                "Ubicacion A3",
+                "Zapatillas nuevas",
+                "093",
+                "1",
+                "8",
+                5
+        ));
+
+        dataDAO.createInventario(new TmInventario(
+                "A3",
+                "Ubicacion A5",
+                "Zapatillas nuevas",
+                "094",
+                "1",
+                "8",
+                5
+        ));
+
+        dataDAO.closeSQLite();
+    }
 
     public void onButtonPressed(Uri uri) {
         if (mListener != null) {
@@ -78,5 +161,25 @@ public class FragmentInventory extends Fragment {
 
     public interface OnFragmentInteractionListener {
         void onFragmentInteraction(Uri uri);
+    }
+
+    public void setDataSpinnerAlm(){
+        WarehouseDAO db = new WarehouseDAO(getContext()).openSQLite(false);
+        spinnerData = db.getListSpinner();
+        mySpinAdapter = new SpinAlmacenAdapter(Objects.requireNonNull(getContext()), (ArrayList<Warehouse>) spinnerData);
+        spinnerAlmacen.setAdapter(mySpinAdapter);
+    }
+
+    public void setConfigInventarioControls(){
+        List<Setting> settingList;
+        if (SettingHelper.getCountSetting()){
+            settingList = GlobalEstatic.settingList;
+            if (settingList.get(3).getFlgEstado()==1){
+                textViewCampoAuxiliar.setVisibility(View.VISIBLE);
+                ly_campoAuxiliarContainer.setVisibility(View.VISIBLE);
+                textViewCampoAuxiliar.setText(settingList.get(3).getStrValor());
+            }
+
+        }
     }
 }

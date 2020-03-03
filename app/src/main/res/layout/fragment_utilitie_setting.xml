@@ -46,7 +46,7 @@
                     android:gravity="center">
 
                     <EditText
-                        android:id="@+id/editText2"
+                        android:id="@+id/editTextNumeroDeTerminal"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/input_height"
                         android:layout_marginRight="5dp"
@@ -55,16 +55,17 @@
                         android:ems="10"
                         android:inputType="number"
                         android:paddingLeft="8dp"
-                        android:text="1" />
+                        android:text="0" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGrabar"
+                        android:id="@+id/btnGrabarNumeroTerminal"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:icon="@drawable/ic_save_24px"
                         app:iconGravity="textStart"
                         app:cornerRadius="@dimen/buttonCornerRadius"
+                        android:visibility="gone"
                         app:strokeColor="@color/colorPrimary" />
 
                 </LinearLayout>
@@ -109,43 +110,67 @@
                     >
 
                     <CheckBox
-                        android:id="@+id/checkBox3"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/input_height"
-                        android:checked="true"
-                        android:text="Permitir eliminar códigos"
-                        android:theme="@style/MyCheckBox" />
-
-                    <CheckBox
-                        android:id="@+id/checkBox4"
+                        android:id="@+id/checkBoxPermitirCodigoRepetidos"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:text="Permitir códigos repetidos"
                         android:theme="@style/MyCheckBox" />
 
                     <CheckBox
-                        android:id="@+id/checkBox5"
+                        android:id="@+id/checkBoxPermitirEliminarCodigos"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
-                        android:text="Habilitar campo"
-                        android:checked="true"
+                        android:text="Permitir eliminar códigos"
                         android:theme="@style/MyCheckBox" />
 
 
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_height="wrap_content">
+
+                        <CheckBox
+                            android:id="@+id/checkBoxHabilitarCampo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/input_height"
+                            android:text="Habilitar campo"
+                            android:theme="@style/MyCheckBox" />
+
+                        <EditText
+                            android:id="@+id/editTextCampoNuevo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/input_height"
+                            android:layout_marginLeft="15dp"
+                            android:background="@drawable/edit_text_border"
+                            android:ems="10"
+                            android:inputType="text"
+                            android:visibility="gone"
+                            android:paddingLeft="8dp"
+                            />
+
+                    </LinearLayout>
+
+
                     <CheckBox
-                        android:id="@+id/checkBox6"
+                        android:id="@+id/checkBoxDescripcionProductos"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:text="Descripción de productos"
-                        android:checked="true"
                         android:theme="@style/MyCheckBox" />
 
                     <CheckBox
-                        android:id="@+id/checkBox7"
+                        android:id="@+id/checkBoxMostrarTotalRegistros"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:text="Mostrar total de registros"
+                        android:theme="@style/MyCheckBox" />
 
+                    <CheckBox
+                        android:id="@+id/checkBoxMantenerActivoCantidad"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/input_height"
+                        android:text="Mantener activo ingreso cantidad"
                         android:theme="@style/MyCheckBox" />
 
                 </LinearLayout>
@@ -157,7 +182,7 @@
                     android:gravity="end">
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGuardar"
+                        android:id="@+id/btnGuardarConfiguracion"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

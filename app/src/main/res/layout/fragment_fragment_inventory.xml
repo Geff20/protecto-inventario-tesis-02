@@ -59,7 +59,7 @@
                         android:background="@drawable/background_spinner" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnAgregar"
+                        android:id="@+id/btnAgregarNuevoAlmacen"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="50dp"
                         android:layout_height="wrap_content"
@@ -123,11 +123,12 @@
                     android:gravity="center">
 
                     <TextView
-                        android:id="@+id/info_textfdg"
+                        android:id="@+id/textViewCampoAuxiliar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
                         android:layout_marginBottom="5dp"
-                        android:text="Estado"
+                        android:visibility="gone"
                         android:textColor="#000000" />
 
                 </LinearLayout>
@@ -136,6 +137,7 @@
                     android:id="@+id/ly_estadoContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:visibility="gone"
                     android:layout_below="@+id/ly_estadoTitle">
 
                     <CheckBox

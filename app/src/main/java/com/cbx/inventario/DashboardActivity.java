@@ -16,10 +16,13 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Helpers;
+import com.cbx.inventario.Helpers.SettingHelper;
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.snackbar.Snackbar;
 
 public class DashboardActivity extends AppCompatActivity implements
         FragmentUtilities.OnFragmentInteractionListener,
@@ -41,13 +44,17 @@ public class DashboardActivity extends AppCompatActivity implements
     FragmentGenerateFile fragmentGenerateFile;
     FragmentHelp fragmentHelp;
     LinearLayout relativeLayoutProgress;
+    RelativeLayout relativeLayoutMain;
 
+    private String numTerminal = "0";
     ProgressDialog progressDialog;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
-
+        if (SettingHelper.getCountSetting()){
+            numTerminal = GlobalEstatic.settingList.get(0).getStrValor();
+        }
 
         fragmentInventory = new FragmentInventory();
         fragmentWarehouse = new FragmentWarehouse();
@@ -63,9 +70,9 @@ public class DashboardActivity extends AppCompatActivity implements
         bottomAppBar = findViewById(R.id.bottomAppBar);
 
         relativeLayoutProgress = findViewById(R.id.ly_progressBg);
+        relativeLayoutMain = findViewById(R.id.relativeLayoutMain);
 
         setSupportActionBar(toolbarTop);
-
         if (getSupportActionBar() != null) {
             Helpers.setTitleToolbarTop(this, toolbarTop, "Inventario");
         }
@@ -140,25 +147,30 @@ public class DashboardActivity extends AppCompatActivity implements
                 }
 
                 transaction.commit();
-                //startActivity(intent);
                 return true;
             }
         });
     }
 
     public void showRelativeLayout() {
-//     final   ProgressDialog progressDialog  = new ProgressDialog(this);
-//        progressDialog.setMessage("Importando...");
-//        progressDialog.setCanceledOnTouchOutside(false);
-//        progressDialog.setCancelable(false);
-//        progressDialog.show();
         relativeLayoutProgress.setVisibility(View.VISIBLE);
-        // test
     };
 
     public void hideRelativeLayout() {
         relativeLayoutProgress.setVisibility(View.GONE);
     };
+
+    public void setNumTerminalDashboard() {
+        if (SettingHelper.getCountSetting()){
+            numTerminal = GlobalEstatic.settingList.get(0).getStrValor();
+        }
+    }
+
+    public void changeFragmentAlmacen(){
+        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+        transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
+        transaction.commit();
+    }
 
     @Override
     public void onFragmentInteraction(Uri uri) {
@@ -185,7 +197,7 @@ public class DashboardActivity extends AppCompatActivity implements
             case R.id.menuNumberTerminal:
                 new MaterialAlertDialogBuilder(DashboardActivity.this)
                         .setTitle("Numero de terminal")
-                        .setMessage("Su numero de terminal es : 8")
+                        .setMessage("Su numero de terminal es : "+numTerminal)
                         .setPositiveButton("Cerrar", /* listener = */ null).show();
                 return true;
             case R.id.menuAyudaTopBar:
