@@ -12,27 +12,18 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import com.cbx.inventario.Config.app;
-import com.cbx.inventario.DAO.HelperDB;
-import com.cbx.inventario.DAO.UserDAO;
 import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Auth;
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Helpers.SettingHelper;
-import com.cbx.inventario.Models.User;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
-import java.util.List;
 import java.util.Objects;
 
 public class MainActivity extends AppCompatActivity {
@@ -46,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_PERMISSION = 123;
     private static final int PERMISSION_COUNT = 2;
 
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                Helpers.hideKeyboard(MainActivity.this);
                 String lvclave = txtPassword.getEditText().getText().toString();
                 if (lvclave.equals("")) {
                     Helpers.ToastErrorIcon(MainActivity.this,"Ingrese su contraseña");

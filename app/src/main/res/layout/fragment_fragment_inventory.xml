@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     tools:context=".FragmentInventory">
 
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -61,7 +60,7 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAgregarNuevoAlmacen"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="50dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="5dp"
                         android:gravity="center"
@@ -96,15 +95,14 @@
                     android:gravity="center">
 
                     <CheckBox
-                        android:id="@+id/checkBox2"
+                        android:id="@+id/checkBoxUbic"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
-                        android:checked="true"
                         android:text=""
                         android:theme="@style/MyCheckBox" />
 
                     <EditText
-                        android:id="@+id/editText"
+                        android:id="@+id/editTextUbicacion"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:layout_toRightOf="@+id/checkBox2"
@@ -144,7 +142,6 @@
                         android:id="@+id/checkBox3"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
-                        android:checked="true"
                         android:text=""
                         android:theme="@style/MyCheckBox" />
 
@@ -215,7 +212,7 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnGrabar"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="50dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="5dp"
                         android:gravity="center"
@@ -282,7 +279,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="50dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="5dp"
                         android:gravity="center"
@@ -293,7 +290,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                        android:layout_width="50dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:gravity="center"

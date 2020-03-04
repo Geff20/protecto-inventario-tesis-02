@@ -15,6 +15,8 @@ import android.os.Build;
 import android.os.Environment;
 import android.telephony.TelephonyManager;
 import android.util.Log;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
 
 import androidx.appcompat.widget.Toolbar;
@@ -171,7 +173,15 @@ public class Helpers {
         }
     }
 
-
+    public static void hideKeyboard(Activity activity) {
+        InputMethodManager imm = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        View view = activity.getCurrentFocus();
+        if (view == null) {
+            view = new View(activity);
+        }
+        assert imm != null;
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+    }
 
     public static void Toast(Context context,String mensage){
         StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.defaultToast).show();
@@ -182,16 +192,23 @@ public class Helpers {
     }
 
     public static void ToastErrorIcon(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorToastIcon).show();
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorIconToast).show();
     }
 
     public static void ToastWarning(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorWarning).show();
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.warningToast).show();
     }
 
     public static void ToastWarningIcon(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorWarningIcon).show();
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.warningIconToast).show();
     }
 
+   public static void ToastSuccess(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.successToast).show();
+    }
+
+    public static void ToastSuccessIcon(Context context,String mensage){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.successIconToast).show();
+    }
 
 }

@@ -1,6 +1,7 @@
 package com.cbx.inventario;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -24,6 +25,7 @@ import com.cbx.inventario.Models.Setting;
 import com.cbx.inventario.Models.TmInventario;
 import com.cbx.inventario.Models.Warehouse;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -87,6 +89,7 @@ public class FragmentInventory extends Fragment {
         ly_campoAuxiliarContainer = view.findViewById(R.id.ly_estadoContainer);
         btnAgregarNuevoAlmacen = view.findViewById(R.id.btnAgregarNuevoAlmacen);
         spinnerAlmacen = view.findViewById(R.id.almacenSpinner);
+
         setDataSpinnerAlm();
         getListaInventario();
         setConfigInventarioControls();
@@ -166,8 +169,25 @@ public class FragmentInventory extends Fragment {
     public void setDataSpinnerAlm(){
         WarehouseDAO db = new WarehouseDAO(getContext()).openSQLite(false);
         spinnerData = db.getListSpinner();
+        checkSizeAlm();
         mySpinAdapter = new SpinAlmacenAdapter(Objects.requireNonNull(getContext()), (ArrayList<Warehouse>) spinnerData);
         spinnerAlmacen.setAdapter(mySpinAdapter);
+    }
+
+    public void checkSizeAlm(){
+        if (spinnerData.size() ==0){
+            new MaterialAlertDialogBuilder(getContext())
+                    .setTitle("Registro de inventario")
+                    .setMessage("No existe ningún almacén registrado. ¿Desea registrar algun almacén?")
+                    .setPositiveButton("Registrar", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            ((DashboardActivity) Objects.requireNonNull(getActivity())).changeFragmentAlmacen();
+                        }
+                    })
+                    .setCancelable(false)
+                    .show();
+        }
     }
 
     public void setConfigInventarioControls(){

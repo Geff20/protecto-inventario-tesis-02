@@ -162,6 +162,7 @@ public class FragmentSetting extends Fragment {
             String dateTime = Helpers.getCurrentDate();
             String idTerminal = editTextNumeroDeTerminal.getText().toString();
 
+
             if (checkBoxHabilitarCampo.isChecked() && editTextCampoNuevo.getText().toString().equals("")) {
                 Helpers.ToastErrorIcon(getContext(),"Ingrese un nombre valido al campo.");
                 editTextCampoNuevo.requestFocus();
@@ -177,6 +178,8 @@ public class FragmentSetting extends Fragment {
                 checkBoxDescripcionProducto.setChecked(false);
                 return;
             }
+
+
 
 
             int updPerCodRepetidos = (checkBoxCodRepetido.isChecked()) ? 1 : 0;
