@@ -139,14 +139,14 @@
                     android:layout_below="@+id/ly_estadoTitle">
 
                     <CheckBox
-                        android:id="@+id/checkBox3"
+                        android:id="@+id/checkBoxCampoAuxiliar"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
                         android:text=""
                         android:theme="@style/MyCheckBox" />
 
                     <EditText
-                        android:id="@+id/editTextde"
+                        android:id="@+id/editTextCampoAuxiliar"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:layout_toRightOf="@+id/checkBox3"
@@ -198,7 +198,7 @@
                     android:gravity="center">
 
                     <EditText
-                        android:id="@+id/editText2"
+                        android:id="@+id/editTextProduct"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/input_height"
                         android:layout_marginRight="5dp"
@@ -210,7 +210,7 @@
                         android:paddingLeft="8dp" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGrabar"
+                        android:id="@+id/btnCheckProducto"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -230,10 +230,11 @@
                     android:layout_below="@+id/li_lnombreproducto">
 
                     <TextView
+                        android:id="@+id/textViewDescripcionProducto"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginBottom="5dp"
-                        android:text="Samsung Galaxy S20 Ultra 5g G988u 108mpx Snapdragon 865 8k"
+                        android:visibility="gone"
                         android:textColor="#000000" />
                 </LinearLayout>
 

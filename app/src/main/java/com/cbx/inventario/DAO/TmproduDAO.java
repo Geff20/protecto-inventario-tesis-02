@@ -2,6 +2,7 @@ package com.cbx.inventario.DAO;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteStatement;
@@ -9,8 +10,10 @@ import android.database.sqlite.SQLiteStatement;
 import com.cbx.inventario.Models.Tmprodu;
 import com.cbx.inventario.Models.User;
 
-public class TmproduDAO {
+import java.util.ArrayList;
 
+public class TmproduDAO {
+    final String tableName = "tmprodu";
     Context context;
     HelperDB helper;
     SQLiteDatabase midb;
@@ -49,4 +52,22 @@ public class TmproduDAO {
     public void closeSQLite() {
         helper.close();
     }
+
+    public ArrayList<Tmprodu> getTmproduByCodPro(String codPord) {
+        Cursor c = midb.rawQuery("select * from " + tableName + " where strCoProdu='" + codPord + "'", null);
+        ArrayList<Tmprodu> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new Tmprodu(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getString(3),
+                    c.getString(4),
+                    c.getString(5)
+            ));
+        }
+        c.close();
+        return lista;
+    }
+
 }

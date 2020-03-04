@@ -5,8 +5,11 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.MenuCompat;
 import androidx.fragment.app.FragmentTransaction;
 
+import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -170,6 +173,16 @@ public class DashboardActivity extends AppCompatActivity implements
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
         transaction.commit();
+    }
+
+    @SuppressLint("ResourceAsColor")
+    public void changeFloatinButtom(boolean state){
+
+        if (state){
+            floatingActionButton.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#ff4444")));
+           //floatingActionButton.setBackgroundColor(R.color.colorError);
+            Helpers.ToastError(DashboardActivity.this,"LLego butto");
+        }
     }
 
     @Override

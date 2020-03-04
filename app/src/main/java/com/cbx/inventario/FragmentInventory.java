@@ -7,22 +7,27 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.cbx.inventario.Adapters.SpinAlmacenAdapter;
 import com.cbx.inventario.DAO.TmInventarioDAO;
+import com.cbx.inventario.DAO.TmproduDAO;
 import com.cbx.inventario.DAO.WarehouseDAO;
 import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Helpers.SettingHelper;
 import com.cbx.inventario.Models.Setting;
 import com.cbx.inventario.Models.TmInventario;
+import com.cbx.inventario.Models.Tmprodu;
 import com.cbx.inventario.Models.Warehouse;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -38,14 +43,20 @@ public class FragmentInventory extends Fragment {
     TmInventario tmInventario;
 
     Spinner spinnerAlmacen;
-    MaterialButton btnAgregarNuevoAlmacen;
-    TextView textViewCampoAuxiliar;
+    MaterialButton btnAgregarNuevoAlmacen, btnCheckProducto;
+    TextView textViewCampoAuxiliar, textViewDescripcionProducto ;
+    EditText editTextUbicacion,editTextCampoAuxiliar, editTextProduct;
+    CheckBox checkBoxUbic, checkBoxCampoAuxiliar;
     LinearLayout ly_campoAuxiliarContainer;
 
     List<Warehouse> spinnerData;
     SpinAlmacenAdapter mySpinAdapter;
+
+    private boolean enableTextDescripcion=false;
+
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
+
 
 
     private String mParam1;
@@ -79,20 +90,30 @@ public class FragmentInventory extends Fragment {
     private void getListaInventario(){
         TmInventarioDAO db = new TmInventarioDAO(getContext()).openSQLite(false);
         inventarioData = db.getInventarioList();
+        //Helpers.Toast(getContext(),"Cantidad "+inventarioData.size());
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_fragment_inventory, container, false);
+        ((DashboardActivity) Objects.requireNonNull(getActivity())).changeFloatinButtom(true);
 
         textViewCampoAuxiliar = view.findViewById(R.id.textViewCampoAuxiliar);
+        textViewDescripcionProducto = view.findViewById(R.id.textViewDescripcionProducto);
         ly_campoAuxiliarContainer = view.findViewById(R.id.ly_estadoContainer);
         btnAgregarNuevoAlmacen = view.findViewById(R.id.btnAgregarNuevoAlmacen);
         spinnerAlmacen = view.findViewById(R.id.almacenSpinner);
+        editTextUbicacion = view.findViewById(R.id.editTextUbicacion);
+        editTextCampoAuxiliar = view.findViewById(R.id.editTextCampoAuxiliar);
+        checkBoxUbic = view.findViewById(R.id.checkBoxUbic);
+        checkBoxCampoAuxiliar = view.findViewById(R.id.checkBoxCampoAuxiliar);
+        editTextProduct = view.findViewById(R.id.editTextProduct);
+        btnCheckProducto = view.findViewById(R.id.btnCheckProducto);
 
         setDataSpinnerAlm();
         getListaInventario();
         setConfigInventarioControls();
+
 
         btnAgregarNuevoAlmacen.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -101,8 +122,65 @@ public class FragmentInventory extends Fragment {
             }
         });
 
+        checkBoxUbic.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (checkBoxUbic.isChecked()){
+                    editTextUbicacion.setEnabled(true);
+                    editTextUbicacion.requestFocus();
+                }else {
+                    editTextUbicacion.setEnabled(false);
+                }
+            }
+        });
+
+        checkBoxCampoAuxiliar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (checkBoxCampoAuxiliar.isChecked()){
+                    editTextCampoAuxiliar.setEnabled(true);
+                    editTextCampoAuxiliar.requestFocus();
+                }else {
+                    editTextCampoAuxiliar.setEnabled(false);
+                }
+            }
+        });
+
+        btnCheckProducto.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                int positionAlmacen = spinnerAlmacen.getSelectedItemPosition();
+
+                if (positionAlmacen<=0){
+                    new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
+                            .setTitle("Inventario")
+                            .setMessage("Seleccione un almacén")
+                            .setNegativeButton("Ok", null)
+                            .setCancelable(false)
+                            .show();
+                }else {
+
+                    int codAlmacen = spinnerData.get(positionAlmacen).getId();
+                    String nombreAlmacen = spinnerData.get(positionAlmacen).getNombre();
+                    String codProducto = editTextProduct.getText().toString().trim();
+
+                    if (enableTextDescripcion){
+                        TmproduDAO tmproduDAOSerh = new TmproduDAO(getContext()).openSQLite(false);
+                        ArrayList<Tmprodu> TmproduSerh = tmproduDAOSerh.getTmproduByCodPro(codProducto);
+                        if (TmproduSerh.size()>0){
+                            textViewDescripcionProducto.setText(TmproduSerh.get(0).getStrDeProdu());
+                        }
+                    }
+
+                    Helpers.ToastSuccessIcon(getContext(),"Almacén "+nombreAlmacen);
+                }
+            }
+        });
+
         return view;
     }
+
 
     public void createDataFaik(){
         TmInventarioDAO dataDAO = new TmInventarioDAO(getContext()).openSQLite(true);
@@ -166,16 +244,25 @@ public class FragmentInventory extends Fragment {
         void onFragmentInteraction(Uri uri);
     }
 
-    public void setDataSpinnerAlm(){
+    private void setDataSpinnerAlm(){
+        Warehouse objWare = new Warehouse(
+                0,
+                "Seleccionar almacén",
+                null,
+                null,
+                null,
+                null
+        );
         WarehouseDAO db = new WarehouseDAO(getContext()).openSQLite(false);
         spinnerData = db.getListSpinner();
+        spinnerData.add(0,objWare);
         checkSizeAlm();
         mySpinAdapter = new SpinAlmacenAdapter(Objects.requireNonNull(getContext()), (ArrayList<Warehouse>) spinnerData);
         spinnerAlmacen.setAdapter(mySpinAdapter);
     }
 
-    public void checkSizeAlm(){
-        if (spinnerData.size() ==0){
+    private void checkSizeAlm(){
+        if (spinnerData.size() ==1 || spinnerData.size() ==0){
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle("Registro de inventario")
                     .setMessage("No existe ningún almacén registrado. ¿Desea registrar algun almacén?")
@@ -190,9 +277,10 @@ public class FragmentInventory extends Fragment {
         }
     }
 
-    public void setConfigInventarioControls(){
+    private void setConfigInventarioControls(){
         List<Setting> settingList;
         if (SettingHelper.getCountSetting()){
+
             settingList = GlobalEstatic.settingList;
             if (settingList.get(3).getFlgEstado()==1){
                 textViewCampoAuxiliar.setVisibility(View.VISIBLE);
@@ -200,6 +288,26 @@ public class FragmentInventory extends Fragment {
                 textViewCampoAuxiliar.setText(settingList.get(3).getStrValor());
             }
 
+            if (settingList.get(4).getFlgEstado()==1){
+                enableTextDescripcion = true;
+                textViewDescripcionProducto.setVisibility(View.VISIBLE);
+            }
+
+
+        }
+
+        if (checkBoxUbic.isChecked()){
+            editTextUbicacion.setEnabled(true);
+            editTextUbicacion.requestFocus();
+        }else {
+            editTextUbicacion.setEnabled(false);
+        }
+
+        if (checkBoxCampoAuxiliar.isChecked()){
+            editTextCampoAuxiliar.setEnabled(true);
+            editTextCampoAuxiliar.requestFocus();
+        }else {
+            editTextCampoAuxiliar.setEnabled(false);
         }
     }
 }
