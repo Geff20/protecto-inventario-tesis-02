@@ -62,6 +62,7 @@ public class UserDAO {
 
     public Cursor getUsers() {
         Cursor c = midb.rawQuery("select * from users", null);
+        c.close();
         return c;
     }
 

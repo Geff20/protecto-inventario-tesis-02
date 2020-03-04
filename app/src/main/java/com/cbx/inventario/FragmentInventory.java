@@ -43,7 +43,7 @@ public class FragmentInventory extends Fragment {
     TmInventario tmInventario;
 
     Spinner spinnerAlmacen;
-    MaterialButton btnAgregarNuevoAlmacen, btnCheckProducto;
+    MaterialButton btnAgregarNuevoAlmacen, btnCheckProducto, buttonAgregarInventario, buttonRemplazarInventario;
     TextView textViewCampoAuxiliar, textViewDescripcionProducto ;
     EditText editTextUbicacion,editTextCampoAuxiliar, editTextProduct;
     CheckBox checkBoxUbic, checkBoxCampoAuxiliar;
@@ -109,6 +109,8 @@ public class FragmentInventory extends Fragment {
         checkBoxCampoAuxiliar = view.findViewById(R.id.checkBoxCampoAuxiliar);
         editTextProduct = view.findViewById(R.id.editTextProduct);
         btnCheckProducto = view.findViewById(R.id.btnCheckProducto);
+        buttonAgregarInventario = view.findViewById(R.id.buttonAgregarInventario);
+        buttonRemplazarInventario = view.findViewById(R.id.buttonRemplazarInventario);
 
         setDataSpinnerAlm();
         getListaInventario();
@@ -175,6 +177,43 @@ public class FragmentInventory extends Fragment {
 
                     Helpers.ToastSuccessIcon(getContext(),"Almacén "+nombreAlmacen);
                 }
+            }
+        });
+
+        buttonAgregarInventario.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String numTerminal = "0";
+                if (SettingHelper.getCountSetting()){
+                    List<Setting> settingList = GlobalEstatic.settingList;
+                    numTerminal = settingList.get(0).getStrValor();
+                }
+                int positionAlmacen = spinnerAlmacen.getSelectedItemPosition();
+                int codAlmacen = spinnerData.get(positionAlmacen).getId();
+                String nombreAlmacen = spinnerData.get(positionAlmacen).getNombre();
+                String codProducto = editTextProduct.getText().toString().trim();
+                String ubiProducto = editTextUbicacion.getText().toString().trim();
+                String camAuxiProducto = editTextCampoAuxiliar.getText().toString().trim();
+
+                TmInventarioDAO dataDAO = new TmInventarioDAO(getContext()).openSQLite(true);
+                dataDAO.createInventario(new TmInventario(
+                        nombreAlmacen,
+                        ubiProducto,
+                        camAuxiProducto,
+                        codProducto,
+                        "1",
+                        numTerminal,
+                        4
+                ));
+                dataDAO.closeSQLite();
+                Helpers.ToastSuccessIcon(getContext(),"Registrado con éxito.");
+            }
+        });
+
+        buttonRemplazarInventario.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
             }
         });
 

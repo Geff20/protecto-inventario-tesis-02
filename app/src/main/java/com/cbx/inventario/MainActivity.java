@@ -45,9 +45,9 @@ public class MainActivity extends AppCompatActivity {
 
         SettingHelper.setSettingGlobal(MainActivity.this);
 
-        txtViewVersion = (TextView) findViewById(R.id.textVersionApp);
-        txtPassword = (TextInputLayout) findViewById(R.id.loginPassword);
-        btnIngresar = (Button) findViewById(R.id.loginBtn);
+        txtViewVersion =  findViewById(R.id.textVersionApp);
+        txtPassword =  findViewById(R.id.loginPassword);
+        btnIngresar =  findViewById(R.id.loginBtn);
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 

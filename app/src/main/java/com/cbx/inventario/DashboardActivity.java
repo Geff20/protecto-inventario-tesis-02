@@ -3,6 +3,7 @@ package com.cbx.inventario;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.MenuCompat;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentTransaction;
 
 import android.annotation.SuppressLint;
@@ -27,13 +28,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
-public class DashboardActivity extends AppCompatActivity implements
-        FragmentUtilities.OnFragmentInteractionListener,
-        FragmentConsultDetailed.OnFragmentInteractionListener,
-        FragmentInventory.OnFragmentInteractionListener,
-        FragmentConsultSummary.OnFragmentInteractionListener,
-        FragmentGenerateFile.OnFragmentInteractionListener,
-        FragmentHelp.OnFragmentInteractionListener {
+public class DashboardActivity extends AppCompatActivity {
 
     FloatingActionButton floatingActionButton;
     BottomAppBar bottomAppBar;
@@ -50,11 +45,20 @@ public class DashboardActivity extends AppCompatActivity implements
     RelativeLayout relativeLayoutMain;
 
     private String numTerminal = "0";
-    ProgressDialog progressDialog;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
+
+        if (findViewById(R.id.fragmentMainContainer) != null) {
+            if (savedInstanceState != null) {
+                return;
+            }
+            FragmentInventory firstFragment = new FragmentInventory();
+            getSupportFragmentManager().beginTransaction().add(R.id.fragmentMainContainer, firstFragment).commit();
+        }
+
         if (SettingHelper.getCountSetting()){
             numTerminal = GlobalEstatic.settingList.get(0).getStrValor();
         }
@@ -80,8 +84,6 @@ public class DashboardActivity extends AppCompatActivity implements
             Helpers.setTitleToolbarTop(this, toolbarTop, "Inventario");
         }
 
-        getSupportFragmentManager().beginTransaction().add(R.id.fragmentMainContainer, fragmentInventory).commit();
-
         floatingActionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -96,7 +98,6 @@ public class DashboardActivity extends AppCompatActivity implements
             public void onClick(View v) {
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
                 transaction.replace(R.id.fragmentMainContainer, fragmentUtilities).commit();
-                //Helpers.enableButtonBack(toolbarTop);
                 Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Utilitarios");
             }
         });
@@ -177,18 +178,12 @@ public class DashboardActivity extends AppCompatActivity implements
 
     @SuppressLint("ResourceAsColor")
     public void changeFloatinButtom(boolean state){
-
         if (state){
             floatingActionButton.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#ff4444")));
-           //floatingActionButton.setBackgroundColor(R.color.colorError);
-            Helpers.ToastError(DashboardActivity.this,"LLego butto");
         }
     }
 
-    @Override
-    public void onFragmentInteraction(Uri uri) {
 
-    }
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {

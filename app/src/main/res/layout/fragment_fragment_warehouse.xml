@@ -53,7 +53,8 @@
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
                         android:ems="10"
-                        android:inputType="textAutoComplete"
+                        android:inputType="textCapCharacters"
+                        android:digits="0123456789abcdefghijklñmnopqrstuvwxyzABCDEFGHIJKLÑMNOPQRSTUVWXYZáéíóúÁÉÍÓÚ "
                         android:paddingLeft="8dp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -109,6 +110,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_key_custom"/>
+
 
         </LinearLayout>
 

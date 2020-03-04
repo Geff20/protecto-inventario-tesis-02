@@ -1,6 +1,5 @@
 package com.cbx.inventario.Adapters;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,7 +18,6 @@ public class WarehouseAdapter extends BaseAdapter {
     LayoutInflater layoutInflater;
     private ArrayList<Warehouse> warehouse;
 
-    TextView tvNam;
 
     public WarehouseAdapter(Context context, ArrayList<Warehouse> warehouse) {
         this.context = context;
@@ -48,12 +46,24 @@ public class WarehouseAdapter extends BaseAdapter {
         return 0;
     }
 
-    @SuppressLint("ViewHolder")
+
     @Override
-    public View getView(int position, View view, ViewGroup viewGroup) {
-        View viewCheck = layoutInflater.inflate(android.R.layout.simple_list_item_1, null);
-        tvNam = viewCheck.findViewById(android.R.id.text1);
-        tvNam.setText(warehouse.get(position).getNombre());
-        return viewCheck;
+    public View getView(int position, View convertView, ViewGroup viewGroup) {
+        final ViewHolder mHolder;
+        if (convertView == null) {
+            convertView = layoutInflater.inflate(R.layout.component_list_item_1, null);
+            mHolder = new ViewHolder();
+            mHolder.mText =  convertView.findViewById(android.R.id.text1);
+            mHolder.mText.setText(warehouse.get(position).getNombre());
+            convertView.setTag(mHolder);
+        } else {
+            mHolder = (ViewHolder) convertView.getTag();
+            mHolder.mText.setText(warehouse.get(position).getNombre());
+        }
+        return convertView;
+    }
+
+    private static class ViewHolder {
+        private TextView mText;
     }
 }

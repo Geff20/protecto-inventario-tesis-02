@@ -4,23 +4,19 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.database.Cursor;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -85,6 +81,7 @@ private TextView  textViewCantidadResultado;
 
     @SuppressLint("SetTextI18n")
     public void listaAlmacen(){
+        almacen.clear();
         WarehouseDAO db = new  WarehouseDAO(getContext()).openSQLite(false);
         almacen = db.getWarehouseList();
         myListAdapter = new WarehouseAdapter(Objects.requireNonNull(getContext()), almacen);
@@ -143,7 +140,7 @@ private TextView  textViewCantidadResultado;
                                     public void onClick(DialogInterface dialog, int which) {
                                         try{
                                             WarehouseDAO dbDelete = new  WarehouseDAO(getContext()).openSQLite(true);
-                                            dbDelete.updatedetails(new Warehouse(almacen.get(position).getId(),editText.getText().toString(),null));
+                                            dbDelete.updatedetails(new Warehouse(almacen.get(position).getId(),editText.getText().toString().toUpperCase(),null));
                                             dbDelete.closeSQLite();
                                             Helpers.Toast(getContext(),"Almacén editado");
                                             listaAlmacen();
@@ -198,7 +195,7 @@ private TextView  textViewCantidadResultado;
         listviewAlmacenSwipeMenu.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Helpers.Toast(getContext(),"Almacén "+ almacen.get(position).getNombre());
+                Helpers.Toast(getContext(),""+ almacen.get(position).getNombre());
             }
         });
 
@@ -223,13 +220,12 @@ private TextView  textViewCantidadResultado;
                                     String nombreAlmacen = editTextNombreAlmacen.getText().toString().trim();
                                     WarehouseDAO objData = new WarehouseDAO(getContext());
                                     objData.openSQLite(true);
-                                    int resultCode = (int) objData.createWarehouse(new Warehouse(0, nombreAlmacen, ""));
+                                    int resultCode = (int) objData.createWarehouse(new Warehouse(0, nombreAlmacen.toUpperCase(), ""));
                                     objData.closeSQLite();
                                     if (resultCode >= 1) {
                                         listaAlmacen();
                                         Helpers.Toast(getContext(),"Se agregó correctamente el almacén.");
                                         editTextNombreAlmacen.setText("");
-
                                     } else {
                                         Helpers.ToastWarningIcon(getContext(),"El registro ya existe.");
                                     }

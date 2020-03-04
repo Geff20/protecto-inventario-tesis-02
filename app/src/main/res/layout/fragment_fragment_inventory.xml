@@ -279,6 +279,7 @@
                         android:paddingLeft="8dp" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonAgregarInventario"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -290,6 +291,7 @@
                         app:strokeColor="@color/colorPrimary" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonRemplazarInventario"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

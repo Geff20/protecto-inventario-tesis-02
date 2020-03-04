@@ -13,5 +13,6 @@
         android:background="@drawable/edit_text_border"
         android:ems="10"
         android:paddingLeft="8dp"
-        android:inputType="textPersonName" />
+        android:inputType="textCapCharacters"
+        android:digits="0123456789abcdefghijklñmnopqrstuvwxyzABCDEFGHIJKLÑMNOPQRSTUVWXYZáéíóúÁÉÍÓÚ " />
 </FrameLayout>
