@@ -49,6 +49,7 @@ public class TmInventarioDAO {
         content.put("created_at", dateTime);
         content.put("updated_at", dateTime);
         return midb.insert(tableName, null, content);
+
     }
 
     public boolean deleteInventarioRelacion(String nomAlmacen) {
@@ -68,7 +69,7 @@ public class TmInventarioDAO {
                     c.getString(2),
                     c.getString(3),
                     c.getString(4),
-                    c.getString(5),
+                    c.getInt(5),
                     c.getString(6),
                     c.getString(7),
                     c.getInt(8),

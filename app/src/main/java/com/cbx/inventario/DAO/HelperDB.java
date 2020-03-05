@@ -33,7 +33,7 @@ public class HelperDB extends SQLiteOpenHelper {
     private static final String table_tminven = "CREATE TABLE " + TABLE_TMINVEN + "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
             "nvcNoAlmac VARCHAR(191) DEFAULT NULL," +
             "nvcNoUbica VARCHAR(191) DEFAULT NULL, nvcCoCampoAux VARCHAR(191) DEFAULT NULL, nvcCoProdu VARCHAR(191) DEFAULT NULL," +
-            "intNuRegis VARCHAR(191) DEFAULT NULL, intNuTermi VARCHAR(191) DEFAULT NULL, dttFeRegis VARCHAR (191) DEFAULT NULL, intFlNuevo INTEGER DEFAULT NULL," +
+            "intNuRegis INTEGER NOT NULL DEFAULT 0, intNuTermi VARCHAR(191) DEFAULT NULL, dttFeRegis VARCHAR (191) DEFAULT NULL, intFlNuevo INTEGER DEFAULT NULL," +
             timestamp +
             ");";
 

@@ -108,7 +108,7 @@
                         android:layout_toRightOf="@+id/checkBox2"
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
-                        android:inputType="textPersonName"
+                        android:inputType="textCapSentences"
                         android:paddingLeft="8dp" />
 
                 </LinearLayout>
@@ -152,7 +152,7 @@
                         android:layout_toRightOf="@+id/checkBox3"
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
-                        android:inputType="textPersonName"
+                        android:inputType="textCapSentences"
                         android:paddingLeft="8dp" />
 
                 </LinearLayout>
@@ -217,8 +217,21 @@
                         android:layout_marginRight="5dp"
                         android:gravity="center"
                         app:cornerRadius="@dimen/buttonCornerRadius"
-                        app:icon="@drawable/ic_search_white_24dp"
+                        app:icon="@drawable/ic_done_outline_24px"
                         app:iconGravity="textStart"
+                        app:strokeColor="@color/colorPrimary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCancelarInventario"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="5dp"
+                        android:gravity="center"
+                        app:cornerRadius="@dimen/buttonCornerRadius"
+                        app:icon="@drawable/ic_close_24px"
+                        app:iconGravity="textStart"
+                        android:visibility="gone"
                         app:strokeColor="@color/colorPrimary" />
 
                 </LinearLayout>
@@ -260,23 +273,28 @@
                     android:gravity="center">
 
                     <CheckBox
-                        android:id="@+id/checkBox7"
+                        android:id="@+id/checkBoxActivoCantidad"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
                         android:text=""
-
+                        android:visibility="gone"
                         android:theme="@style/MyCheckBox" />
 
                     <EditText
-                        android:id="@+id/editTextde7"
+                        android:id="@+id/editTextCantidadProducto"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:layout_marginRight="5dp"
                         android:layout_toRightOf="@+id/checkBox7"
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
+                        android:digits="0123456789"
+                        android:hint="1"
                         android:inputType="number"
-                        android:paddingLeft="8dp" />
+                        android:maxLength="10"
+                        android:paddingStart="8dp"
+                        tools:ignore="RtlSymmetry"
+                        tools:text="1" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/buttonAgregarInventario"

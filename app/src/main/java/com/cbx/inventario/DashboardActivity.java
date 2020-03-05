@@ -107,7 +107,6 @@ public class DashboardActivity extends AppCompatActivity {
             public boolean onMenuItemClick(MenuItem item) {
 
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-                Intent intent = new Intent();
 
                 switch (item.getItemId()) {
                     case R.id.menuInventory:

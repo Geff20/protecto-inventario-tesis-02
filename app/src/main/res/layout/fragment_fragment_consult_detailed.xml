@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorWhite"
     tools:context=".FragmentConsultDetailed">
 
     <RelativeLayout
@@ -54,7 +55,6 @@
 
         <LinearLayout
             android:id="@+id/ly_contenedorBusquedaProducto"
-            android:layout_marginTop="5dp"
             android:layout_below="@+id/ly_headerContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -88,6 +88,7 @@
             android:layout_below="@+id/ly_contenedorBusquedaProducto"
             android:layout_marginTop="5dp"
             android:layout_width="match_parent"
+            android:paddingBottom="50dp"
             android:layout_height="match_parent">
 
 

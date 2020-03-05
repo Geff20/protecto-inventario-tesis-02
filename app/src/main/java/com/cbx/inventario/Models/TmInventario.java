@@ -6,7 +6,7 @@ public class TmInventario {
     private String nvcNoUbica;
     private String nvcCoCampoAux;
     private String nvcCoProdu;
-    private String intNuRegis;
+    private int intNuRegis;
     private String intNuTermi;
     private String dttFeRegis;
     private int intFlNuevo;
@@ -17,7 +17,7 @@ public class TmInventario {
     public TmInventario() {
     }
 
-    public TmInventario(int id, String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, String intNuRegis, String intNuTermi, String dttFeRegis, int intFlNuevo, String deleted_at, String created_at, String updated_at) {
+    public TmInventario(int id, String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, int intNuRegis, String intNuTermi, String dttFeRegis, int intFlNuevo, String deleted_at, String created_at, String updated_at) {
         this.id = id;
         this.nvcNoAlmac = nvcNoAlmac;
         this.nvcNoUbica = nvcNoUbica;
@@ -32,7 +32,7 @@ public class TmInventario {
         this.updated_at = updated_at;
     }
 
-    public TmInventario(int id, String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, String intNuRegis, String intNuTermi, int intFlNuevo) {
+    public TmInventario(int id, String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, int intNuRegis, String intNuTermi, int intFlNuevo) {
         this.id = id;
         this.nvcNoAlmac = nvcNoAlmac;
         this.nvcNoUbica = nvcNoUbica;
@@ -43,7 +43,7 @@ public class TmInventario {
         this.intFlNuevo = intFlNuevo;
     }
 
-    public TmInventario(String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, String intNuRegis, String intNuTermi, int intFlNuevo) {
+    public TmInventario(String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, int intNuRegis, String intNuTermi, int intFlNuevo) {
         this.nvcNoAlmac = nvcNoAlmac;
         this.nvcNoUbica = nvcNoUbica;
         this.nvcCoCampoAux = nvcCoCampoAux;
@@ -93,11 +93,11 @@ public class TmInventario {
         this.nvcCoProdu = nvcCoProdu;
     }
 
-    public String getIntNuRegis() {
+    public int getIntNuRegis() {
         return intNuRegis;
     }
 
-    public void setIntNuRegis(String intNuRegis) {
+    public void setIntNuRegis(int intNuRegis) {
         this.intNuRegis = intNuRegis;
     }
 
