@@ -1,25 +1,38 @@
 package com.cbx.inventario;
 
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import com.cbx.inventario.Adapters.SpinAlmacenAdapter;
 import com.cbx.inventario.Adapters.TmInventarioAdapter;
 import com.cbx.inventario.DAO.TmInventarioDAO;
 import com.cbx.inventario.DAO.WarehouseDAO;
+import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.TmInventario;
 import com.cbx.inventario.Models.Warehouse;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -29,8 +42,10 @@ import java.util.Objects;
 
 public class FragmentConsultDetailed extends Fragment {
 
+    MaterialButton btnBuscarInventario;
     Spinner spinnerAlmacen;
-
+    TextView textViewCantidadRegistro;
+    EditText editTextUbicacion, editTextProducto;
     private ListView listviewProductos;
 
     List<Warehouse> spinnerData;
@@ -52,7 +67,6 @@ public class FragmentConsultDetailed extends Fragment {
     public FragmentConsultDetailed() {
         // Required empty public constructor
     }
-
 
     public static FragmentConsultDetailed newInstance(String param1, String param2) {
         FragmentConsultDetailed fragment = new FragmentConsultDetailed();
@@ -78,9 +92,63 @@ public class FragmentConsultDetailed extends Fragment {
 
         spinnerAlmacen = view.findViewById(R.id.almacenSpinner);
         listviewProductos = view.findViewById(R.id.listviewProductoDetallado);
+        editTextUbicacion = view.findViewById(R.id.editTextUbicacion);
+        editTextProducto = view.findViewById(R.id.editTextProducto);
+        btnBuscarInventario = view.findViewById(R.id.btnBuscarInventario);
+        textViewCantidadRegistro = view.findViewById(R.id.textViewCantidadRegistro);
 
         setDataSpinnerAlm();
         setDataListView();
+
+        editTextProducto.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+                if ((event.getAction() == KeyEvent.ACTION_DOWN) && (keyCode == KeyEvent.KEYCODE_ENTER)) {
+                    if (editTextProducto.getText().toString().trim().equals("")) {
+                        Helpers.ToastWarningIcon(getContext(), "Campo vacío");
+                    }else {
+                        hideKeyboardFrom(Objects.requireNonNull(getContext()),v);
+                        getDataInventario();
+                    }
+                }
+                editTextProducto.setText("");
+                editTextProducto.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        editTextProducto.requestFocus();
+                    }
+                });
+                return false;
+            }
+        });
+
+        btnBuscarInventario.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                hideKeyboardFrom(Objects.requireNonNull(getContext()),v);
+                getDataInventario();
+            }
+        });
+
+        listviewProductos.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                TextView textView = view.findViewById(R.id.tv_codigo);
+                ClipboardManager cm = (ClipboardManager) Objects.requireNonNull(getContext()).getSystemService(Context.CLIPBOARD_SERVICE);
+                assert cm != null;
+                cm.setText(textView.getText().toString());
+                Vibrator v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    assert v != null;
+                    v.vibrate(VibrationEffect.createOneShot(300, VibrationEffect.DEFAULT_AMPLITUDE));
+                } else {
+                    assert v != null;
+                    v.vibrate(300);
+                }
+                Helpers.Toast(getContext(),"Codigo de producto copiado en portapapeles");
+                return false;
+            }
+        });
 
         return view;
     }
@@ -89,7 +157,9 @@ public class FragmentConsultDetailed extends Fragment {
     @Override
     public void onActivityCreated(Bundle state) {
         super.onActivityCreated(state);
-    };
+    }
+
+    ;
 
     public void onButtonPressed(Uri uri) {
         if (mListener != null) {
@@ -109,7 +179,7 @@ public class FragmentConsultDetailed extends Fragment {
     }
 
 
-    private void setDataSpinnerAlm(){
+    private void setDataSpinnerAlm() {
         Warehouse objWare = new Warehouse(
                 0,
                 "Seleccionar almacén",
@@ -120,14 +190,14 @@ public class FragmentConsultDetailed extends Fragment {
         );
         WarehouseDAO db = new WarehouseDAO(getContext()).openSQLite(false);
         spinnerData = db.getListSpinner();
-        spinnerData.add(0,objWare);
+        spinnerData.add(0, objWare);
         checkSizeAlm();
         mySpinAdapter = new SpinAlmacenAdapter(Objects.requireNonNull(getContext()), (ArrayList<Warehouse>) spinnerData);
         spinnerAlmacen.setAdapter(mySpinAdapter);
     }
 
-    private void checkSizeAlm(){
-        if (spinnerData.size() ==1 || spinnerData.size() ==0){
+    private void checkSizeAlm() {
+        if (spinnerData.size() == 1 || spinnerData.size() == 0) {
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle("Registro de inventario")
                     .setMessage("No existe ningún almacén registrado. ¿Desea registrar algun almacén?")
@@ -142,11 +212,55 @@ public class FragmentConsultDetailed extends Fragment {
         }
     }
 
-    private void  setDataListView(){
+    private void setDataListView() {
+        textViewCantidadRegistro.setText("");
+    }
+
+    @SuppressLint("SetTextI18n")
+    private void getDataInventario(){
+
         tmInventarioData.clear();
-        TmInventarioDAO db = new  TmInventarioDAO(getContext()).openSQLite(false);
-        tmInventarioData = db.getInventarioList();
-        myListAdapter = new TmInventarioAdapter(Objects.requireNonNull(getContext()), tmInventarioData);
-        listviewProductos.setAdapter(myListAdapter);
+        textViewCantidadRegistro.setText("");
+
+        int position = spinnerAlmacen.getSelectedItemPosition();
+        String almacen = spinnerData.get(position).getNombre();
+
+        if (position==0){
+            Helpers.ToastErrorIcon(getContext(),"Seleccione un almacén.");
+        }else {
+            tmInventarioData.clear();
+            TmInventarioDAO dbInventario = new TmInventarioDAO(getContext()).openSQLite(false);
+
+            boolean ubicacionEnable = false;
+            boolean productoEnable = false;
+
+            if (!editTextUbicacion.getText().toString().trim().equals("")){
+                ubicacionEnable= true;
+            }
+            if (!editTextProducto.getText().toString().trim().equals("")){
+                productoEnable = true;
+            }
+
+            if (ubicacionEnable && productoEnable){
+                Helpers.Toast(getContext(),"Por todo los campos");
+            }else if (ubicacionEnable){
+                tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacion(almacen.trim(),editTextUbicacion.getText().toString().trim());
+            }else if(productoEnable){
+                tmInventarioData = dbInventario.getInventarioPorAlmacenYProducto(almacen.trim(),editTextProducto.getText().toString().trim());
+            }else {
+                tmInventarioData = dbInventario.getInventarioPorAlmacen(almacen.trim());
+            }
+            myListAdapter = new TmInventarioAdapter(Objects.requireNonNull(getContext()), tmInventarioData);
+            listviewProductos.setAdapter(myListAdapter);
+            textViewCantidadRegistro.setText("Se encontraron "+tmInventarioData.size()+" registros");
+        }
+
+
+    }
+
+    private static void hideKeyboardFrom(Context context, View view) {
+        InputMethodManager imm = (InputMethodManager) context.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        assert imm != null;
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 }

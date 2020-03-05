@@ -57,25 +57,24 @@ public class TmInventarioAdapter extends BaseAdapter {
             mHolder.mTextCodigo =  convertView.findViewById(R.id.tv_codigo);
             mHolder.mTextAlmacen =  convertView.findViewById(R.id.tv_almacen);
             mHolder.mTextUbicacion =  convertView.findViewById(R.id.tv_ubicacion);
-            mHolder.chipCantidad =  convertView.findViewById(R.id.chip_cantidad);
+            mHolder.mTextCantidad =  convertView.findViewById(R.id.textViewCantidadRegistro);
 
             mHolder.mTextCodigo.setText(tmInventario.get(position).getNvcCoProdu());
             mHolder.mTextAlmacen.setText(tmInventario.get(position).getNvcNoAlmac());
             mHolder.mTextUbicacion.setText(tmInventario.get(position).getNvcNoUbica());
-            mHolder.chipCantidad.setText("Cantidad "+tmInventario.get(position).getIntNuRegis());
+            mHolder.mTextCantidad.setText("Cantidad "+tmInventario.get(position).getIntNuRegis());
             convertView.setTag(mHolder);
         } else {
             mHolder = (ViewHolder) convertView.getTag();
             mHolder.mTextCodigo.setText(tmInventario.get(position).getNvcCoProdu());
             mHolder.mTextAlmacen.setText(tmInventario.get(position).getNvcNoAlmac());
             mHolder.mTextUbicacion.setText(tmInventario.get(position).getNvcNoUbica());
-            mHolder.chipCantidad.setText("Cantidad "+tmInventario.get(position).getIntNuRegis());
+            mHolder.mTextCantidad.setText("Cantidad "+tmInventario.get(position).getIntNuRegis());
         }
         return convertView;
     }
 
     private static class ViewHolder {
         private TextView mTextCodigo, mTextAlmacen, mTextUbicacion, mTextCantidad;
-        private Chip chipCantidad;
     }
 }

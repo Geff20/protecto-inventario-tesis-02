@@ -7,21 +7,24 @@
     android:background="@color/colorWhite"
     tools:context=".FragmentConsultDetailed">
 
+
     <RelativeLayout
         android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:layout_margin="@dimen/marginLayout"
-        android:layout_height="match_parent">
+        tools:ignore="UselessParent">
+
         <LinearLayout
             android:id="@+id/ly_headerContent"
             android:layout_width="match_parent"
-            android:orientation="vertical"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
             <TextView
-                android:textColor="@color/colorBlackText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Almacén"/>
+                android:text="Almacén"
+                android:textColor="@color/colorBlackText" />
 
 
             <Spinner
@@ -32,36 +35,38 @@
                 android:background="@drawable/background_spinner" />
 
             <TextView
-                android:textColor="@color/colorBlackText"
-                android:layout_marginTop="5dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ubicación"/>
+                android:layout_marginTop="5dp"
+                android:text="Ubicación"
+                android:textColor="@color/colorBlackText" />
 
             <EditText
-                android:layout_marginTop="5dp"
+                android:id="@+id/editTextUbicacion"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/input_height"
-                android:paddingLeft="6dp"
-                android:background="@drawable/edit_text_border"/>
+                android:layout_marginTop="5dp"
+                android:background="@drawable/edit_text_border"
+                android:inputType="textCapSentences"
+                android:paddingLeft="6dp" />
 
             <TextView
-                android:textColor="@color/colorBlackText"
-                android:layout_marginTop="5dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Producto"/>
+                android:layout_marginTop="5dp"
+                android:text="Producto"
+                android:textColor="@color/colorBlackText" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ly_contenedorBusquedaProducto"
-            android:layout_below="@+id/ly_headerContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_below="@+id/ly_headerContent"
             android:gravity="center">
 
             <EditText
-                android:id="@+id/editText2"
+                android:id="@+id/editTextProducto"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/input_height"
                 android:layout_marginRight="5dp"
@@ -72,30 +77,41 @@
                 android:paddingLeft="8dp" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnGrabar"
+                android:id="@+id/btnBuscarInventario"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                app:cornerRadius="@dimen/buttonCornerRadius"
                 app:icon="@drawable/ic_search_white_24dp"
                 app:iconGravity="textStart"
-                app:cornerRadius="@dimen/buttonCornerRadius"
                 app:strokeColor="@color/colorPrimary" />
 
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ly_listadoDeProductos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:layout_below="@+id/ly_contenedorBusquedaProducto"
             android:layout_marginTop="5dp"
-            android:layout_width="match_parent"
-            android:paddingBottom="50dp"
-            android:layout_height="match_parent">
+            android:orientation="vertical"
+            android:paddingBottom="50dp">
+
+            <TextView
+                android:id="@+id/textViewCantidadRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:text="Hola"
+                android:textColor="@color/colorBlackText" />
+
 
 
             <ListView
                 android:id="@+id/listviewProductoDetallado"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                />
         </LinearLayout>
 
 

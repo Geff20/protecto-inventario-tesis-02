@@ -183,32 +183,32 @@ public class Helpers {
         imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 
-    public static void Toast(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.defaultToast).show();
+    public static void Toast(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.defaultToast).show();
     }
 
-    public static void ToastError(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorToast).show();
+    public static void ToastError(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.errorToast).show();
     }
 
-    public static void ToastErrorIcon(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.errorIconToast).show();
+    public static void ToastErrorIcon(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.errorIconToast).show();
     }
 
-    public static void ToastWarning(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.warningToast).show();
+    public static void ToastWarning(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.warningToast).show();
     }
 
-    public static void ToastWarningIcon(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.warningIconToast).show();
+    public static void ToastWarningIcon(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.warningIconToast).show();
     }
 
-   public static void ToastSuccess(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.successToast).show();
+   public static void ToastSuccess(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.successToast).show();
     }
 
-    public static void ToastSuccessIcon(Context context,String mensage){
-        StyleableToast.makeText(Objects.requireNonNull(context), mensage, Toast.LENGTH_SHORT, R.style.successIconToast).show();
+    public static void ToastSuccessIcon(Context context,String mensaje){
+        StyleableToast.makeText(Objects.requireNonNull(context), mensaje, Toast.LENGTH_SHORT, R.style.successIconToast).show();
     }
 
 }

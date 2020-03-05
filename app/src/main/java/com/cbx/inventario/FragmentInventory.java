@@ -1,5 +1,6 @@
 package com.cbx.inventario;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.media.MediaPlayer;
@@ -13,6 +14,7 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -171,6 +173,7 @@ public class FragmentInventory extends Fragment {
         editTextProduct.setOnKeyListener(new View.OnKeyListener() {
             @Override
             public boolean onKey(View v, int keyCode, KeyEvent event) {
+                hideKeyboardFrom(Objects.requireNonNull(getContext()),v);
                 if ((event.getAction() == KeyEvent.ACTION_DOWN) && (keyCode == KeyEvent.KEYCODE_ENTER)) {
                     if (editTextProduct.getText().toString().trim().equals("")) {
                         Helpers.ToastWarningIcon(getContext(),"Campo vacío");
@@ -424,16 +427,21 @@ public class FragmentInventory extends Fragment {
                                      String campoAuxiliar, String codigoProducto, int cantidadProducto,String numeroTerminal){
         TmInventarioDAO dataDAO = new TmInventarioDAO(getContext()).openSQLite(true);
         int resultCode = (int) dataDAO.createInventario(new TmInventario(
-                almacen,
-                ubicacionProducto,
-                campoAuxiliar,
-                codigoProducto,
+                almacen.trim(),
+                ubicacionProducto.trim(),
+                campoAuxiliar.trim(),
+                codigoProducto.trim(),
                 cantidadProducto,
-                numeroTerminal,
+                numeroTerminal.trim(),
                 0
         ));
         dataDAO.closeSQLite();
         return resultCode >= 1;
     }
 
+    private static void hideKeyboardFrom(Context context, View view) {
+        InputMethodManager imm = (InputMethodManager) context.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        assert imm != null;
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+    }
 }
