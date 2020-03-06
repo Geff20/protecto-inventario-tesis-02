@@ -53,6 +53,12 @@ public class TmInventario {
         this.intFlNuevo = intFlNuevo;
     }
 
+    public TmInventario(String nvcNoAlmac, String nvcNoUbica, int intNuRegis) {
+        this.nvcNoAlmac = nvcNoAlmac;
+        this.nvcNoUbica = nvcNoUbica;
+        this.intNuRegis = intNuRegis;
+    }
+
     public int getId() {
         return id;
     }

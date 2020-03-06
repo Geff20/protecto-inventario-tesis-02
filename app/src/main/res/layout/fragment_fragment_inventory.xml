@@ -99,7 +99,7 @@
                         android:id="@+id/checkBoxUbic"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
-                        android:text=""
+                        android:checked="false"
                         android:theme="@style/MyCheckBox" />
 
                     <EditText
@@ -143,18 +143,17 @@
                         android:id="@+id/checkBoxCampoAuxiliar"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
-                        android:text=""
+                        android:checked="false"
                         android:theme="@style/MyCheckBox" />
 
                     <EditText
                         android:id="@+id/editTextCampoAuxiliar"
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="@dimen/input_height"
-                        android:layout_toRightOf="@+id/checkBox3"
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
                         android:inputType="textCapSentences"
-                        android:paddingLeft="8dp" />
+                        android:paddingStart="8dp" />
 
                 </LinearLayout>
 
@@ -277,7 +276,7 @@
                         android:id="@+id/checkBoxActivoCantidad"
                         android:layout_width="@dimen/input_height"
                         android:layout_height="@dimen/input_height"
-                        android:text=""
+                        android:checked="false"
                         android:visibility="gone"
                         android:theme="@style/MyCheckBox" />
 
@@ -349,22 +348,95 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="Ultimo registro"
+                        android:text="Resumen"
                         android:textColor="#000000" />
 
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/ly_contenedorUltimoRegistro"
+                    android:layout_below="@+id/ly_titleUltimoRegistro"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/ly_titleUltimoRegistro">
+                    android:layout_weight="0.5"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
 
-                    <ListView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+                    <TextView
+                        android:id="@+id/txtjournalname"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="left"
+                        android:text="Último registro"
+                        android:textColor="#000000"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/txtjournalissn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="left"
+                        android:padding="3dp"
+                        android:text="Total producto"
+                        android:textColor="#000000"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/txtjournalif"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="left"
+                        android:padding="3dp"
+                        android:text="Total general"
+                        android:textColor="#000000"
+                        android:textSize="13sp" />
+
+
+
+
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/ly_contenedorUltimoRegistroDetalle"
+                    android:layout_below="@+id/ly_contenedorUltimoRegistro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <TextView
+                        android:id="@+id/txtCodProdUltimoRegistro"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="left"
+                        android:textColor="#000000"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/txtTotalProducto"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="left"
+                        android:padding="3dp"
+                        android:textColor="#000000"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/txtTotalGeneral"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="left"
+                        android:padding="3dp"
+                        android:textColor="#000000"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
             </RelativeLayout>
 
         </androidx.cardview.widget.CardView>

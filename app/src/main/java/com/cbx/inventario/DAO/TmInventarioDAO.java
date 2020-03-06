@@ -4,11 +4,13 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteStatement;
 
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.TmInventario;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class TmInventarioDAO {
     private final String tableName = "tminventario";
@@ -50,6 +52,12 @@ public class TmInventarioDAO {
         content.put("updated_at", dateTime);
         return midb.insert(tableName, null, content);
 
+    }
+
+    public boolean updateCantidadPorCodigoProducto(String nombreAlmacen,String ubicacionProducto, String campoAuxiliar,String codigoProducto,int cantidadProducto) {
+        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis=intNuRegis + "+cantidadProducto+" WHERE nvcNoAlmac='"+nombreAlmacen+"' AND  nvcNoUbica='"+ubicacionProducto+"' AND nvcCoCampoAux='"+campoAuxiliar+"' AND nvcCoProdu='"+codigoProducto+"';");
+        midb.close();
+        return true;
     }
 
     public boolean deleteInventarioRelacion(String nomAlmacen) {
@@ -174,4 +182,66 @@ public class TmInventarioDAO {
         return lista;
     }
 
+    public List<TmInventario> getUltimoRegistro(String alamcen, String ubicacion, String campoAuxiliar, String codigoProducto) {
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='"+campoAuxiliar.trim()+"' AND nvcCoProdu ='"+codigoProducto.trim()+"' ORDER BY id DESC LIMIT 1", null);
+        List<TmInventario> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new TmInventario(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getString(3),
+                    c.getString(4),
+                    c.getInt(5),
+                    c.getString(6),
+                    c.getString(7),
+                    c.getInt(8),
+                    c.getString(9),
+                    c.getString(10),
+                    c.getString(11)
+            ));
+        }
+        c.close();
+        return lista;
+    }
+
+    public List<TmInventario> getTotalRegistro(String alamcen, String ubicacion, String campoAuxiliar) {
+        Cursor c = midb.rawQuery("SELECT nvcNoAlmac, nvcNoUbica, SUM(intNuRegis) AS intNuRegis FROM " + tableName + " WHERE nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='"+campoAuxiliar.trim()+"' GROUP BY nvcNoAlmac, nvcNoUbica", null);
+        List<TmInventario> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new TmInventario(
+                    c.getString(0),
+                    c.getString(1),
+                    c.getInt(2)
+            ));
+        }
+        c.close();
+        return lista;
+    }
+
+
+    // para validar datos
+
+    public List<TmInventario> getSiExisteUnRegistro(String alamcen, String ubicacion, String campoAuxiliar, String codigoProducto) {
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND nvcCoProdu='" + codigoProducto.trim() + "' ", null);
+        List<TmInventario> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new TmInventario(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getString(3),
+                    c.getString(4),
+                    c.getInt(5),
+                    c.getString(6),
+                    c.getString(7),
+                    c.getInt(8),
+                    c.getString(9),
+                    c.getString(10),
+                    c.getString(11)
+            ));
+        }
+        c.close();
+        return lista;
+    }
 }

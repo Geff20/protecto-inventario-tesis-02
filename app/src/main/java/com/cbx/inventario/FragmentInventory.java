@@ -1,5 +1,6 @@
 package com.cbx.inventario;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -47,22 +48,25 @@ public class FragmentInventory extends Fragment {
     TmInventario tmInventario;
 
     Spinner spinnerAlmacen;
-    MaterialButton btnAgregarNuevoAlmacen, btnCheckProducto, btnCancelarInventario, buttonAgregarInventario,  buttonRemplazarInventario;
-    TextView textViewCampoAuxiliar, textViewDescripcionProducto ;
-    EditText editTextUbicacion,editTextCampoAuxiliar, editTextProduct, editTextCantidadProducto;
+    MaterialButton btnAgregarNuevoAlmacen, btnCheckProducto, btnCancelarInventario, buttonAgregarInventario, buttonRemplazarInventario;
+    TextView textViewCampoAuxiliar, textViewDescripcionProducto;
+    EditText editTextUbicacion, editTextCampoAuxiliar, editTextProduct, editTextCantidadProducto;
     CheckBox checkBoxUbic, checkBoxCampoAuxiliar, checkBoxActivoCantidad;
     LinearLayout ly_campoAuxiliarContainer;
-
+    TextView txtCodProdUltimoRegistro, txtTotalProducto, txtTotalGeneral;
     List<Warehouse> spinnerData;
     SpinAlmacenAdapter mySpinAdapter;
 
-    private boolean enableTextDescripcion=false;
+    List<TmInventario> ultimoRegistroData = new ArrayList<>();
+    List<TmInventario> registroTotalData = new ArrayList<>();
+    List<TmInventario> registroSiExisteData = new ArrayList<>();
 
-    MediaPlayer  mp3SoundError, mp3SoundSucces;
+    private boolean enableTextDescripcion = false;
+
+    MediaPlayer mp3SoundError, mp3SoundSucces;
 
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
-
 
 
     private String mParam1;
@@ -93,18 +97,17 @@ public class FragmentInventory extends Fragment {
         }
     }
 
-    private void getListaInventario(){
+    private void getListaInventario() {
         TmInventarioDAO db = new TmInventarioDAO(getContext()).openSQLite(false);
         inventarioData = db.getInventarioList();
-        //Helpers.Toast(getContext(),"Cantidad "+inventarioData.size());
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_fragment_inventory, container, false);
         ((DashboardActivity) Objects.requireNonNull(getActivity())).changeFloatinButtom(true);
-        mp3SoundSucces = MediaPlayer.create(getContext(),R.raw.msm);
-        mp3SoundError = MediaPlayer.create(getContext(),R.raw.error);
+        mp3SoundSucces = MediaPlayer.create(getContext(), R.raw.msm);
+        mp3SoundError = MediaPlayer.create(getContext(), R.raw.error);
 
         textViewCampoAuxiliar = view.findViewById(R.id.textViewCampoAuxiliar);
         textViewDescripcionProducto = view.findViewById(R.id.textViewDescripcionProducto);
@@ -122,11 +125,17 @@ public class FragmentInventory extends Fragment {
         checkBoxActivoCantidad = view.findViewById(R.id.checkBoxActivoCantidad);
         editTextCantidadProducto = view.findViewById(R.id.editTextCantidadProducto);
         btnCancelarInventario = view.findViewById(R.id.btnCancelarInventario);
+        txtCodProdUltimoRegistro = view.findViewById(R.id.txtCodProdUltimoRegistro);
+        txtTotalProducto = view.findViewById(R.id.txtTotalProducto);
+        txtTotalGeneral = view.findViewById(R.id.txtTotalGeneral);
+
+        txtCodProdUltimoRegistro.setText("");
+        txtTotalProducto.setText("");
+        txtTotalGeneral.setText("");
 
         setDataSpinnerAlm();
         getListaInventario();
         setConfigInventarioControls();
-
 
         btnAgregarNuevoAlmacen.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -138,10 +147,10 @@ public class FragmentInventory extends Fragment {
         checkBoxUbic.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (checkBoxUbic.isChecked()){
+                if (checkBoxUbic.isChecked()) {
                     editTextUbicacion.setEnabled(true);
                     editTextUbicacion.requestFocus();
-                }else {
+                } else {
                     editTextUbicacion.setEnabled(false);
                 }
             }
@@ -150,10 +159,10 @@ public class FragmentInventory extends Fragment {
         checkBoxCampoAuxiliar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (checkBoxCampoAuxiliar.isChecked()){
+                if (checkBoxCampoAuxiliar.isChecked()) {
                     editTextCampoAuxiliar.setEnabled(true);
                     editTextCampoAuxiliar.requestFocus();
-                }else {
+                } else {
                     editTextCampoAuxiliar.setEnabled(false);
                 }
             }
@@ -162,9 +171,9 @@ public class FragmentInventory extends Fragment {
         checkBoxActivoCantidad.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (checkBoxActivoCantidad.isChecked()){
+                if (checkBoxActivoCantidad.isChecked()) {
                     editTextCantidadProducto.setEnabled(true);
-                }else {
+                } else {
                     editTextCantidadProducto.setEnabled(false);
                 }
             }
@@ -173,17 +182,17 @@ public class FragmentInventory extends Fragment {
         editTextProduct.setOnKeyListener(new View.OnKeyListener() {
             @Override
             public boolean onKey(View v, int keyCode, KeyEvent event) {
-                hideKeyboardFrom(Objects.requireNonNull(getContext()),v);
+                hideKeyboardFrom(Objects.requireNonNull(getContext()), v);
                 if ((event.getAction() == KeyEvent.ACTION_DOWN) && (keyCode == KeyEvent.KEYCODE_ENTER)) {
                     if (editTextProduct.getText().toString().trim().equals("")) {
-                        Helpers.ToastWarningIcon(getContext(),"Campo vacío");
+                        Helpers.ToastWarningIcon(getContext(), "Campo vacío");
                     } else {
-                        if (enableTextDescripcion){
+                        if (enableTextDescripcion) {
                             TmproduDAO tmproduDAOSerh = new TmproduDAO(getContext()).openSQLite(false);
                             ArrayList<Tmprodu> TmproduSerh = tmproduDAOSerh.getTmproduByCodPro(editTextProduct.getText().toString().trim());
-                            if (TmproduSerh.size()>0){
+                            if (TmproduSerh.size() > 0) {
                                 textViewDescripcionProducto.setText(TmproduSerh.get(0).getStrDeProdu());
-                            }else {
+                            } else {
                                 textViewDescripcionProducto.setText("Producto nuevo");
                             }
                         }
@@ -215,7 +224,7 @@ public class FragmentInventory extends Fragment {
             public void onClick(View v) {
 
                 String numTerminal = "0";
-                if (SettingHelper.getCountSetting()){
+                if (SettingHelper.getCountSetting()) {
                     List<Setting> settingList = GlobalEstatic.settingList;
                     numTerminal = settingList.get(0).getStrValor();
                 }
@@ -247,17 +256,27 @@ public class FragmentInventory extends Fragment {
     }
 
 
+    public interface OnFragmentInteractionListener {
+        void onFragmentInteraction(Uri uri);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+    }
+
     @Override
     public void onDetach() {
         super.onDetach();
         mListener = null;
     }
 
-    public interface OnFragmentInteractionListener {
-        void onFragmentInteraction(Uri uri);
-    }
-
-    private void setDataSpinnerAlm(){
+    private void setDataSpinnerAlm() {
         Warehouse objWare = new Warehouse(
                 0,
                 "Seleccionar almacén",
@@ -268,14 +287,14 @@ public class FragmentInventory extends Fragment {
         );
         WarehouseDAO db = new WarehouseDAO(getContext()).openSQLite(false);
         spinnerData = db.getListSpinner();
-        spinnerData.add(0,objWare);
+        spinnerData.add(0, objWare);
         checkSizeAlm();
         mySpinAdapter = new SpinAlmacenAdapter(Objects.requireNonNull(getContext()), (ArrayList<Warehouse>) spinnerData);
         spinnerAlmacen.setAdapter(mySpinAdapter);
     }
 
-    private void checkSizeAlm(){
-        if (spinnerData.size() ==1 || spinnerData.size() ==0){
+    private void checkSizeAlm() {
+        if (spinnerData.size() == 1 || spinnerData.size() == 0) {
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle("Registro de inventario")
                     .setMessage("No existe ningún almacén registrado. ¿Desea registrar algun almacén?")
@@ -290,67 +309,72 @@ public class FragmentInventory extends Fragment {
         }
     }
 
-    private void setConfigInventarioControls(){
+    private void setConfigInventarioControls() {
         List<Setting> settingList;
-        if (SettingHelper.getCountSetting()){
+        if (SettingHelper.getCountSetting()) {
 
             settingList = GlobalEstatic.settingList;
-            if (settingList.get(3).getFlgEstado()==1){
+            if (settingList.get(3).getFlgEstado() == 1) {
                 textViewCampoAuxiliar.setVisibility(View.VISIBLE);
                 ly_campoAuxiliarContainer.setVisibility(View.VISIBLE);
                 textViewCampoAuxiliar.setText(settingList.get(3).getStrValor());
             }
 
             // Habilitar el campo de mostrar descripcion del producto
-            if (settingList.get(4).getFlgEstado()==1){
+            if (settingList.get(4).getFlgEstado() == 1) {
                 enableTextDescripcion = true;
                 textViewDescripcionProducto.setVisibility(View.VISIBLE);
             }
 
             // Mostrar checbox si esta activo PERMITIR CODIGO REPETIDO
-            if (settingList.get(1).getFlgEstado()==1){
+            if (settingList.get(1).getFlgEstado() == 1) {
                 checkBoxActivoCantidad.setVisibility(View.VISIBLE);
             }
 
             // chech checbox cuando esta activo el MANTENER ACTIVO INGRESO DE CANTIDAD
-            if (settingList.get(6).getFlgEstado()==1){
+            if (settingList.get(6).getFlgEstado() == 1) {
                 checkBoxActivoCantidad.setChecked(true);
             }
 
         }
 
-        if (checkBoxUbic.isChecked()){
+        if (checkBoxUbic.isChecked()) {
             editTextUbicacion.setEnabled(true);
             editTextUbicacion.requestFocus();
-        }else {
+        } else {
+            editTextUbicacion.setText("");
             editTextUbicacion.setEnabled(false);
         }
 
-        if (checkBoxCampoAuxiliar.isChecked()){
+        if (checkBoxCampoAuxiliar.isChecked()) {
             editTextCampoAuxiliar.setEnabled(true);
             editTextCampoAuxiliar.requestFocus();
-        }else {
+        } else {
+            editTextUbicacion.setText("");
             editTextCampoAuxiliar.setEnabled(false);
         }
 
-        if (checkBoxActivoCantidad.isChecked()){
+        if (checkBoxActivoCantidad.isChecked()) {
             editTextCantidadProducto.setEnabled(true);
-        }else {
+        } else {
+            editTextUbicacion.setText("");
             editTextCantidadProducto.setEnabled(false);
         }
     }
 
-    private void registerInventary(){
+    private void registerInventary() {
+
+        TmInventarioDAO dbTmInventario = new TmInventarioDAO(getContext()).openSQLite(false);
 
         int positionAlmacen = spinnerAlmacen.getSelectedItemPosition();
-        if (positionAlmacen<=0){
+        if (positionAlmacen <= 0) {
             new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
                     .setTitle("Inventario")
                     .setMessage("Seleccione un almacén")
                     .setNegativeButton("Ok", null)
                     .setCancelable(false)
                     .show();
-        }else if (checkBoxUbic.isChecked() && editTextUbicacion.getText().toString().trim().equals("")){
+        } else if (checkBoxUbic.isChecked() && editTextUbicacion.getText().toString().trim().equals("")) {
             new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
                     .setTitle("Inventario")
                     .setMessage("Ingrese una ubicación")
@@ -362,15 +386,15 @@ public class FragmentInventory extends Fragment {
                     })
                     .setCancelable(false)
                     .show();
-        }else if(checkBoxCampoAuxiliar.isChecked() && editTextCampoAuxiliar.getText().toString().trim().equals("")){
+        } else if (checkBoxCampoAuxiliar.isChecked() && editTextCampoAuxiliar.getText().toString().trim().equals("")) {
             String campoAuxiliarDB = "Auxiliar";
-            if (SettingHelper.getCountSetting()){
+            if (SettingHelper.getCountSetting()) {
                 List<Setting> settingList = GlobalEstatic.settingList;
                 campoAuxiliarDB = settingList.get(3).getStrValor();
             }
             new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
                     .setTitle("Inventario")
-                    .setMessage("Ingrese una "+campoAuxiliarDB.toLowerCase())
+                    .setMessage("Ingrese una " + campoAuxiliarDB.toLowerCase())
                     .setNegativeButton("Ok", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
@@ -379,27 +403,28 @@ public class FragmentInventory extends Fragment {
                     })
                     .setCancelable(false)
                     .show();
-        }else if (editTextProduct.getText().toString().trim().equals("")){
+        } else if (editTextProduct.getText().toString().trim().equals("")) {
             new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
                     .setTitle("Inventario")
                     .setMessage("Ingrese un producto")
                     .setNegativeButton("Ok", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            editTextProduct                .requestFocus();
+                            editTextProduct.requestFocus();
                         }
                     })
                     .setCancelable(false)
                     .show();
-        }else {
+        } else {
             // ESCRIBIR LA LOGICA PARA REGISTRAR EL BD
             String numTerminal = "0";
             int codAlmacen = spinnerData.get(positionAlmacen).getId();
             String nombreAlmacen = spinnerData.get(positionAlmacen).getNombre();
-            String ubicacionProducto= editTextUbicacion.getText().toString().trim();
-            String campoAuxiliar= editTextCampoAuxiliar.getText().toString().trim();
+            String ubicacionProducto = editTextUbicacion.getText().toString().trim();
+            String campoAuxiliar = editTextCampoAuxiliar.getText().toString().trim();
             String codigoProducto = editTextProduct.getText().toString().trim();
-            int cantidadProducto = (int)(Math.random() * 100 + 1);;
+            //int cantidadProducto = (int)(Math.random() * 100 + 1);
+            int cantidadProducto = 1;
 
             List<Setting> settingList;
             if (SettingHelper.getCountSetting()) {
@@ -409,22 +434,58 @@ public class FragmentInventory extends Fragment {
                 // AQUI VA TODO EL PROCESO DE LA VALIDACION
 
                 //cuando esta activado el "permitir codigos repetidos"
-                if(settingList.get(1).getFlgEstado()==1){
-                  boolean registerResponse =  createInventario(nombreAlmacen,ubicacionProducto,campoAuxiliar,codigoProducto,cantidadProducto,numTerminal);
-                  if (registerResponse){
-                      Helpers.Toast(getContext(),"Registrado con éxito");
-                  }else {
-                      Helpers.ToastErrorIcon(getContext(),"No se pudo registrar");
-                      mp3SoundError.start();
-                  }
+
+                if (settingList.get(1).getFlgEstado() == 1) {
+
+                    registroSiExisteData.clear();
+                    registroSiExisteData = dbTmInventario.getSiExisteUnRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+
+                    if (registroSiExisteData.size() > 0) {
+                        if (registroSiExisteData.get(0).getNvcCoProdu().equals(codigoProducto)) {
+                            TmInventarioDAO dbTmInventarioUpdate = new TmInventarioDAO(getContext()).openSQLite(true);
+                            dbTmInventarioUpdate.updateCantidadPorCodigoProducto(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, cantidadProducto);
+                            dbTmInventarioUpdate.closeSQLite();
+                            // SE ACTUALIZA CUANDO YA EXISTE EN BD
+                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                        }
+                    } else {
+                        //CUANDO NO EXISTE EN BD SE REGISTRA
+                        boolean registerResponse = createInventario(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, cantidadProducto, numTerminal);
+                        if (registerResponse) {
+                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                        } else {
+                            Helpers.ToastErrorIcon(getContext(), "No se pudo registrar");
+                            mp3SoundError.start();
+                        }
+                    }
+
+
+                } else if (settingList.get(1).getFlgEstado() == 0) {
+
+                    registroSiExisteData.clear();
+                    registroSiExisteData = dbTmInventario.getSiExisteUnRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+
+                    if (registroSiExisteData.size() > 0) {
+                        getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                        Helpers.ToastErrorIcon(getContext(), "El código ingresado ya existe.");
+                    } else {
+                        boolean registerResponse = createInventario(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, cantidadProducto, numTerminal);
+                        if (registerResponse) {
+                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                        } else {
+                            Helpers.ToastErrorIcon(getContext(), "No se pudo registrar");
+                            mp3SoundError.start();
+                        }
+                    }
+
                 }
 
             }
         }
     }
 
-    private boolean createInventario(String almacen,String ubicacionProducto,
-                                     String campoAuxiliar, String codigoProducto, int cantidadProducto,String numeroTerminal){
+    private boolean createInventario(String almacen, String ubicacionProducto,
+                                     String campoAuxiliar, String codigoProducto, int cantidadProducto, String numeroTerminal) {
         TmInventarioDAO dataDAO = new TmInventarioDAO(getContext()).openSQLite(true);
         int resultCode = (int) dataDAO.createInventario(new TmInventario(
                 almacen.trim(),
@@ -437,6 +498,24 @@ public class FragmentInventory extends Fragment {
         ));
         dataDAO.closeSQLite();
         return resultCode >= 1;
+    }
+
+
+    @SuppressLint("SetTextI18n")
+    private void getUltimoRegistro(String almacen, String ubicacion, String campoAuxiliar, String codigoProducto) {
+        ultimoRegistroData.clear();
+        registroTotalData.clear();
+        TmInventarioDAO dbUltimo = new TmInventarioDAO(getContext()).openSQLite(false);
+        ultimoRegistroData = dbUltimo.getUltimoRegistro(almacen, ubicacion, campoAuxiliar, codigoProducto);
+        registroTotalData = dbUltimo.getTotalRegistro(almacen, ubicacion, campoAuxiliar);
+        if (ultimoRegistroData.size() > 0) {
+            txtCodProdUltimoRegistro.setText("" + ultimoRegistroData.get(0).getNvcCoProdu());
+            txtTotalProducto.setText("" + ultimoRegistroData.get(0).getIntNuRegis());
+        }
+        if (registroTotalData.size() > 0) {
+            txtTotalGeneral.setText("" + registroTotalData.get(0).getIntNuRegis());
+        }
+
     }
 
     private static void hideKeyboardFrom(Context context, View view) {
