@@ -54,18 +54,17 @@ public class TmInventarioDAO {
 
     }
 
-    public boolean updateCantidadPorCodigoProducto(String nombreAlmacen,String ubicacionProducto, String campoAuxiliar,String codigoProducto,int cantidadProducto) {
-        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis=intNuRegis + "+cantidadProducto+" WHERE nvcNoAlmac='"+nombreAlmacen+"' AND  nvcNoUbica='"+ubicacionProducto+"' AND nvcCoCampoAux='"+campoAuxiliar+"' AND nvcCoProdu='"+codigoProducto+"';");
+    public boolean updateCantidadPorCodigoProducto(String nombreAlmacen, String ubicacionProducto, String campoAuxiliar, String codigoProducto, int cantidadProducto) {
+        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis=intNuRegis + " + cantidadProducto + ", updated_at='" + dateTime + "' WHERE nvcNoAlmac='" + nombreAlmacen + "' AND  nvcNoUbica='" + ubicacionProducto + "' AND nvcCoCampoAux='" + campoAuxiliar + "' AND nvcCoProdu='" + codigoProducto + "';");
         midb.close();
         return true;
     }
 
-    public boolean remplazarCantidadPorCodigoProducto(String nombreAlmacen,String ubicacionProducto, String campoAuxiliar,String codigoProducto,int cantidadProducto) {
-        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis='"+cantidadProducto+"' WHERE nvcNoAlmac='"+nombreAlmacen+"' AND  nvcNoUbica='"+ubicacionProducto+"' AND nvcCoCampoAux='"+campoAuxiliar+"' AND nvcCoProdu='"+codigoProducto+"';");
+    public boolean remplazarCantidadPorCodigoProducto(String nombreAlmacen, String ubicacionProducto, String campoAuxiliar, String codigoProducto, int cantidadProducto) {
+        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis='" + cantidadProducto + "', updated_at='" + dateTime + "'  WHERE nvcNoAlmac='" + nombreAlmacen + "' AND  nvcNoUbica='" + ubicacionProducto + "' AND nvcCoCampoAux='" + campoAuxiliar + "' AND nvcCoProdu='" + codigoProducto + "';");
         midb.close();
         return true;
     }
-
 
     public boolean deleteInventarioRelacion(String nomAlmacen) {
         String clausula_where = "nvcNoAlmac=?";
@@ -190,7 +189,7 @@ public class TmInventarioDAO {
     }
 
     public List<TmInventario> getUltimoRegistro(String alamcen, String ubicacion, String campoAuxiliar, String codigoProducto) {
-        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='"+campoAuxiliar.trim()+"' AND nvcCoProdu ='"+codigoProducto.trim()+"' ORDER BY id DESC LIMIT 1", null);
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND nvcCoProdu ='" + codigoProducto.trim() + "' ORDER BY id DESC LIMIT 1", null);
         List<TmInventario> lista = new ArrayList<>();
         while (c.moveToNext()) {
             lista.add(new TmInventario(
@@ -213,7 +212,7 @@ public class TmInventarioDAO {
     }
 
     public List<TmInventario> getTotalRegistro(String alamcen, String ubicacion, String campoAuxiliar) {
-        Cursor c = midb.rawQuery("SELECT nvcNoAlmac, nvcNoUbica, SUM(intNuRegis) AS intNuRegis FROM " + tableName + " WHERE nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='"+campoAuxiliar.trim()+"' GROUP BY nvcNoAlmac, nvcNoUbica", null);
+        Cursor c = midb.rawQuery("SELECT nvcNoAlmac, nvcNoUbica, SUM(intNuRegis) AS intNuRegis FROM " + tableName + " WHERE nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' GROUP BY nvcNoAlmac, nvcNoUbica", null);
         List<TmInventario> lista = new ArrayList<>();
         while (c.moveToNext()) {
             lista.add(new TmInventario(
