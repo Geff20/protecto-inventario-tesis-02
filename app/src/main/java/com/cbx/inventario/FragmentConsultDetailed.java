@@ -173,11 +173,9 @@ public class FragmentConsultDetailed extends Fragment {
         mListener = null;
     }
 
-
     public interface OnFragmentInteractionListener {
         void onFragmentInteraction(Uri uri);
     }
-
 
     private void setDataSpinnerAlm() {
         Warehouse objWare = new Warehouse(
@@ -242,7 +240,7 @@ public class FragmentConsultDetailed extends Fragment {
             }
 
             if (ubicacionEnable && productoEnable){
-                Helpers.Toast(getContext(),"Por todo los campos");
+                tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacionYProducto(almacen.trim(),editTextUbicacion.getText().toString().trim(),editTextProducto.getText().toString().trim());
             }else if (ubicacionEnable){
                 tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacion(almacen.trim(),editTextUbicacion.getText().toString().trim());
             }else if(productoEnable){
@@ -250,12 +248,11 @@ public class FragmentConsultDetailed extends Fragment {
             }else {
                 tmInventarioData = dbInventario.getInventarioPorAlmacen(almacen.trim());
             }
+
             myListAdapter = new TmInventarioAdapter(Objects.requireNonNull(getContext()), tmInventarioData);
             listviewProductos.setAdapter(myListAdapter);
             textViewCantidadRegistro.setText("Se encontraron "+tmInventarioData.size()+" registros");
         }
-
-
     }
 
     private static void hideKeyboardFrom(Context context, View view) {

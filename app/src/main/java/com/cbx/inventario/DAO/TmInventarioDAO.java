@@ -106,7 +106,7 @@ public class TmInventarioDAO {
     }
 
     public ArrayList<TmInventario> getInventarioPorAlmacenYProducto(String almacen, String producto) {
-        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE nvcNoAlmac='" + almacen + "' AND nvcCoProdu='"+producto+"' ORDER BY id DESC", null);
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE nvcNoAlmac='" + almacen + "' AND nvcCoProdu='" + producto + "' ORDER BY id DESC", null);
         ArrayList<TmInventario> lista = new ArrayList<>();
         while (c.moveToNext()) {
             lista.add(new TmInventario(
@@ -129,7 +129,7 @@ public class TmInventarioDAO {
     }
 
     public ArrayList<TmInventario> getInventarioPorAlmacenYUbicacion(String almacen, String ubicacion) {
-        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE nvcNoAlmac='" + almacen + "' AND nvcNoUbica='"+ubicacion+"' ORDER BY id DESC", null);
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE nvcNoAlmac='" + almacen + "' AND nvcNoUbica='" + ubicacion + "' ORDER BY id DESC", null);
         ArrayList<TmInventario> lista = new ArrayList<>();
         while (c.moveToNext()) {
             lista.add(new TmInventario(
@@ -151,5 +151,27 @@ public class TmInventarioDAO {
         return lista;
     }
 
+    public ArrayList<TmInventario> getInventarioPorAlmacenYUbicacionYProducto(String almacen, String ubicacion, String producto) {
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE nvcNoAlmac='" + almacen + "' AND nvcNoUbica='" + ubicacion + "' AND nvcCoProdu='" + producto + "' ORDER BY id DESC", null);
+        ArrayList<TmInventario> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new TmInventario(
+                    c.getInt(0),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getString(3),
+                    c.getString(4),
+                    c.getInt(5),
+                    c.getString(6),
+                    c.getString(7),
+                    c.getInt(8),
+                    c.getString(9),
+                    c.getString(10),
+                    c.getString(11)
+            ));
+        }
+        c.close();
+        return lista;
+    }
 
 }
