@@ -210,27 +210,45 @@ public class FragmentInventory extends Fragment {
                             if (TmproduSerh.size() > 0) {
                                 textViewDescripcionProducto.setText(TmproduSerh.get(0).getStrDeProdu());
                                 // si es solo del TMPRODU.csv aqui se hace el proceso del registro y actulizacion del inventario
-                            } else {
-                                textViewDescripcionProducto.setText("Producto nuevo");
-                            }
-                        }
 
-                        // =======INICIO======= esta parte se mueve en comentario de arriva ==========
-                        if (SettingHelper.getCountSetting()) { // aqui validamos si existen la configuracion general
-                            List<Setting> settingList = GlobalEstatic.settingList;
-                            //validar si el permitir codigos repetido y mantener activo ingreso de cantidad estan activos o checheados
-                            if (settingList.get(1).getFlgEstado()==1 && settingList.get(6).getFlgEstado()==1){
-                                btnCheckProducto.setVisibility(View.GONE);
-                                btnCancelarInventario.setVisibility(View.VISIBLE);
-                                editTextCantidadProducto.setText("");
-                                editTextProduct.setEnabled(false);
-                                buttonAgregarInventario.setEnabled(true);
-                                buttonRemplazarInventario.setEnabled(true);
-                                buttonRemplazarInventario.setStrokeColorResource(R.color.colorPrimary);
-                                buttonAgregarInventario.setStrokeColorResource(R.color.colorPrimary);
-                                editTextCantidadProducto.requestFocus();
-                            }else{
-                                registerInventary(false,false);
+                                // =======INICIO======= esta parte se mueve en comentario de arriva ==========
+                                if (SettingHelper.getCountSetting()) { // aqui validamos si existen la configuracion general
+                                    List<Setting> settingList = GlobalEstatic.settingList;
+                                    //validar si el permitir codigos repetido y mantener activo ingreso de cantidad estan activos o checheados
+                                    if (settingList.get(1).getFlgEstado()==1 && settingList.get(6).getFlgEstado()==1){
+                                        btnCheckProducto.setVisibility(View.GONE);
+                                        btnCancelarInventario.setVisibility(View.VISIBLE);
+                                        editTextCantidadProducto.setText("");
+                                        editTextProduct.setEnabled(false);
+                                        buttonAgregarInventario.setEnabled(true);
+                                        buttonRemplazarInventario.setEnabled(true);
+                                        buttonRemplazarInventario.setStrokeColorResource(R.color.colorPrimary);
+                                        buttonAgregarInventario.setStrokeColorResource(R.color.colorPrimary);
+
+                                        String nombreAlmacen = spinnerData.get(positionAlmacen).getNombre();
+                                        String ubicacionProducto = editTextUbicacion.getText().toString().trim();
+                                        String campoAuxiliar = editTextCampoAuxiliar.getText().toString().trim();
+                                        String codigoProducto = editTextProduct.getText().toString().trim();
+
+                                        getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                                        editTextCantidadProducto.requestFocus();
+
+                                    }else{
+                                        registerInventary(false,false);
+                                        editTextProduct.setText("");
+                                        editTextProduct.post(new Runnable() {
+                                            @Override
+                                            public void run() {
+                                                editTextProduct.requestFocus();
+                                            }
+                                        });
+                                    }
+                                }
+                                // =======FIN======= esta parte se mueve en comentario de arriva ==========
+
+
+                            } else {
+                                textViewDescripcionProducto.setText("");
                                 editTextProduct.setText("");
                                 editTextProduct.post(new Runnable() {
                                     @Override
@@ -238,9 +256,10 @@ public class FragmentInventory extends Fragment {
                                         editTextProduct.requestFocus();
                                     }
                                 });
+                                Helpers.ToastWarningIcon(getContext(),"Este producto no se encuentra registrado.");
                             }
                         }
-                        // =======FIN======= esta parte se mueve en comentario de arriva ==========
+
 
                     }
 
@@ -258,60 +277,44 @@ public class FragmentInventory extends Fragment {
                     TmproduDAO tmproduDAOSerh = new TmproduDAO(getContext()).openSQLite(false);
                     ArrayList<Tmprodu> TmproduSerh = tmproduDAOSerh.getTmproduByCodPro(editTextProduct.getText().toString().trim());
                     if (TmproduSerh.size() > 0) {
+
                         textViewDescripcionProducto.setText(TmproduSerh.get(0).getStrDeProdu());
+                        registerInventary(false,false);
+                        editTextProduct.setText("");
+                        editTextProduct.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                editTextProduct.requestFocus();
+                            }
+                        });
                         // si es solo del TMPRODU.csv aqui se hace el proceso del registro y actulizacion del inventario
                     } else {
-                        textViewDescripcionProducto.setText("Producto nuevo");
+                        textViewDescripcionProducto.setText("");
+                        editTextProduct.setText("");
+                        editTextProduct.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                editTextProduct.requestFocus();
+                            }
+                        });
+                        Helpers.ToastWarningIcon(getContext(),"Este producto no se encuentra registrado.");
                     }
                 }
 
-                registerInventary(false,false);
-                editTextProduct.setText("");
-                editTextProduct.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        editTextProduct.requestFocus();
-                    }
-                });
+
             }
         });
 
         btnCancelarInventario.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                btnCancelarInventario.setVisibility(View.GONE);
-                btnCheckProducto.setVisibility(View.VISIBLE);
-                checkBoxUbic.setChecked(false);
-                checkBoxCampoAuxiliar.setChecked(false);
-                editTextUbicacion.setText("");
-                editTextCampoAuxiliar.setText("");
-                editTextProduct.setEnabled(true);
-                editTextProduct.setText("");
-                textViewDescripcionProducto.setText("");
-                editTextCantidadProducto.setText("");
-                buttonAgregarInventario.setEnabled(false);
-                buttonRemplazarInventario.setEnabled(false);
-                buttonRemplazarInventario.setStrokeColorResource(R.color.colorSecondary);
-                buttonAgregarInventario.setStrokeColorResource(R.color.colorSecondary);
-                editTextProduct.requestFocus();
+                cancelarInventarioReset();
             }
         });
 
         buttonAgregarInventario.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                String numTerminal = "0";
-                if (SettingHelper.getCountSetting()) {
-                    List<Setting> settingList = GlobalEstatic.settingList;
-                    numTerminal = settingList.get(0).getStrValor();
-                }
-                int positionAlmacen = spinnerAlmacen.getSelectedItemPosition();
-                int codAlmacen = spinnerData.get(positionAlmacen).getId();
-                String nombreAlmacen = spinnerData.get(positionAlmacen).getNombre();
-                String codProducto = editTextProduct.getText().toString().trim();
-                String ubiProducto = editTextUbicacion.getText().toString().trim();
-                String camAuxiProducto = editTextCampoAuxiliar.getText().toString().trim();
                 registerInventary(true,true);
             }
         });
@@ -352,6 +355,24 @@ public class FragmentInventory extends Fragment {
     public void onDetach() {
         super.onDetach();
         mListener = null;
+    }
+
+    private void cancelarInventarioReset(){
+        btnCancelarInventario.setVisibility(View.GONE);
+        btnCheckProducto.setVisibility(View.VISIBLE);
+        checkBoxUbic.setChecked(false);
+        checkBoxCampoAuxiliar.setChecked(false);
+        editTextUbicacion.setText("");
+        editTextCampoAuxiliar.setText("");
+        editTextProduct.setEnabled(true);
+        editTextProduct.setText("");
+        textViewDescripcionProducto.setText("");
+        editTextCantidadProducto.setText("");
+        buttonAgregarInventario.setEnabled(false);
+        buttonRemplazarInventario.setEnabled(false);
+        buttonRemplazarInventario.setStrokeColorResource(R.color.colorSecondary);
+        buttonAgregarInventario.setStrokeColorResource(R.color.colorSecondary);
+        editTextProduct.requestFocus();
     }
 
     private void setDataSpinnerAlm() {
@@ -501,7 +522,6 @@ public class FragmentInventory extends Fragment {
             String ubicacionProducto = editTextUbicacion.getText().toString().trim();
             String campoAuxiliar = editTextCampoAuxiliar.getText().toString().trim();
             String codigoProducto = editTextProduct.getText().toString().trim();
-            //int cantidadProducto = (int)(Math.random() * 100 + 1);
             int cantidadProducto = 1;
 
             List<Setting> settingList;
@@ -513,12 +533,61 @@ public class FragmentInventory extends Fragment {
 
 
                 if (settingList.get(1).getFlgEstado()==1 && settingList.get(6).getFlgEstado()==1){
-                    if (accionButtoms){
-                        if (registrarORemplazar){
-                            Helpers.ToastWarningIcon(getContext(),"Registrar o agregar");
-                        }else {
-                            Helpers.Toast(getContext(),"Remplzar");
+                    if (!editTextCantidadProducto.getText().toString().trim().equals("")) {
+                        int editCantidadProducto = Integer.parseInt(editTextCantidadProducto.getText().toString().trim());
+                        if (accionButtoms) {
+                            registroSiExisteData.clear();
+                            registroSiExisteData = dbTmInventario.getSiExisteUnRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                            if (editCantidadProducto <= 0) {
+                                Helpers.ToastErrorIcon(getContext(), "Ingrese una cantidad valida.");
+                            } else {
+                                if (registrarORemplazar) {
+                                    // aqui para crear o actualizar la cantidad con incrementacion
+                                    if (registroSiExisteData.size()>0){
+                                        if (registroSiExisteData.get(0).getNvcCoProdu().equals(codigoProducto)) {
+                                            TmInventarioDAO dbTmInventarioUpdate = new TmInventarioDAO(getContext()).openSQLite(true);
+                                            dbTmInventarioUpdate.updateCantidadPorCodigoProducto(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, editCantidadProducto);
+                                            dbTmInventarioUpdate.closeSQLite();
+                                            // SE ACTUALIZA CUANDO YA EXISTE EN BD
+                                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                                        }
+                                    }else {
+                                        boolean registerResponse = createInventario(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, editCantidadProducto, numTerminal);
+                                        if (registerResponse) {
+                                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                                        } else {
+                                            Helpers.ToastErrorIcon(getContext(), "No se pudo registrar");
+                                            mp3SoundError.start();
+                                        }
+                                    }
+
+                                   // Helpers.ToastWarningIcon(getContext(), "Registrar o agregar");
+                                } else {
+                                    if (registroSiExisteData.size()>0){
+                                        if (registroSiExisteData.get(0).getNvcCoProdu().equals(codigoProducto)) {
+                                            TmInventarioDAO dbTmInventarioUpdate = new TmInventarioDAO(getContext()).openSQLite(true);
+                                            dbTmInventarioUpdate.remplazarCantidadPorCodigoProducto(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, editCantidadProducto);
+                                            dbTmInventarioUpdate.closeSQLite();
+                                            // SE ACTUALIZA CUANDO YA EXISTE EN BD
+                                            Helpers.ToastSuccessIcon(getContext(), "Remplzado");
+                                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                                        }
+                                    }else {
+                                        boolean registerResponse = createInventario(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, editCantidadProducto, numTerminal);
+                                        if (registerResponse) {
+                                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                                        } else {
+                                            Helpers.ToastErrorIcon(getContext(), "No se pudo registrar");
+                                            mp3SoundError.start();
+                                        }
+                                    }
+                                   // Helpers.Toast(getContext(), "Remplazar");
+                                }
+                            }
+                            cancelarInventarioReset();
                         }
+                    }else{
+                        Helpers.ToastErrorIcon(getContext(), "Ingrese una cantidad valida.");
                     }
 
                 }else if (settingList.get(1).getFlgEstado() == 1) { //cuando esta activado el "permitir codigos repetidos"

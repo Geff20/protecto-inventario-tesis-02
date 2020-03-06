@@ -60,6 +60,13 @@ public class TmInventarioDAO {
         return true;
     }
 
+    public boolean remplazarCantidadPorCodigoProducto(String nombreAlmacen,String ubicacionProducto, String campoAuxiliar,String codigoProducto,int cantidadProducto) {
+        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis='"+cantidadProducto+"' WHERE nvcNoAlmac='"+nombreAlmacen+"' AND  nvcNoUbica='"+ubicacionProducto+"' AND nvcCoCampoAux='"+campoAuxiliar+"' AND nvcCoProdu='"+codigoProducto+"';");
+        midb.close();
+        return true;
+    }
+
+
     public boolean deleteInventarioRelacion(String nomAlmacen) {
         String clausula_where = "nvcNoAlmac=?";
         String[] argumentos_where = {nomAlmacen + ""};
