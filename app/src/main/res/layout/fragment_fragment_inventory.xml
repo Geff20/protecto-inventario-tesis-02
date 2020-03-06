@@ -232,7 +232,9 @@
                         app:icon="@drawable/ic_close_24px"
                         app:iconGravity="textStart"
                         android:visibility="gone"
-                        app:strokeColor="@color/colorPrimary" />
+                        app:rippleColor="@color/colorError"
+                        app:iconTint="@color/colorError"
+                        app:strokeColor="@color/colorError" />
 
                 </LinearLayout>
 
