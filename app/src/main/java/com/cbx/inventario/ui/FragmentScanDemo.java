@@ -2,6 +2,7 @@ package com.cbx.inventario.ui;
 
 
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -138,4 +139,12 @@ public class FragmentScanDemo extends Fragment {
     public interface OnFragmentInteractionListener {
         void onFragmentInteraction(Uri uri);
     }
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+
+        if (data != null) {
+            Toast.makeText(getContext(),"Hola",Toast.LENGTH_SHORT).show();
+        }
+    }
+
 }

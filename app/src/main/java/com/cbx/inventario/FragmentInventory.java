@@ -156,6 +156,7 @@ public class FragmentInventory extends Fragment {
                     editTextUbicacion.requestFocus();
                 } else {
                     editTextUbicacion.setEnabled(false);
+                    editTextUbicacion.setText("");
                 }
             }
         });
@@ -168,6 +169,7 @@ public class FragmentInventory extends Fragment {
                     editTextCampoAuxiliar.requestFocus();
                 } else {
                     editTextCampoAuxiliar.setEnabled(false);
+                    editTextCampoAuxiliar.setText("");
                 }
             }
         });
@@ -182,7 +184,7 @@ public class FragmentInventory extends Fragment {
                 }
             }
         });
-
+        // agregado por leonardo Linea => 187  a 890
         editTextProduct.setOnKeyListener(new View.OnKeyListener() {
             @Override
             public boolean onKey(View v, int keyCode, KeyEvent event) {
@@ -192,12 +194,8 @@ public class FragmentInventory extends Fragment {
                     if (positionAlmacen==0){
                         Helpers.ToastErrorIcon(getContext(),"Seleccione un almacén.");
                         editTextProduct.setText("");
-                        editTextProduct.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                editTextProduct.requestFocus();
-                            }
-                        });
+                        spinnerAlmacen.requestFocus();
+                        spinnerAlmacen.performClick();
                         return false;
                     }
 
@@ -273,6 +271,15 @@ public class FragmentInventory extends Fragment {
             public void onClick(View v) {
 
                 int positionAlmacen = spinnerAlmacen.getSelectedItemPosition();
+
+                if (positionAlmacen==0){
+                    Helpers.ToastErrorIcon(getContext(),"Seleccione un almacén.");
+                    editTextProduct.setText("");
+                    spinnerAlmacen.requestFocus();
+                    spinnerAlmacen.performClick();
+                    return ;
+                }
+
                 if (enableTextDescripcion) {
                     TmproduDAO tmproduDAOSerh = new TmproduDAO(getContext()).openSQLite(false);
                     ArrayList<Tmprodu> TmproduSerh = tmproduDAOSerh.getTmproduByCodPro(editTextProduct.getText().toString().trim());

@@ -36,8 +36,12 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 
 public class FragmentConsultDetailed extends Fragment {
@@ -106,8 +110,8 @@ public class FragmentConsultDetailed extends Fragment {
                 if ((event.getAction() == KeyEvent.ACTION_DOWN) && (keyCode == KeyEvent.KEYCODE_ENTER)) {
                     if (editTextProducto.getText().toString().trim().equals("")) {
                         Helpers.ToastWarningIcon(getContext(), "Campo vacío");
-                    }else {
-                        hideKeyboardFrom(Objects.requireNonNull(getContext()),v);
+                    } else {
+                        hideKeyboardFrom(Objects.requireNonNull(getContext()), v);
                         getDataInventario();
                     }
                 }
@@ -125,7 +129,7 @@ public class FragmentConsultDetailed extends Fragment {
         btnBuscarInventario.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                hideKeyboardFrom(Objects.requireNonNull(getContext()),v);
+                hideKeyboardFrom(Objects.requireNonNull(getContext()), v);
                 getDataInventario();
             }
         });
@@ -145,7 +149,7 @@ public class FragmentConsultDetailed extends Fragment {
                     assert v != null;
                     v.vibrate(300);
                 }
-                Helpers.Toast(getContext(),"Codigo de producto copiado en portapapeles");
+                Helpers.Toast(getContext(), "Codigo de producto copiado en portapapeles");
                 return false;
             }
         });
@@ -215,7 +219,7 @@ public class FragmentConsultDetailed extends Fragment {
     }
 
     @SuppressLint("SetTextI18n")
-    private void getDataInventario(){
+    private void getDataInventario() {
 
         tmInventarioData.clear();
         textViewCantidadRegistro.setText("");
@@ -223,35 +227,43 @@ public class FragmentConsultDetailed extends Fragment {
         int position = spinnerAlmacen.getSelectedItemPosition();
         String almacen = spinnerData.get(position).getNombre();
 
-        if (position==0){
-            Helpers.ToastErrorIcon(getContext(),"Seleccione un almacén.");
-        }else {
+        if (position == 0) {
+            Helpers.ToastErrorIcon(getContext(), "Seleccione un almacén.");
+            spinnerAlmacen.requestFocus();
+            spinnerAlmacen.performClick();
+            Helpers.ToastErrorIcon(getContext(), "Seleccione un almacén.");
+        } else {
             tmInventarioData.clear();
             TmInventarioDAO dbInventario = new TmInventarioDAO(getContext()).openSQLite(false);
 
             boolean ubicacionEnable = false;
             boolean productoEnable = false;
 
-            if (!editTextUbicacion.getText().toString().trim().equals("")){
-                ubicacionEnable= true;
+            if (!editTextUbicacion.getText().toString().trim().equals("")) {
+                ubicacionEnable = true;
             }
-            if (!editTextProducto.getText().toString().trim().equals("")){
+            if (!editTextProducto.getText().toString().trim().equals("")) {
                 productoEnable = true;
             }
 
-            if (ubicacionEnable && productoEnable){
-                tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacionYProducto(almacen.trim(),editTextUbicacion.getText().toString().trim(),editTextProducto.getText().toString().trim());
-            }else if (ubicacionEnable){
-                tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacion(almacen.trim(),editTextUbicacion.getText().toString().trim());
-            }else if(productoEnable){
-                tmInventarioData = dbInventario.getInventarioPorAlmacenYProducto(almacen.trim(),editTextProducto.getText().toString().trim());
-            }else {
+            if (ubicacionEnable && productoEnable) {
+                tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacionYProducto(almacen.trim(), editTextUbicacion.getText().toString().trim(), editTextProducto.getText().toString().trim());
+            } else if (ubicacionEnable) {
+                tmInventarioData = dbInventario.getInventarioPorAlmacenYUbicacion(almacen.trim(), editTextUbicacion.getText().toString().trim());
+            } else if (productoEnable) {
+                tmInventarioData = dbInventario.getInventarioPorAlmacenYProducto(almacen.trim(), editTextProducto.getText().toString().trim());
+            } else {
                 tmInventarioData = dbInventario.getInventarioPorAlmacen(almacen.trim());
             }
 
             myListAdapter = new TmInventarioAdapter(Objects.requireNonNull(getContext()), tmInventarioData);
             listviewProductos.setAdapter(myListAdapter);
-            textViewCantidadRegistro.setText("Se encontraron "+tmInventarioData.size()+" registros");
+
+//            Predicate<TmInventario> codigoProducto = TmInventario -> TmInventario.getNvcCoProdu().equals("000496");
+//            Collection groupCodigo = tmInventarioData.stream().filter(codigoProducto).collect(Collectors.toList());
+//            System.out.println(groupCodigo.size());
+
+            textViewCantidadRegistro.setText("Se encontraron " + tmInventarioData.size() + " registros");
         }
     }
 
