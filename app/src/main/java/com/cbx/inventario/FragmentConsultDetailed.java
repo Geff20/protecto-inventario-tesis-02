@@ -228,7 +228,6 @@ public class FragmentConsultDetailed extends Fragment {
         String almacen = spinnerData.get(position).getNombre();
 
         if (position == 0) {
-            Helpers.ToastErrorIcon(getContext(), "Seleccione un almacén.");
             spinnerAlmacen.requestFocus();
             spinnerAlmacen.performClick();
             Helpers.ToastErrorIcon(getContext(), "Seleccione un almacén.");

@@ -14,6 +14,12 @@ public class TmInventario {
     private String created_at;
     private String updated_at;
 
+
+    private String consultAlmacen;
+    private String consultUbicacion;
+    private int consultTotalProductos;
+    private int consultProductoInventariado;
+
     public TmInventario() {
     }
 
@@ -57,6 +63,13 @@ public class TmInventario {
         this.nvcNoAlmac = nvcNoAlmac;
         this.nvcNoUbica = nvcNoUbica;
         this.intNuRegis = intNuRegis;
+    }
+
+    public TmInventario(String consultAlmacen, String consultUbicacion, int consultTotalProductos, int consultProductoInventariado) {
+        this.consultAlmacen = consultAlmacen;
+        this.consultUbicacion = consultUbicacion;
+        this.consultTotalProductos = consultTotalProductos;
+        this.consultProductoInventariado = consultProductoInventariado;
     }
 
     public int getId() {
@@ -154,4 +167,37 @@ public class TmInventario {
     public void setUpdated_at(String updated_at) {
         this.updated_at = updated_at;
     }
+
+    public String getConsultAlmacen() {
+        return consultAlmacen;
+    }
+
+    public void setConsultAlmacen(String consultAlmacen) {
+        this.consultAlmacen = consultAlmacen;
+    }
+
+    public String getConsultUbicacion() {
+        return consultUbicacion;
+    }
+
+    public void setConsultUbicacion(String consultUbicacion) {
+        this.consultUbicacion = consultUbicacion;
+    }
+
+    public int getConsultTotalProductos() {
+        return consultTotalProductos;
+    }
+
+    public void setConsultTotalProductos(int consultTotalProductos) {
+        this.consultTotalProductos = consultTotalProductos;
+    }
+
+    public int getConsultProductoInventariado() {
+        return consultProductoInventariado;
+    }
+
+    public void setConsultProductoInventariado(int consultProductoInventariado) {
+        this.consultProductoInventariado = consultProductoInventariado;
+    }
+
 }

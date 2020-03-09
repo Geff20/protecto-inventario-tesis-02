@@ -225,6 +225,23 @@ public class TmInventarioDAO {
         return lista;
     }
 
+    // Filtro para consulta resumida
+
+    public List<TmInventario> getConsultaResumida(String alamcen, String ubicacion) {
+        Cursor c = midb.rawQuery("SELECT nvcNoAlmac, nvcNoUbica, COUNT(nvcNoAlmac) as cantidadAlmac, SUM(intNuRegis) as totalRegistro FROM " + tableName + " WHERE nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' GROUP BY nvcNoAlmac, nvcNoUbica", null);
+        List<TmInventario> lista = new ArrayList<>();
+        while (c.moveToNext()) {
+            lista.add(new TmInventario(
+                    c.getString(0),
+                    c.getString(1),
+                    c.getInt(2),
+                    c.getInt(3)
+            ));
+        }
+        c.close();
+        return lista;
+    }
+
 
     // para validar datos
 

@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorWhite"
     tools:context=".FragmentConsultSummary">
 
     <RelativeLayout
@@ -47,18 +48,19 @@
             android:gravity="center">
 
             <EditText
-                android:id="@+id/editText2"
-                android:layout_width="wrap_content"
+                android:id="@+id/editTextUbicacionProducto"
+                android:layout_width="0dp"
                 android:layout_height="@dimen/input_height"
-                android:layout_marginRight="5dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:background="@drawable/edit_text_border"
                 android:ems="10"
-                android:inputType="textAutoComplete"
-                android:paddingLeft="8dp" />
+                android:inputType="textCapSentences"
+                android:paddingStart="8dp"
+                tools:ignore="RtlSymmetry" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnGrabar"
+                android:id="@+id/btnFiltrarBusqueda"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -85,7 +87,7 @@
                 android:text="Total productos inventariados"/>
 
             <EditText
-                android:id="@+id/editText2m"
+                android:id="@+id/editTextTotalProductos"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/input_height"
                 android:layout_marginRight="5dp"
@@ -104,7 +106,7 @@
                 android:layout_height="wrap_content"
                 android:text="Cantidad productos inventariados "/>
             <EditText
-                android:id="@+id/editText6"
+                android:id="@+id/editTextCantidadProductoInventariado"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/input_height"
                 android:layout_marginRight="5dp"
