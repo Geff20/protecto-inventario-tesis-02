@@ -4,12 +4,16 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+
+import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.Setting;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SettingDAO {
+    private final String tableName = "tmconfig";
+    private String dateTime = Helpers.getCurrentDate();
     Context context;
     HelperDB helper;
     SQLiteDatabase midb;
@@ -79,6 +83,17 @@ public class SettingDAO {
         content.put("id", objE.getId());
         content.put("strValor", objE.getStrValor());
         content.put("updated_at", objE.getUpdated_at());
+        String clausula_where = "id=?";
+        String[] argumentos_where = {objE.getId() + ""};
+        return midb.update("tmconfig", content, clausula_where, argumentos_where);
+    }
+
+    public int updateCabecera(Setting objE) {
+        ContentValues content = new ContentValues();
+        content.put("id", objE.getId());
+        content.put("strSeparador", objE.getStrSeparador());
+        content.put("intCabecera", objE.getIntCabecera());
+        content.put("updated_at", dateTime);
         String clausula_where = "id=?";
         String[] argumentos_where = {objE.getId() + ""};
         return midb.update("tmconfig", content, clausula_where, argumentos_where);

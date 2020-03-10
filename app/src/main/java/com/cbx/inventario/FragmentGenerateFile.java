@@ -134,6 +134,13 @@ public class FragmentGenerateFile extends Fragment {
         buttonShowExport.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                int positionSpinner = spinnerAlmacen.getSelectedItemPosition();
+                if (positionSpinner==0){
+                    spinnerAlmacen.requestFocus();
+                    spinnerAlmacen.performClick();
+                    Helpers.ToastErrorIcon(getContext(), "Seleccione un almacén.");
+                    return;
+                }
                 exportDB();
             }
         });

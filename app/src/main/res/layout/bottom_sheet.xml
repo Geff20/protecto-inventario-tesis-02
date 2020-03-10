@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:paddingBottom="8dp"
@@ -37,13 +38,13 @@
                />
            <RadioGroup
                android:layout_marginTop="5dp"
-               android:id="@+id/opcionesCabezera"
+               android:id="@+id/opcionesCabezeraGroup"
                android:layout_width="match_parent"
                android:layout_height="match_parent"
                android:orientation="horizontal">
 
                <RadioButton
-                   android:id="@+id/radio_masculino"
+                   android:id="@+id/radioConCabecera"
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
                    android:layout_marginRight="16dp"
@@ -51,20 +52,12 @@
                    android:text="Con cabecera" />
 
                <RadioButton
-                   android:id="@+id/radio_femenino"
+                   android:id="@+id/radioSinCabecera"
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
                    android:checked="false"
                    android:text="Sin cabecera" />
            </RadioGroup>
-       </LinearLayout>
-
-       <LinearLayout
-           android:id="@+id/ly_contenedorDeSeparadores"
-           android:layout_below="@+id/ly_titleModalContainer"
-           android:layout_width="match_parent"
-           android:layout_height="wrap_content"
-           android:orientation="vertical">
 
            <TextView
                android:layout_width="match_parent"
@@ -73,16 +66,27 @@
                android:text="Tipo de separador"
                android:textColor="@color/colorBlackText"
                />
+       </LinearLayout>
+
+
+       <RelativeLayout
+           android:id="@+id/ly_contenedorDeSeparadores"
+           android:layout_below="@+id/ly_titleModalContainer"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:orientation="vertical">
+
+
 
            <RadioGroup
                android:layout_marginTop="5dp"
-               android:id="@+id/opcionesseprador"
-               android:layout_width="match_parent"
-               android:layout_height="match_parent"
+               android:id="@+id/opcionesSepradorGroup"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
                android:orientation="vertical">
 
                <RadioButton
-                   android:id="@+id/radio_porComa"
+                   android:id="@+id/radioPorComa"
                    android:layout_marginTop="5dp"
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
@@ -91,38 +95,58 @@
                    android:text="Por coma [,]" />
 
                <RadioButton
-                   android:id="@+id/radio_porpunto"
+                   android:id="@+id/radioPorPuntoYComa"
                    android:layout_marginTop="5dp"
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
                    android:checked="false"
                    android:text="Por punto y como [;]" />
 
-               <RadioButton
-                   android:id="@+id/radio_porOtro"
-                   android:layout_marginTop="5dp"
-                   android:layout_width="wrap_content"
-                   android:layout_height="wrap_content"
-                   android:checked="false"
-                   android:text="Por otro" />
+
+
+                   <RadioButton
+                       android:id="@+id/radioPorOtro"
+                       android:layout_marginTop="5dp"
+                       android:layout_width="wrap_content"
+                       android:layout_height="wrap_content"
+                       android:checked="false"
+                       android:layout_marginRight="15dp"
+                       android:text="Por otro [.] - [_] - [-]" />
+
+
+
            </RadioGroup>
 
+           <EditText
+               android:id="@+id/editTextSeparador"
+               android:layout_width="75dp"
+               android:layout_height="@dimen/input_height"
+               android:background="@drawable/edit_text_border"
+               android:ems="10"
+               android:visibility="visible"
+               android:paddingStart="8dp"
+               android:layout_alignBottom="@+id/opcionesSepradorGroup"
+               android:layout_toEndOf="@+id/opcionesSepradorGroup"
+               android:inputType="textCapCharacters"
+               android:digits="._-/"
+               tools:ignore="RtlSymmetry" />
 
-       </LinearLayout>
+       </RelativeLayout >
 
        <LinearLayout
            android:layout_below="@+id/ly_contenedorDeSeparadores"
            android:layout_width="match_parent"
            android:gravity="end"
+           android:layout_marginTop="15dp"
            android:layout_height="wrap_content">
 
            <com.google.android.material.button.MaterialButton
-               android:id="@+id/btnAgregar"
+               android:id="@+id/btnGrabarAvanzado"
                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-               android:layout_width="wrap_content"
+               android:layout_width="match_parent"
                android:layout_height="wrap_content"
                android:gravity="center"
-               android:text="Guargar"
+               android:text="guardar cambios"
                app:iconTint="@color/colorPrimary"
                android:textColor="@color/colorPrimary"
                app:cornerRadius="@dimen/buttonCornerRadius"

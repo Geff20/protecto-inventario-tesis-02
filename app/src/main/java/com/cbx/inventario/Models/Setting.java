@@ -59,6 +59,11 @@ public class Setting {
         this.updated_at = updated_at;
     }
 
+    public Setting(int id, String strSeparador, int intCabecera) {
+        this.id = id;
+        this.strSeparador = strSeparador;
+        this.intCabecera = intCabecera;
+    }
 
     public int getId() {
         return id;

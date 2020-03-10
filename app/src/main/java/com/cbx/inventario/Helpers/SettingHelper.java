@@ -38,7 +38,7 @@ public class SettingHelper {
                 "ID del terminal",
                 0,
                 "0",
-                null,
+                ",",
                 0,
                 null,
                 dateTime,

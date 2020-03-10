@@ -208,7 +208,7 @@ public class FragmentCommunication extends Fragment {
             ((DashboardActivity) Objects.requireNonNull(getActivity())).showRelativeLayout();
         }
 
-        @SuppressLint("SetTextI18n")
+        @SuppressLint({"SetTextI18n", "WrongThread"})
         @Override
         protected String doInBackground(String... params) {
 
