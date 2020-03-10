@@ -118,8 +118,14 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         String urlFile = Environment.getExternalStorageDirectory()+"/Tecflex SAC/Inventario/";
+        String urlFileExport = urlFile+"Archivos/";
+        File exportDirt = new File(urlFileExport);
         File dir = new File(urlFile);
+        boolean isDirectoryCreatedExport = exportDirt.exists();
         boolean isDirectoryCreated = dir.exists();
+        if (!isDirectoryCreatedExport) {
+            exportDirt.mkdirs();
+        }
         if (!isDirectoryCreated) {
             dir.mkdirs();
         }

@@ -1,40 +1,56 @@
 package com.cbx.inventario;
 
-import android.content.Context;
+
+import android.annotation.SuppressLint;
 import android.content.DialogInterface;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.os.Environment;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.Spinner;
-import android.widget.Toast;
 
 import com.cbx.inventario.Adapters.SpinAlmacenAdapter;
+import com.cbx.inventario.Config.app;
+import com.cbx.inventario.DAO.HelperDB;
 import com.cbx.inventario.DAO.WarehouseDAO;
+import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.Warehouse;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.opencsv.CSVWriter;
 
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import java.util.TimeZone;
 
 
 public class FragmentGenerateFile extends Fragment {
 
-    Button buttonShowConfig;
+    Button buttonShowConfig, buttonShowExport;
     Spinner spinnerAlmacen;
     List<Warehouse> spinnerData;
     SpinAlmacenAdapter mySpinAdapter;
 
     CheckBox checkBoxSelecionarTodas, checkBoxAlmacen, checkBoxFecha, checkBoxCampoAuxiliar, checkBoxUbicacion, checkBoxIdTerminal;
-
+    private static final String urlFilePath = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/Archivos";
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
@@ -71,6 +87,7 @@ public class FragmentGenerateFile extends Fragment {
         View view = inflater.inflate(R.layout.fragment_generate_file, container, false);
 
         buttonShowConfig = view.findViewById(R.id.buttonShowConfig);
+        buttonShowExport = view.findViewById(R.id.buttonShowExport);
         spinnerAlmacen = view.findViewById(R.id.almacenSpinner);
 
         checkBoxSelecionarTodas = view.findViewById(R.id.checkBoxSelecionarTodas);
@@ -83,10 +100,12 @@ public class FragmentGenerateFile extends Fragment {
 
         setDataSpinnerAlm();
 
+
+
         checkBoxSelecionarTodas.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (checkBoxSelecionarTodas.isChecked()){
+                if (checkBoxSelecionarTodas.isChecked()) {
                     checkBoxAlmacen.setChecked(true);
                     checkBoxFecha.setChecked(true);
                     checkBoxCampoAuxiliar.setChecked(true);
@@ -106,8 +125,16 @@ public class FragmentGenerateFile extends Fragment {
         buttonShowConfig.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                //exportOtr();
                 ActionBottomDialogFragment addPhotoBottomDialogFragment = ActionBottomDialogFragment.newInstance();
                 addPhotoBottomDialogFragment.show(getChildFragmentManager(), ActionBottomDialogFragment.TAG);
+            }
+        });
+
+        buttonShowExport.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                exportDB();
             }
         });
 
@@ -115,13 +142,11 @@ public class FragmentGenerateFile extends Fragment {
     }
 
 
-
     public void onButtonPressed(Uri uri) {
         if (mListener != null) {
             mListener.onFragmentInteraction(uri);
         }
     }
-
 
 
     @Override
@@ -167,4 +192,102 @@ public class FragmentGenerateFile extends Fragment {
                     .show();
         }
     }
+
+    private void exportDB() {
+
+        CSVWriter csvWrite = null;
+        Cursor curCSV = null;
+        HelperDB helperDB = new HelperDB(getContext());
+
+        File exportDir = new File(urlFilePath);
+        if (!exportDir.exists()) {
+            exportDir.mkdirs();
+        }
+
+        File fileExport = new File(urlFilePath,createFileName());
+        try {
+            boolean result = fileExport.createNewFile();
+            if(result){
+                csvWrite = new CSVWriter(new FileWriter(fileExport));
+                SQLiteDatabase db = helperDB.getReadableDatabase();
+                curCSV = db.rawQuery("select * from tminventario", null);
+                while (curCSV.moveToNext()) {
+                    String[] arrStr = {curCSV.getString(1), curCSV.getString(4)};
+                    csvWrite.writeNext(arrStr);
+                }
+                csvWrite.close();
+                curCSV.close();
+                Helpers.Toast(getContext(),"Exportado con éxito.");
+            }else {
+                Helpers.ToastErrorIcon(getContext(),"No se pudo crear el archivo en directorio.");
+            }
+        } catch (Exception sqlEx) {
+            Helpers.ToastErrorIcon(getContext(),"Error: error de sqlite "+sqlEx.getMessage());
+        }finally {
+            if(csvWrite != null){
+                try {
+                    csvWrite.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+            if( curCSV != null ){
+                curCSV.close();
+            }
+        }
+    }
+
+    private static String createFileName(){
+        @SuppressLint("SimpleDateFormat") SimpleDateFormat sdf = new SimpleDateFormat("yyyy_MM_dd_HHmmss");
+        sdf.setTimeZone(TimeZone.getTimeZone(app.DATE_TIME_ZONE));
+        return "archivo_exportado_" + sdf.format(new Date()) + ".csv";
+    }
+
+    private void exportOtr(){
+        Cursor curCSV = null;
+        HelperDB helperDB = new HelperDB(getContext());
+        SQLiteDatabase db = helperDB.getReadableDatabase();
+        try {
+            curCSV = db.rawQuery("select * from tmalmacen", null);
+            int rowcount = 0;
+            int colcount = 0;
+            File sdCardDir = Environment.getExternalStorageDirectory();
+            String filename = "MyBackUp.csv";
+            // the name of the file to export with
+            File saveFile = new File(sdCardDir, filename);
+            FileWriter fw = new FileWriter(saveFile);
+
+            BufferedWriter bw = new BufferedWriter(fw);
+            rowcount = curCSV.getCount();
+            colcount = curCSV.getColumnCount();
+            if (rowcount > 0) {
+                curCSV.moveToFirst();
+                for (int i = 0; i < colcount; i++) {
+                    if (i != colcount - 1) {
+                        bw.write(curCSV.getColumnName(i) + ",");
+                    } else {
+                        bw.write(curCSV.getColumnName(i));
+                    }
+                }
+                bw.newLine();
+                for (int i = 0; i < rowcount; i++) {
+                    curCSV.moveToPosition(i);
+                    for (int j = 0; j < colcount; j++) {
+                        if (j != colcount - 1)
+                            bw.write(curCSV.getString(j) + ",");
+                        else
+                            bw.write(curCSV.getString(j));
+                    }
+                    bw.newLine();
+                }
+                bw.flush();
+            }
+        } catch (Exception ex) {
+            if (db.isOpen()) {
+                db.close();
+            }
+        }
+
+    }
+
 }

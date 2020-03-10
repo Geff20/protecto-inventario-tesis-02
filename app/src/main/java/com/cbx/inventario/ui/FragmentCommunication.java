@@ -214,11 +214,16 @@ public class FragmentCommunication extends Fragment {
 
             Handler handler =  new Handler(Objects.requireNonNull(getContext()).getMainLooper());
 
-            textViewImportarFileName.setText("");
-            textViewImportarFileSize.setText("");
-            textViewImportarFileType.setText("");
-            textViewImportarCantItems.setText("");
-            btnImportar.setText("Importando...");
+            handler.post( new Runnable(){
+                public void run(){
+                    textViewImportarFileName.setText("");
+                    textViewImportarFileSize.setText("");
+                    textViewImportarFileType.setText("");
+                    textViewImportarCantItems.setText("");
+                    btnImportar.setText("Importando...");
+                }
+            });
+
 
             String separadorCSV = ";";
             if (radioGrupoCCV.getCheckedRadioButtonId() == R.id.radioTypeFileCSVPorComa) {
@@ -262,12 +267,16 @@ public class FragmentCommunication extends Fragment {
                     db.setTransactionSuccessful();
                     db.endTransaction();
 
-                    textViewImportarFileName.setText(mimeFileName);
-                    textViewImportarFileSize.setText("" + mimeFileSize);
-                    textViewImportarFileType.setText("CSV");
-                    textViewImportarCantItems.setText("" + cantItemsImport);
-
-                    btnImportar.setText("Importar");
+                    int finalCantItemsImport = cantItemsImport;
+                    handler.post(new Runnable(){
+                        public void run(){
+                            textViewImportarFileName.setText(""+mimeFileName);
+                            textViewImportarFileSize.setText("" + mimeFileSize);
+                            textViewImportarFileType.setText("CSV");
+                            textViewImportarCantItems.setText("" + finalCantItemsImport);
+                            btnImportar.setText("Importar");
+                        }
+                    });
 
 
                     if (cantItemsImport > 1) {

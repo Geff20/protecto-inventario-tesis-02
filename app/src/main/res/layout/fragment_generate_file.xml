@@ -128,7 +128,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="16dp"
-                        android:text="Texto (delimitado po ; ) (*.txt)" />
+                        android:text='Texto (delimitado por "," (*.txt)' />
 
                     <RadioButton
                         android:id="@+id/radioTypeFileTextCodigo"
@@ -142,7 +142,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginRight="16dp"
                         android:checked="true"
-                        android:text="CSV (delimitado po ; ) (*.csv)" />
+                        android:text='CSV (delimitado por "," ) (*.csv)' />
 
                     <RadioButton
                         android:id="@+id/radioTypeFileCSVSoloCodigo"
@@ -160,16 +160,33 @@
                 android:layout_below="@+id/ly_contenedorTipoDeArchivo"
                 android:layout_marginTop="5dp"
                 android:layout_width="match_parent"
-                android:orientation="vertical"
-                android:layout_height="match_parent">
+                android:orientation="horizontal"
+                android:layout_weight="0.5"
+                android:weightSum="2"
+                android:layout_height="wrap_content">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonShowConfig"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Configuración avanzada"
+                    android:layout_weight="1"
+                    android:text="Avanzada"
                     app:icon="@drawable/ic_settings_24px"
+                    app:iconGravity="textStart"
+                    app:cornerRadius="@dimen/buttonCornerRadius"
+                    android:layout_marginRight="2dp"
+                    app:strokeColor="@color/colorPrimary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonShowExport"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Exportar"
+                    android:layout_marginLeft="2dp"
+                    app:icon="@drawable/ic_add_to_home_screen_24px"
                     app:iconGravity="textStart"
                     app:cornerRadius="@dimen/buttonCornerRadius"
                     app:strokeColor="@color/colorPrimary" />
