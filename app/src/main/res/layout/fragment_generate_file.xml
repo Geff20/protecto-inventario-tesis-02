@@ -57,26 +57,26 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center">
+                android:weightSum="3">
 
 
                 <CheckBox
                     android:id="@+id/checkBoxAlmacen"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Almacén" />
 
                 <CheckBox
                     android:id="@+id/checkBoxFecha"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Fecha" />
 
                 <CheckBox
                     android:id="@+id/checkBoxCampoAuxiliar"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Campo.Aux" />
@@ -87,21 +87,30 @@
                 android:id="@+id/ly_contendorDeChexboxm"
                 android:layout_below="@+id/ly_contenedorBusquedaProducto"
                 android:layout_width="match_parent"
+                android:weightSum="3"
                 android:layout_height="wrap_content">
 
                 <CheckBox
                     android:id="@+id/checkBoxUbicacion"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Ubicación" />
 
                 <CheckBox
                     android:id="@+id/checkBoxIdTerminal"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Id terminal" />
+
+                <CheckBox
+                    android:id="@+id/checkBoxDescripcion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:visibility="gone"
+                    android:text="Descripción" />
             </LinearLayout>
 
             <LinearLayout
@@ -121,23 +130,23 @@
                         android:layout_marginBottom="5dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Campos opcionales"/>
+                        android:text="Tipo de archivo"/>
 
                     <RadioButton
-                        android:id="@+id/radioTypeFileTxt"
+                        android:id="@+id/radioTextoDelimitadoPorComa"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="16dp"
                         android:text='Texto (delimitado por "," (*.txt)' />
 
                     <RadioButton
-                        android:id="@+id/radioTypeFileTextCodigo"
+                        android:id="@+id/radioTextoSoloCodigo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Texto (solo codigo) (*.txt)" />
 
                     <RadioButton
-                        android:id="@+id/radioTypeFileCSV"
+                        android:id="@+id/radioCSVDelimitadoPorComa"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="16dp"
@@ -145,7 +154,7 @@
                         android:text='CSV (delimitado por "," ) (*.csv)' />
 
                     <RadioButton
-                        android:id="@+id/radioTypeFileCSVSoloCodigo"
+                        android:id="@+id/radioCSVSoloCodigo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginRight="16dp"

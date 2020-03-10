@@ -2,18 +2,22 @@ package com.cbx.inventario.ui;
 
 import android.annotation.SuppressLint;
 import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
 import android.os.Environment;
 import android.os.Handler;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -282,6 +286,14 @@ public class FragmentCommunication extends Fragment {
                     if (cantItemsImport > 1) {
                         handler.post( new Runnable(){
                             public void run(){
+                                Vibrator v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                    assert v != null;
+                                    v.vibrate(VibrationEffect.createOneShot(300, VibrationEffect.DEFAULT_AMPLITUDE));
+                                } else {
+                                    assert v != null;
+                                    v.vibrate(300);
+                                }
                                 Helpers.ToastSuccessIcon(getContext(),"Se importaron con éxito.");
                             }
                         });

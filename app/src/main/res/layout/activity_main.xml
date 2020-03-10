@@ -26,13 +26,14 @@
                 android:paddingRight="24dp">
 
 
-                <!-- --> <ImageView
-                android:id="@+id/imageViewLogo"
-                android:layout_width="wrap_content"
-                android:layout_height="150dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="24dp"
-                android:src="@drawable/cbxlogo" />
+                <ImageView
+                    android:id="@+id/imageViewLogo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="150dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="24dp"
+                    android:contentDescription="Logo cbx"
+                    android:src="@drawable/cbxlogo" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/loginPassword"

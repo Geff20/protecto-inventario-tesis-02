@@ -267,4 +267,6 @@ public class TmInventarioDAO {
         c.close();
         return lista;
     }
+
+    // inner join tm produ ==>  select iv.*,tm.strDeProdu from tminventario iv inner join tmprodu tm on  iv.nvcCoProdu = tm.strCoProdu
 }
