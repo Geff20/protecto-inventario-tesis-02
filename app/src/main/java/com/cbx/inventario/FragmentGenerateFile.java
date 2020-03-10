@@ -23,12 +23,14 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 
 import com.cbx.inventario.Adapters.SpinAlmacenAdapter;
 import com.cbx.inventario.Config.app;
 import com.cbx.inventario.DAO.HelperDB;
+import com.cbx.inventario.DAO.TmInventarioDAO;
 import com.cbx.inventario.DAO.WarehouseDAO;
 import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Helpers;
@@ -62,6 +64,7 @@ public class FragmentGenerateFile extends Fragment {
 
     CheckBox checkBoxSelecionarTodas, checkBoxAlmacen, checkBoxFecha, checkBoxCampoAuxiliar, checkBoxUbicacion, checkBoxIdTerminal, checkBoxDescripcion;
     RadioGroup opcionesTipoArchivo;
+    RadioButton radioTextoDelimitadoPorComa, radioCSVDelimitadoPorComa;
 
     private static final String urlFilePath = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/Archivos";
     private static final String ARG_PARAM1 = "param1";
@@ -112,8 +115,12 @@ public class FragmentGenerateFile extends Fragment {
         checkBoxDescripcion = view.findViewById(R.id.checkBoxDescripcion);
         opcionesTipoArchivo = view.findViewById(R.id.opcionesTipoArchivo);
 
+        radioTextoDelimitadoPorComa = view.findViewById(R.id.radioTextoDelimitadoPorComa);
+        radioCSVDelimitadoPorComa = view.findViewById(R.id.radioCSVDelimitadoPorComa);
+
 
         setDataSpinnerAlm();
+        setDescripcionChecBok();
 
 
         checkBoxSelecionarTodas.setOnClickListener(new View.OnClickListener() {
@@ -149,6 +156,7 @@ public class FragmentGenerateFile extends Fragment {
         buttonShowExport.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
                 int positionSpinner = spinnerAlmacen.getSelectedItemPosition();
                 if (positionSpinner == 0) {
                     spinnerAlmacen.requestFocus();
@@ -157,9 +165,12 @@ public class FragmentGenerateFile extends Fragment {
                     return;
                 }
 
-                String sqliteQuery = "";
-                String sqliteQuerySelect = "nvcNoAlmac, nvcCoProdu, intNuRegis";
 
+
+
+                String sqliteQuery = "";
+                String sqliteQuerySelect = "nvcCoProdu, intNuRegis";
+                String[] headerWriter = {"Producto", "Cantidad"};
                 String almacenSpin = spinnerData.get(positionSpinner).getNombre();
                 boolean almacenCheck = checkBoxAlmacen.isChecked();
                 boolean fechaCheck = checkBoxFecha.isChecked();
@@ -168,37 +179,74 @@ public class FragmentGenerateFile extends Fragment {
                 boolean idTerminalCheck = checkBoxIdTerminal.isChecked();
                 boolean descripcionCheck = checkBoxDescripcion.isChecked();
 
+                // validar si el almacen tiene registros
+
+                TmInventarioDAO tmInventarioDaoCount = new TmInventarioDAO(getContext()).openSQLite(false);
+                int tmprodCount = (int) tmInventarioDaoCount.countInventario(almacenSpin);
+                if (tmprodCount<=0){
+                    Helpers.ToastWarningIcon(getContext(),"El almacén "+almacenSpin+ " no contiene registros.");
+                    return;
+                }
                 // selecionar campos por defecto  === nvcNoAlmac, nvcCoProdu, intNuRegis
 
                 if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
-                    sqliteQuerySelect = "nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, nvcCoProdu, intNuRegis, intNuTermi, dttFeRegis";
+                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, intNuTermi, dttFeRegis";
+                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "ID", "Fecha"};
                 }
+
+                // si el check de almacen esta activo
+                if (almacenCheck){
+                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac";
+                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen"};
+                }
+
+                if (almacenCheck && fechaCheck){
+                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, dttFeRegis";
+                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Fecha"};
+                }
+
+                if (almacenCheck && fechaCheck && campoAuxiliarCheck){
+                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcCoCampoAux, dttFeRegis";
+                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Campo Auxiliar", "Fecha"};
+                }
+
+                if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck) {
+                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, dttFeRegis";
+                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "Fecha"};
+                }
+
+
 
 
                 if (descripcionCheck) {
                     sqliteQuery = "select * from tminventario";
                 }
+
                 sqliteQuery = "SELECT " + sqliteQuerySelect + " FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
 
                 if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoDelimitadoPorComa) {
                     // tipo archivo txt delimitado por coma
+                    exportDB(sqliteQuery, headerWriter,"txt", true );
                 }
 
                 if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoSoloCodigo) {
                     // tipo archivo txt solo codigo
+                    sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
+                    headerWriter = new String[]{"Producto"};
+                    exportDB(sqliteQuery, headerWriter,"txt", false);
                 }
 
                 if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVDelimitadoPorComa) {
                     // tipo archivo csv delimitado por coma
+                    exportDB(sqliteQuery, headerWriter,"csv", true);
                 }
 
                 if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVSoloCodigo) {
                     // tipo archivo csv solo codigo
+                    sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
+                    headerWriter = new String[]{"Producto"};
+                    exportDB(sqliteQuery, headerWriter,"csv", false);
                 }
-
-
-                // exportOtr();
-                exportDB(sqliteQuery);
             }
         });
 
@@ -211,6 +259,7 @@ public class FragmentGenerateFile extends Fragment {
             mListener.onFragmentInteraction(uri);
         }
     }
+
 
 
     @Override
@@ -257,15 +306,35 @@ public class FragmentGenerateFile extends Fragment {
         }
     }
 
-    private void exportDB(String sqliteQuery) {
+    @SuppressLint("SetTextI18n")
+    public void setDescripcionChecBok() {
         boolean cabezeraHead = false;
+        String separadorStr = null;
         List<Setting> configArrayList;
         if (SettingHelper.getCountSetting()) {
             configArrayList = GlobalEstatic.settingList;
             if (configArrayList.get(0).getIntCabecera() == 1) {
                 cabezeraHead = true;
             }
+            separadorStr = configArrayList.get(0).getStrSeparador();
+            radioTextoDelimitadoPorComa.setText("Texto (Delimitado por '" + separadorStr + "') (*.txt)");
+            radioCSVDelimitadoPorComa.setText("CSV (Delimitado por '" + separadorStr + "') (*.csv)");
         }
+
+    }
+
+    private void exportDB(String sqliteQuery, String[] headerWriter,String typeFileExtencion, boolean soloCodigo) {
+        boolean cabezeraHead = false;
+        char separadorStr = ',';
+        List<Setting> configArrayList;
+        if (SettingHelper.getCountSetting()) {
+            configArrayList = GlobalEstatic.settingList;
+            if (configArrayList.get(0).getIntCabecera() == 1) {
+                cabezeraHead = true;
+            }
+            separadorStr = configArrayList.get(0).getStrSeparador().charAt(0);
+        }
+
 
         CSVWriter csvWrite = null;
         Cursor curCSV = null;
@@ -276,16 +345,20 @@ public class FragmentGenerateFile extends Fragment {
             exportDir.mkdirs();
         }
 
-        File fileExport = new File(urlFilePath, createFileName() + "csv");
+        File fileExport = new File(urlFilePath, createFileName() + typeFileExtencion);
         try {
             boolean result = fileExport.createNewFile();
             if (result) {
-                csvWrite = new CSVWriter(new FileWriter(fileExport));
+                csvWrite = new CSVWriter(new FileWriter(fileExport),
+                        separadorStr,
+                        '\u0000',
+                        CSVWriter.DEFAULT_ESCAPE_CHARACTER,
+                        CSVWriter.DEFAULT_LINE_END);
                 SQLiteDatabase db = helperDB.getReadableDatabase();
                 curCSV = db.rawQuery(sqliteQuery, null);
                 int colcount = curCSV.getColumnCount();
-                if (cabezeraHead) {
-                    csvWrite.writeNext(curCSV.getColumnNames());
+                if (cabezeraHead && soloCodigo) {
+                    csvWrite.writeNext(headerWriter);
                 }
                 while (curCSV.moveToNext()) {
                     String[] row = new String[colcount];
@@ -297,7 +370,7 @@ public class FragmentGenerateFile extends Fragment {
                 csvWrite.close();
                 curCSV.close();
                 vibratorTime();
-                Helpers.Toast(getContext(), "Exportado con éxito.");
+                Helpers.Toast(getContext(), "El archivo se creó correctamente.");
             } else {
                 Helpers.ToastErrorIcon(getContext(), "No se pudo crear el archivo en directorio.");
             }
@@ -384,8 +457,5 @@ public class FragmentGenerateFile extends Fragment {
 
     }
 
-    private void RedFlashLight() {
-
-    }
 
 }

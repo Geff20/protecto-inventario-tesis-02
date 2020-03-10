@@ -268,5 +268,9 @@ public class TmInventarioDAO {
         return lista;
     }
 
+    public long countInventario(String almacen) {
+        SQLiteStatement s = midb.compileStatement("select count(*) from " + tableName + " WHERE nvcNoAlmac='" + almacen + "';");
+        return s.simpleQueryForLong();
+    }
     // inner join tm produ ==>  select iv.*,tm.strDeProdu from tminventario iv inner join tmprodu tm on  iv.nvcCoProdu = tm.strCoProdu
 }

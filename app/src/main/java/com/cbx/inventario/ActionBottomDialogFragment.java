@@ -2,6 +2,7 @@ package com.cbx.inventario;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,6 +26,7 @@ import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ActionBottomDialogFragment extends BottomSheetDialogFragment implements View.OnClickListener {
 
@@ -97,6 +99,7 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
                 settingDAO.closeSQLite();
                 updateGlobalSetting();
                 Helpers.Toast(getActivity(), "Configuracion avanzada actualizado");
+
             }
         });
 
@@ -129,6 +132,8 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
         });
 
     }
+
+
 
     private void updateGlobalSetting(){
         SettingDAO dbTwo = new SettingDAO(getContext()).openSQLite(false);
@@ -183,5 +188,7 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
     public interface ItemClickListener {
         void onItemClick(String item);
     }
+
+
 
 }
