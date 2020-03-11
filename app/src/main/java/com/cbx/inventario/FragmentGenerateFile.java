@@ -189,10 +189,7 @@ public class FragmentGenerateFile extends Fragment {
                 }
                 // selecionar campos por defecto  === nvcNoAlmac, nvcCoProdu, intNuRegis
 
-                if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
-                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, intNuTermi, dttFeRegis";
-                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "ID", "Fecha"};
-                }
+
 
                 // si el check de almacen esta activo
                 if (almacenCheck){
@@ -216,6 +213,10 @@ public class FragmentGenerateFile extends Fragment {
                 }
 
 
+                if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
+                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, intNuTermi, dttFeRegis";
+                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "ID", "Fecha"};
+                }
 
 
                 if (descripcionCheck) {
@@ -349,11 +350,13 @@ public class FragmentGenerateFile extends Fragment {
         try {
             boolean result = fileExport.createNewFile();
             if (result) {
+
                 csvWrite = new CSVWriter(new FileWriter(fileExport),
                         separadorStr,
                         '\u0000',
                         CSVWriter.DEFAULT_ESCAPE_CHARACTER,
                         CSVWriter.DEFAULT_LINE_END);
+
                 SQLiteDatabase db = helperDB.getReadableDatabase();
                 curCSV = db.rawQuery(sqliteQuery, null);
                 int colcount = curCSV.getColumnCount();

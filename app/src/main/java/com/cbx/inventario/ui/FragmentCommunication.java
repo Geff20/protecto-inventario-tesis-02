@@ -207,7 +207,7 @@ public class FragmentCommunication extends Fragment {
 
         @Override
         protected void onPreExecute() {
-            Helpers.Toast(getContext(), "Empezo a importar la data, por favor manténga abierto la ventana.");
+            //Helpers.Toast(getContext(), "Empezo a importar la data, por favor manténga abierto la ventana.");
             btnImportar.setEnabled(false);
             ((DashboardActivity) Objects.requireNonNull(getActivity())).showRelativeLayout();
         }
