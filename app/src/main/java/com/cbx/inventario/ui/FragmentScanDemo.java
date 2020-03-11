@@ -83,7 +83,7 @@ public class FragmentScanDemo extends Fragment {
         listviewScanDemo.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Toast.makeText(getContext(), "Click" + codigos.get(position).getCodigo(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), "Código " + codigos.get(position).getCodigo(), Toast.LENGTH_SHORT).show();
             }
         });
 

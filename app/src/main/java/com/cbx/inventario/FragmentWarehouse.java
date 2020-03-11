@@ -195,7 +195,7 @@ private TextView  textViewCantidadResultado;
         listviewAlmacenSwipeMenu.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Helpers.Toast(getContext(),""+ almacen.get(position).getNombre());
+                Helpers.Toast(getContext(),"Almacén "+ almacen.get(position).getNombre());
             }
         });
 

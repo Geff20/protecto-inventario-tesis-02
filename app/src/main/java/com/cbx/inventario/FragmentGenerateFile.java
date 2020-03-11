@@ -48,6 +48,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -62,7 +63,7 @@ public class FragmentGenerateFile extends Fragment {
     List<Warehouse> spinnerData;
     SpinAlmacenAdapter mySpinAdapter;
 
-    CheckBox checkBoxSelecionarTodas, checkBoxAlmacen, checkBoxFecha, checkBoxCampoAuxiliar, checkBoxUbicacion, checkBoxIdTerminal, checkBoxDescripcion;
+    CheckBox checkBoxSelecionarTodas, checkBoxAlmacen, checkBoxFecha, checkBoxCampoAuxiliar, checkBoxUbicacion, checkBoxIdTerminal, checkBoxDescripcion, checkBoxEliminarInventariados;
     RadioGroup opcionesTipoArchivo;
     RadioButton radioTextoDelimitadoPorComa, radioCSVDelimitadoPorComa;
 
@@ -117,10 +118,11 @@ public class FragmentGenerateFile extends Fragment {
 
         radioTextoDelimitadoPorComa = view.findViewById(R.id.radioTextoDelimitadoPorComa);
         radioCSVDelimitadoPorComa = view.findViewById(R.id.radioCSVDelimitadoPorComa);
-
+        checkBoxEliminarInventariados = view.findViewById(R.id.checkBoxEliminarInventariados);
 
         setDataSpinnerAlm();
         setDescripcionChecBok();
+
 
 
         checkBoxSelecionarTodas.setOnClickListener(new View.OnClickListener() {
@@ -158,6 +160,7 @@ public class FragmentGenerateFile extends Fragment {
             public void onClick(View v) {
 
                 int positionSpinner = spinnerAlmacen.getSelectedItemPosition();
+                String almacenSpin = spinnerData.get(positionSpinner).getNombre();
                 if (positionSpinner == 0) {
                     spinnerAlmacen.requestFocus();
                     spinnerAlmacen.performClick();
@@ -165,88 +168,26 @@ public class FragmentGenerateFile extends Fragment {
                     return;
                 }
 
-
-
-
-                String sqliteQuery = "";
-                String sqliteQuerySelect = "nvcCoProdu, intNuRegis";
-                String[] headerWriter = {"Producto", "Cantidad"};
-                String almacenSpin = spinnerData.get(positionSpinner).getNombre();
-                boolean almacenCheck = checkBoxAlmacen.isChecked();
-                boolean fechaCheck = checkBoxFecha.isChecked();
-                boolean campoAuxiliarCheck = checkBoxCampoAuxiliar.isChecked();
-                boolean ubicacionCheck = checkBoxUbicacion.isChecked();
-                boolean idTerminalCheck = checkBoxIdTerminal.isChecked();
-                boolean descripcionCheck = checkBoxDescripcion.isChecked();
-
-                // validar si el almacen tiene registros
-
-                TmInventarioDAO tmInventarioDaoCount = new TmInventarioDAO(getContext()).openSQLite(false);
-                int tmprodCount = (int) tmInventarioDaoCount.countInventario(almacenSpin);
-                if (tmprodCount<=0){
-                    Helpers.ToastWarningIcon(getContext(),"El almacén "+almacenSpin+ " no contiene registros.");
-                    return;
-                }
-                // selecionar campos por defecto  === nvcNoAlmac, nvcCoProdu, intNuRegis
-
-
-
-                // si el check de almacen esta activo
-                if (almacenCheck){
-                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac";
-                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen"};
-                }
-
-                if (almacenCheck && fechaCheck){
-                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, dttFeRegis";
-                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Fecha"};
-                }
-
-                if (almacenCheck && fechaCheck && campoAuxiliarCheck){
-                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcCoCampoAux, dttFeRegis";
-                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Campo Auxiliar", "Fecha"};
-                }
-
-                if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck) {
-                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, dttFeRegis";
-                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "Fecha"};
-                }
-
-
-                if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
-                    sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, intNuTermi, dttFeRegis";
-                    headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "ID", "Fecha"};
-                }
-
-
-                if (descripcionCheck) {
-                    sqliteQuery = "select * from tminventario";
-                }
-
-                sqliteQuery = "SELECT " + sqliteQuerySelect + " FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
-
-                if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoDelimitadoPorComa) {
-                    // tipo archivo txt delimitado por coma
-                    exportDB(sqliteQuery, headerWriter,"txt", true );
-                }
-
-                if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoSoloCodigo) {
-                    // tipo archivo txt solo codigo
-                    sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
-                    headerWriter = new String[]{"Producto"};
-                    exportDB(sqliteQuery, headerWriter,"txt", false);
-                }
-
-                if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVDelimitadoPorComa) {
-                    // tipo archivo csv delimitado por coma
-                    exportDB(sqliteQuery, headerWriter,"csv", true);
-                }
-
-                if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVSoloCodigo) {
-                    // tipo archivo csv solo codigo
-                    sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
-                    headerWriter = new String[]{"Producto"};
-                    exportDB(sqliteQuery, headerWriter,"csv", false);
+                if (checkBoxEliminarInventariados.isChecked()) {
+                    new MaterialAlertDialogBuilder(getContext())
+                            .setTitle("Generar archivo")
+                            .setMessage("¿Esta seguro de generar el archivo y eliminar los registros inventariados del almacén " + almacenSpin + "?")
+                            .setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    checkBoxEliminarInventariados.setChecked(false);
+                                }
+                            })
+                            .setPositiveButton("Aceptar", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    crearConsultaParaExportar(true);
+                                }
+                            })
+                            .setCancelable(false)
+                            .show();
+                } else {
+                    crearConsultaParaExportar(false);
                 }
             }
         });
@@ -254,13 +195,182 @@ public class FragmentGenerateFile extends Fragment {
         return view;
     }
 
+    public void crearConsultaParaExportar(boolean eliminarInventariado) {
+
+        int positionSpinner = spinnerAlmacen.getSelectedItemPosition();
+        String almacenSpin = spinnerData.get(positionSpinner).getNombre();
+        String sqliteQuery = "";
+        String sqliteQuerySelect = "nvcCoProdu, intNuRegis";
+        String[] headerWriter = {"Producto", "Cantidad"};
+
+        boolean almacenCheck = checkBoxAlmacen.isChecked();
+        boolean fechaCheck = checkBoxFecha.isChecked();
+        boolean campoAuxiliarCheck = checkBoxCampoAuxiliar.isChecked();
+        boolean ubicacionCheck = checkBoxUbicacion.isChecked();
+        boolean idTerminalCheck = checkBoxIdTerminal.isChecked();
+        boolean descripcionCheck = checkBoxDescripcion.isChecked();
+
+        // validar si el almacen tiene registros
+
+        TmInventarioDAO tmInventarioDaoCount = new TmInventarioDAO(getContext()).openSQLite(false);
+        int tmprodCount = (int) tmInventarioDaoCount.countInventario(almacenSpin);
+        if (tmprodCount <= 0) {
+            Helpers.ToastWarningIcon(getContext(), "El almacén " + almacenSpin + " no contiene registros.");
+            return;
+        }
+        // selecionar campos por defecto  === nvcNoAlmac, nvcCoProdu, intNuRegis
+
+
+        // si el check de almacen esta activo
+        if (almacenCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen"};
+        }
+
+        if (almacenCheck && fechaCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Fecha"};
+        }
+
+        if (almacenCheck && fechaCheck && campoAuxiliarCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcCoCampoAux, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Campo Auxiliar", "Fecha"};
+        }
+
+        if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "Fecha"};
+        }
+
+        // por fecha
+
+        if (fechaCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Fecha"};
+        }
+
+        if (fechaCheck && campoAuxiliarCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcCoCampoAux, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Campo Auxiliar", "Fecha"};
+        }
+
+        if (fechaCheck && campoAuxiliarCheck && ubicacionCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica, nvcCoCampoAux, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion", "Campo Auxiliar", "Fecha"};
+        }
+
+
+        if (fechaCheck && campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica, nvcCoCampoAux, intNuTermi, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion", "Campo Auxiliar", "ID", "Fecha"};
+        }
+
+        // campo auxiliar
+
+        if (campoAuxiliarCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcCoCampoAux";
+            headerWriter = new String[]{"Producto", "Cantidad", "Campo Auxiliar"};
+        }
+
+        if (campoAuxiliarCheck && ubicacionCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica, nvcCoCampoAux";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion", "Campo Auxiliar"};
+        }
+
+        if (campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica, nvcCoCampoAux, intNuTermi";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion", "Campo Auxiliar", "ID"};
+        }
+
+
+        // ubicacion
+        if (ubicacionCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion"};
+        }
+
+        if (ubicacionCheck && idTerminalCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica, intNuTermi";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion", "ID"};
+        }
+
+        // id terminal
+
+        if (idTerminalCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, intNuTermi";
+            headerWriter = new String[]{"Producto", "Cantidad", "ID"};
+        }
+
+        // convinaciones
+
+        if (almacenCheck && campoAuxiliarCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcCoCampoAux";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Campo Auxiliar"};
+        }
+
+        if (almacenCheck && ubicacionCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion"};
+        }
+
+        if (almacenCheck && idTerminalCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, intNuTermi";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "ID"};
+        }
+
+        if (fechaCheck && ubicacionCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoUbica, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Ubicacion", "Fecha"};
+        }
+
+        if (fechaCheck && idTerminalCheck){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, intNuTermi, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "ID", "Fecha"};
+        }
+
+        // toda las consultas
+        if (almacenCheck && fechaCheck && campoAuxiliarCheck && ubicacionCheck && idTerminalCheck) {
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, nvcCoCampoAux, intNuTermi, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacen", "Ubicacion", "Campo Auxiliar", "ID", "Fecha"};
+        }
+
+
+        if (descripcionCheck) {
+            sqliteQuery = "select * from tminventario";
+        }
+
+        sqliteQuery = "SELECT " + sqliteQuerySelect + " FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
+
+        if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoDelimitadoPorComa) {
+            // tipo archivo txt delimitado por coma
+            exportTXT(sqliteQuery, headerWriter, "txt", true, eliminarInventariado, almacenSpin);
+        }
+
+        if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoSoloCodigo) {
+            // tipo archivo txt solo codigo
+            sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
+            headerWriter = new String[]{"Producto"};
+            exportTXT(sqliteQuery, headerWriter, "txt", false, eliminarInventariado, almacenSpin);
+        }
+
+        if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVDelimitadoPorComa) {
+            // tipo archivo csv delimitado por coma
+            exportDB(sqliteQuery, headerWriter, "csv", true, eliminarInventariado, almacenSpin);
+        }
+
+        if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVSoloCodigo) {
+            // tipo archivo csv solo codigo
+            sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
+            headerWriter = new String[]{"Producto"};
+            exportDB(sqliteQuery, headerWriter, "csv", false, eliminarInventariado, almacenSpin);
+        }
+    }
 
     public void onButtonPressed(Uri uri) {
         if (mListener != null) {
             mListener.onFragmentInteraction(uri);
         }
     }
-
 
 
     @Override
@@ -324,7 +434,7 @@ public class FragmentGenerateFile extends Fragment {
 
     }
 
-    private void exportDB(String sqliteQuery, String[] headerWriter,String typeFileExtencion, boolean soloCodigo) {
+    private void exportDB(String sqliteQuery, String[] headerWriter, String typeFileExtencion, boolean soloCodigo, boolean eliminarInventariado, String almacenAeliminar) {
         boolean cabezeraHead = false;
         char separadorStr = ',';
         List<Setting> configArrayList;
@@ -360,6 +470,7 @@ public class FragmentGenerateFile extends Fragment {
                 SQLiteDatabase db = helperDB.getReadableDatabase();
                 curCSV = db.rawQuery(sqliteQuery, null);
                 int colcount = curCSV.getColumnCount();
+
                 if (cabezeraHead && soloCodigo) {
                     csvWrite.writeNext(headerWriter);
                 }
@@ -372,8 +483,18 @@ public class FragmentGenerateFile extends Fragment {
                 }
                 csvWrite.close();
                 curCSV.close();
+
+                if (eliminarInventariado) {
+                    SQLiteDatabase dbDelete = helperDB.getWritableDatabase();
+                    dbDelete.beginTransaction();
+                    dbDelete.execSQL("delete from " + tableNameSQL + " where nvcNoAlmac='" + almacenAeliminar + "'");
+                    dbDelete.setTransactionSuccessful();
+                    dbDelete.endTransaction();
+                    checkBoxEliminarInventariados.setChecked(false);
+                }
                 vibratorTime();
                 Helpers.Toast(getContext(), "El archivo se creó correctamente.");
+
             } else {
                 Helpers.ToastErrorIcon(getContext(), "No se pudo crear el archivo en directorio.");
             }
@@ -394,6 +515,79 @@ public class FragmentGenerateFile extends Fragment {
         }
     }
 
+    private void exportTXT(String sqliteQuery, String[] headerWriter, String typeFileExtencion, boolean soloCodigo, boolean eliminarInventariado, String almacenAeliminar) {
+
+        boolean cabezeraHead = false;
+        String separadorStr = ",";
+        List<Setting> configArrayList;
+        if (SettingHelper.getCountSetting()) {
+            configArrayList = GlobalEstatic.settingList;
+            if (configArrayList.get(0).getIntCabecera() == 1) {
+                cabezeraHead = true;
+            }
+            separadorStr = configArrayList.get(0).getStrSeparador();
+        }
+
+        Cursor curCSV = null;
+        HelperDB helperDB = new HelperDB(getContext());
+        SQLiteDatabase db = helperDB.getReadableDatabase();
+        try {
+            curCSV = db.rawQuery(sqliteQuery, null);
+
+            File saveFile = new File(urlFilePath, createFileName() + typeFileExtencion);
+            FileWriter fw = new FileWriter(saveFile);
+
+            BufferedWriter bw = new BufferedWriter(fw);
+            int rowcount = curCSV.getCount();
+            int colcount = curCSV.getColumnCount();
+            if (rowcount > 0) {
+                curCSV.moveToFirst();
+
+                if (cabezeraHead && soloCodigo) {
+                    for(int i=0;i<colcount;i++) {
+                        if (i != colcount - 1) {
+                            bw.write(headerWriter[i] + separadorStr);
+                        } else {
+                            bw.write(headerWriter[i]);
+                        }
+                    }
+                    bw.append("\r\n");
+                }
+
+                for (int i = 0; i < rowcount; i++) {
+                    curCSV.moveToPosition(i);
+                    for (int j = 0; j < colcount; j++) {
+                        if (j != colcount - 1)
+                            bw.write(curCSV.getString(j) + separadorStr);
+                        else
+                            bw.write(curCSV.getString(j));
+                    }
+                    bw.append("\r\n");
+                }
+                bw.flush();
+
+                if (eliminarInventariado) {
+                    SQLiteDatabase dbDelete = helperDB.getWritableDatabase();
+                    dbDelete.beginTransaction();
+                    dbDelete.execSQL("delete from " + tableNameSQL + " where nvcNoAlmac='" + almacenAeliminar + "'");
+                    dbDelete.setTransactionSuccessful();
+                    dbDelete.endTransaction();
+                    checkBoxEliminarInventariados.setChecked(false);
+                }
+                vibratorTime();
+                Helpers.Toast(getContext(), "El archivo se creó correctamente.");
+            }
+        } catch (Exception sqlEx) {
+            if (db.isOpen()) {
+                db.close();
+            }
+            sqlEx.printStackTrace();
+            Helpers.ToastErrorIcon(getContext(), "Error: error de sqlite " + sqlEx.getMessage());
+
+        }
+
+    }
+
     private String createFileName() {
         @SuppressLint("SimpleDateFormat") SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         sdf.setTimeZone(TimeZone.getTimeZone(app.DATE_TIME_ZONE));
@@ -412,53 +606,5 @@ public class FragmentGenerateFile extends Fragment {
             v.vibrate(400);
         }
     }
-
-    private void exportOtr() {
-        Cursor curCSV = null;
-        HelperDB helperDB = new HelperDB(getContext());
-        SQLiteDatabase db = helperDB.getReadableDatabase();
-        try {
-            curCSV = db.rawQuery("select * from tmalmacen", null);
-            int rowcount = 0;
-            int colcount = 0;
-            File sdCardDir = Environment.getExternalStorageDirectory();
-            String filename = "MyBackUp.txt";
-            // the name of the file to export with
-            File saveFile = new File(sdCardDir, filename);
-            FileWriter fw = new FileWriter(saveFile);
-
-            BufferedWriter bw = new BufferedWriter(fw);
-            rowcount = curCSV.getCount();
-            colcount = curCSV.getColumnCount();
-            if (rowcount > 0) {
-                curCSV.moveToFirst();
-                for (int i = 0; i < colcount; i++) {
-                    if (i != colcount - 1) {
-                        bw.write(curCSV.getColumnName(i) + ",");
-                    } else {
-                        bw.write(curCSV.getColumnName(i));
-                    }
-                }
-                bw.newLine();
-                for (int i = 0; i < rowcount; i++) {
-                    curCSV.moveToPosition(i);
-                    for (int j = 0; j < colcount; j++) {
-                        if (j != colcount - 1)
-                            bw.write(curCSV.getString(j) + ",");
-                        else
-                            bw.write(curCSV.getString(j));
-                    }
-                    bw.newLine();
-                }
-                bw.flush();
-            }
-        } catch (Exception ex) {
-            if (db.isOpen()) {
-                db.close();
-            }
-        }
-
-    }
-
 
 }

@@ -52,7 +52,7 @@
 
             <LinearLayout
                 android:id="@+id/ly_contenedorBusquedaProducto"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="0dp"
                 android:layout_below="@+id/ly_headerContent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -162,17 +162,37 @@
 
                 </RadioGroup>
 
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_contenedotEliminarIn"
+                android:layout_below="@+id/ly_contenedorTipoDeArchivo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <CheckBox
+                    android:id="@+id/checkBoxEliminarInventariados"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/colorError"
+                    android:buttonTint="@color/colorError"
+                    android:text="Eliminar registros inventariados" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/ly_listadoDeProductos"
-                android:layout_below="@+id/ly_contenedorTipoDeArchivo"
+                android:layout_below="@+id/ly_contenedotEliminarIn"
                 android:layout_marginTop="5dp"
                 android:layout_width="match_parent"
                 android:orientation="horizontal"
                 android:layout_weight="0.5"
                 android:weightSum="2"
                 android:layout_height="wrap_content">
+
+
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonShowConfig"

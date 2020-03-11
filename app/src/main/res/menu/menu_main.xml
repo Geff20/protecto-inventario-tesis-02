@@ -23,7 +23,7 @@
         </item>
 
         <item
-            android:title="Almacen"
+            android:title="Almacén"
             android:id="@+id/menuAlmacenBottomBar">
         </item>
 

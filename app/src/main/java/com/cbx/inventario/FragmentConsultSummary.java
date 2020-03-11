@@ -110,8 +110,8 @@ public class FragmentConsultSummary extends Fragment {
                     return;
                 }
 
-                editTextTotalProductos.setText("");
-                editTextCantidadProductoInventariado.setText("");
+                editTextTotalProductos.setText("0");
+                editTextCantidadProductoInventariado.setText("0");
             }
         });
 

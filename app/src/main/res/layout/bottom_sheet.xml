@@ -49,6 +49,7 @@
                    android:layout_height="wrap_content"
                    android:layout_marginRight="16dp"
                    android:checked="true"
+                   android:buttonTint="@color/colorPrimary"
                    android:text="Con cabecera" />
 
                <RadioButton
@@ -56,6 +57,7 @@
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
                    android:checked="false"
+                   android:buttonTint="@color/colorPrimary"
                    android:text="Sin cabecera" />
            </RadioGroup>
 
@@ -92,6 +94,7 @@
                    android:layout_height="wrap_content"
                    android:layout_marginRight="16dp"
                    android:checked="true"
+                   android:buttonTint="@color/colorPrimary"
                    android:text="Por coma [,]" />
 
                <RadioButton
@@ -100,6 +103,7 @@
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
                    android:checked="false"
+                   android:buttonTint="@color/colorPrimary"
                    android:text="Por punto y como [;]" />
 
 
@@ -110,6 +114,7 @@
                        android:layout_width="wrap_content"
                        android:layout_height="wrap_content"
                        android:checked="false"
+                       android:buttonTint="@color/colorPrimary"
                        android:layout_marginRight="15dp"
                        android:text="Por otro [.] - [_] - [-]" />
 

@@ -3,7 +3,10 @@ package com.cbx.inventario;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -98,8 +101,8 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
                 settingDAO.updateCabecera(new Setting(1,separator,cabecera));
                 settingDAO.closeSQLite();
                 updateGlobalSetting();
-                Helpers.Toast(getActivity(), "Configuracion avanzada actualizado");
-
+                Helpers.Toast(getActivity(), "Se actualizó la configuración con éxito.");
+                vibratorTime();
             }
         });
 
@@ -132,7 +135,6 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
         });
 
     }
-
 
 
     private void updateGlobalSetting(){
@@ -189,6 +191,17 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
         void onItemClick(String item);
     }
 
+
+    public void vibratorTime() {
+        Vibrator v = (Vibrator) Objects.requireNonNull(getContext()).getSystemService(Context.VIBRATOR_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            assert v != null;
+            v.vibrate(VibrationEffect.createOneShot(400, VibrationEffect.DEFAULT_AMPLITUDE));
+        } else {
+            assert v != null;
+            v.vibrate(400);
+        }
+    }
 
 
 }
