@@ -228,7 +228,7 @@ public class Helpers {
     }
 
     public static String convertStreamToString(InputStream is) throws Exception {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_16LE));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
         StringBuilder sb = new StringBuilder();
         String line = null;
         while ((line = reader.readLine()) != null) {
@@ -246,45 +246,8 @@ public class Helpers {
         return ret;
     }
 
-    public  static  boolean checkLicense(Context context){
-        String urlFile = Environment.getExternalStorageDirectory()+"/Tecflex SAC/Inventario/";
-        String urlFileLicense = urlFile+"License.lic";
-        File dir = new File(urlFile);
-        File fileLicense = new File(urlFileLicense);
-        boolean isDirectoryCreated = dir.exists();
-        if (!isDirectoryCreated) {
-            dir.mkdirs();
-        }
 
-        if (!fileLicense.exists()){
-            ToastErrorIcon(context,"Archivo de licencia no encontrado.");
-            return  false;
-        }
 
-        try {
-            String licenciaConten = "009008002001007004003009002009006005003002009002001004008000006002008006005086101158247248141140236148160190067136103027074048206053026053215039045216171106201172141213038174184115094025157075059063057021024212131117073239212001205221246209223252102027002067047115127030121104121161234129022001231032090100045190003";
-            byte[] byteConten = licenciaConten.getBytes(StandardCharsets.UTF_16LE);
-
-            //ToastErrorIcon(context,""+licenciaConten.length());
-            ToastErrorIcon(context,""+decrypt("Sysdev",byteConten).toString());
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-
-        return true;
-    }
-
-    private static String decrypt(String key, byte[] encrypted) throws Exception
-    {
-        MessageDigest md = MessageDigest.getInstance("SHA-1");
-        byte[] digestOfPassword = md.digest(key.getBytes(StandardCharsets.UTF_16LE));
-        SecretKeySpec skeySpec = new SecretKeySpec(digestOfPassword, "AES");
-        @SuppressLint("GetInstance") Cipher cipher = Cipher.getInstance("AES/ECB/PKCS7Padding");
-        cipher.init(Cipher.DECRYPT_MODE, skeySpec);
-        byte[] decrypted = cipher.doFinal(encrypted);
-        return new String(decrypted, StandardCharsets.UTF_16);
-    }
 
 
 

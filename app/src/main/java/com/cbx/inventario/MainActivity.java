@@ -3,6 +3,7 @@ package com.cbx.inventario;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -13,6 +14,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.telephony.TelephonyManager;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -28,11 +30,12 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 public class MainActivity extends AppCompatActivity {
 
     TextInputLayout txtPassword;
-    TextView txtViewVersion;
+    TextView txtViewVersion, texviewLicencia;
     Button btnIngresar;
     Button buttonCheckLicencia;
     String urlFile = String.valueOf(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)) + "/Tecflex Sac/Inventario/";
@@ -53,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
         SettingHelper.setSettingGlobal(MainActivity.this);
 
         txtViewVersion = findViewById(R.id.textVersionApp);
+        texviewLicencia = findViewById(R.id.texviewLicencia);
         txtPassword = findViewById(R.id.loginPassword);
         btnIngresar = findViewById(R.id.loginBtn);
         buttonCheckLicencia = findViewById(R.id.buttonCheckLicencia);
@@ -81,21 +85,9 @@ public class MainActivity extends AppCompatActivity {
             @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public void onClick(View v) {
-                //Helpers.checkLicense(MainActivity.this);
-//                TelephonyManager telephonyManager = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
-//                if (ActivityCompat.checkSelfPermission(MainActivity.this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
-//                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.READ_PHONE_STATE}, REQUEST_CODE);
-//                    return;
-//                }
-//                IMEINumber = telephonyManager.getDeviceId();
-                String originalString = "Tecflex SAC|NS|3462387634890236";
+                checkLicense();
 
-                String encryptedString = AESEncyption.encrypt(originalString);
-                String decryptedString = AESEncyption.decrypt(encryptedString);
-                Log.e("Cifrado : ",encryptedString);
-                Log.e("Descifrado : ",decryptedString);
 
-                // Helpers.ToastWarningIcon(MainActivity.this,""+IMEINumber + " Cant. "+IMEINumber.length());
             }
         });
 
@@ -178,5 +170,73 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
+    @SuppressLint({"SetTextI18n", "HardwareIds"})
+    public boolean checkLicense() {
+        texviewLicencia.setText("");
+        String imeiPhone = "";
+        String urlFile = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/";
+        String urlFileLicense = urlFile + "License.lic";
+        File dir = new File(urlFile);
+        File fileLicense = new File(urlFileLicense);
+        boolean isDirectoryCreated = dir.exists();
+        if (!isDirectoryCreated) {
+            dir.mkdirs();
+        }
+
+        if (!fileLicense.exists()) {
+            Helpers.ToastErrorIcon(MainActivity.this, "Archivo de licencia no encontrado.");
+            return false;
+        }
+
+        try {
+            TelephonyManager telephonyManager = (TelephonyManager) getSystemService(TELEPHONY_SERVICE);
+            if (ActivityCompat.checkSelfPermission(MainActivity.this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.READ_PHONE_STATE}, REQUEST_CODE);
+                return false;
+            }
+            assert telephonyManager != null;
+            imeiPhone = telephonyManager.getDeviceId();
+            if (imeiPhone.length() <= 0) {
+                return false;
+            }
+
+            String licenciaContent = Helpers.getStringFromFile(urlFileLicense);
+            if (licenciaContent.length() <= 0) {
+                Helpers.ToastErrorIcon(MainActivity.this, "Licencia no permitido.");
+                return false;
+            }
+
+            try {
+
+                String descifradaString = AESEncyption.decrypt(licenciaContent);
+                String separador = Pattern.quote("|");
+                String[] parts = descifradaString.split(separador);
+                if (parts.length != 8) {
+                    Helpers.ToastErrorIcon(MainActivity.this, "Licencia no valido.");
+                    return false;
+                }
+
+                if (parts[2].length() >= 5 && imeiPhone.equals(parts[2])) {
+                    //validar si el IMEI y la licencia son validos es valido
+                    Helpers.ToastSuccessIcon(MainActivity.this, "Licencia valido");
+                    texviewLicencia.setText( descifradaString + " IMEI:" + parts[2]);
+                    return true;
+                } else {
+                    Helpers.ToastErrorIcon(MainActivity.this, "Número de licencia no coincide.");
+                    texviewLicencia.setText("");
+                }
+            } catch (Exception e) {
+                Helpers.ToastErrorIcon(MainActivity.this, "Licencia no valido.");
+                return false;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+
+        return false;
+    }
 
 }

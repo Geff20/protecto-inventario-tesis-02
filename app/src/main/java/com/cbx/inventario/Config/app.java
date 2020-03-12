@@ -1,5 +1,7 @@
 package com.cbx.inventario.Config;
 
+import com.cbx.inventario.Helpers.Helpers;
+
 public final class app {
 
     public static final String APP_NAME = "Inventario";
@@ -17,4 +19,5 @@ public final class app {
     public static final String DATE_TIME_ZONE =  "America/Lima";
     public static final String DATE_FORMAT_APP = "yyyy-MM-dd hh:mm:ss";
 
+  // ejemplo  String originalStringEjemplo = "Tecflex SAC|IMEI|3462387634890236|TIPO|P|2022-02-12|GENERADO|" + Helpers.getCurrentDate();
 }

@@ -26,7 +26,7 @@ public class AESEncyption {
 
     public static String encrypt(String textToEncrypt) {
         try {
-            SecretKeySpec skeySpec = new SecretKeySpec(getRaw(app.APP_KEY_ENCRYPTION, AESSalt), KeyProperties.KEY_ALGORITHM_HMAC_SHA256);
+            SecretKeySpec skeySpec = new SecretKeySpec(getRaw(app.APP_KEY_ENCRYPTION, AESSalt), KeyProperties.KEY_ALGORITHM_AES);
             Cipher cipher = Cipher.getInstance(cypherInstance);
             cipher.init(Cipher.ENCRYPT_MODE, skeySpec, new IvParameterSpec(initializationVector.getBytes()));
             byte[] encrypted = cipher.doFinal(textToEncrypt.getBytes(StandardCharsets.UTF_8));
@@ -40,13 +40,13 @@ public class AESEncyption {
     public static String decrypt(String textToDecrypt) {
         try {
             byte[] encryted_bytes = Base64.decode(textToDecrypt, Base64.DEFAULT);
-            SecretKeySpec skeySpec = new SecretKeySpec(getRaw(app.APP_KEY_ENCRYPTION, AESSalt), KeyProperties.KEY_ALGORITHM_HMAC_SHA256);
+            SecretKeySpec skeySpec = new SecretKeySpec(getRaw(app.APP_KEY_ENCRYPTION, AESSalt), KeyProperties.KEY_ALGORITHM_AES);
             Cipher cipher = Cipher.getInstance(cypherInstance);
             cipher.init(Cipher.DECRYPT_MODE, skeySpec, new IvParameterSpec(initializationVector.getBytes()));
             byte[] decrypted = cipher.doFinal(encryted_bytes);
             return new String(decrypted, StandardCharsets.UTF_8);
         } catch (Exception e) {
-            Log.e("Error al descifrar: ", "" + e.toString());
+            e.printStackTrace();
         }
         return null;
     }

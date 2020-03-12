@@ -69,6 +69,12 @@
                     android:visibility="visible"
                     android:text="Ver licencia"
                     />
+
+                <TextView
+                    android:id="@+id/texviewLicencia"
+                    android:layout_marginTop="7dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
             </LinearLayout>
 
         </ScrollView>
