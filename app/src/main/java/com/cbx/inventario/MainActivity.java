@@ -29,7 +29,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Objects;
+import java.util.TimeZone;
 import java.util.regex.Pattern;
 
 public class MainActivity extends AppCompatActivity {
@@ -59,18 +62,23 @@ public class MainActivity extends AppCompatActivity {
         texviewLicencia = findViewById(R.id.texviewLicencia);
         txtPassword = findViewById(R.id.loginPassword);
         btnIngresar = findViewById(R.id.loginBtn);
-        buttonCheckLicencia = findViewById(R.id.buttonCheckLicencia);
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
-        //Toast.makeText(this,"se "+ Helpers.getSerialNumber(), Toast.LENGTH_LONG).show();
 
+        checkLicense();
 
         btnIngresar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Helpers.hideKeyboard(MainActivity.this);
                 String lvclave = txtPassword.getEditText().getText().toString();
+
+                if (!validarLicense()){
+                    checkLicense();
+                    return;
+                }
+
                 if (lvclave.equals("")) {
                     Helpers.ToastErrorIcon(MainActivity.this, "Ingrese su contraseña");
                     txtPassword.requestFocus();
@@ -81,15 +89,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        buttonCheckLicencia.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.O)
-            @Override
-            public void onClick(View v) {
-                checkLicense();
-
-
-            }
-        });
 
     }
 
@@ -170,9 +169,27 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    public void checkLicense(){
+        if (validarLicense()){
+            btnIngresar.setEnabled(true);
+        }else {
+            new MaterialAlertDialogBuilder(MainActivity.this, R.style.materialAlertCustom)
+                    .setTitle("Licencia")
+                    .setMessage("Licencia esta vencida o el archivo License.lic no se a encontrado.")
+                    .setCancelable(false)
+                    .setPositiveButton("Ver detalle", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            Intent intent = new Intent(MainActivity.this, LicenseActivity.class);
+                            MainActivity.this.startActivity(intent);
+                        }
+                    })
+                    .show();
+        }
+    }
 
     @SuppressLint({"SetTextI18n", "HardwareIds"})
-    public boolean checkLicense() {
+    public boolean validarLicense() {
         texviewLicencia.setText("");
         String imeiPhone = "";
         String urlFile = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/";
@@ -219,12 +236,28 @@ public class MainActivity extends AppCompatActivity {
 
                 if (parts[2].length() >= 5 && imeiPhone.equals(parts[2])) {
                     //validar si el IMEI y la licencia son validos es valido
-                    Helpers.ToastSuccessIcon(MainActivity.this, "Licencia valido");
-                    texviewLicencia.setText( descifradaString + " IMEI:" + parts[2]);
+                    if (parts[4].equals("T")){
+                        try {
+                            @SuppressLint("SimpleDateFormat") SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+                            dateFormat.setTimeZone(TimeZone.getTimeZone(app.DATE_TIME_ZONE));
+                            Date fechaActual = dateFormat.parse(Helpers.getCurrentDateLicencia());
+                            Date fechaCaducidad = dateFormat.parse(parts[5]);
+//                            if(fechaActual.before(fechaCaducidad)){
+//                                return true;
+//                            }
+                            if(fechaActual.after(fechaCaducidad)){
+                                Helpers.ToastErrorIcon(MainActivity.this, "La licencia esta vencida.");
+                                return false;
+                            }
+                            return  true;
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                        return  false;
+                    }
                     return true;
                 } else {
                     Helpers.ToastErrorIcon(MainActivity.this, "Número de licencia no coincide.");
-                    texviewLicencia.setText("");
                 }
             } catch (Exception e) {
                 Helpers.ToastErrorIcon(MainActivity.this, "Licencia no valido.");

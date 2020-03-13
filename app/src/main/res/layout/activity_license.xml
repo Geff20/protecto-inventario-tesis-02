@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgAppPrimary"
+    tools:context=".LicenseActivity">
+
+    <RelativeLayout
+        android:padding="7dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:ignore="UselessParent">
+
+       <LinearLayout
+           android:id="@+id/ly_logo"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content">
+           <ImageView
+               android:id="@+id/imageViewLogo"
+               android:layout_width="wrap_content"
+               android:layout_height="150dp"
+               android:layout_gravity="center_horizontal"
+               android:layout_marginBottom="24dp"
+               android:contentDescription="Logo cbx"
+               android:src="@drawable/cbxlogo" />
+       </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ly_Title"
+            android:layout_below="@+id/ly_logo"
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:layout_height="wrap_content">
+
+
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:elevation="8dp"
+                app:cardCornerRadius="5dp">
+
+                <RelativeLayout
+                    android:id="@+id/rl_error"
+                    android:layout_width="match_parent"
+                    android:padding="8dp"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/textViewErrror"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="19dp"
+                        android:textColor="@color/colorError"
+                        android:layout_marginBottom="5dp"
+                        android:text="Licencia"/>
+
+                </RelativeLayout>
+                <RelativeLayout
+                    android:id="@+id/rl_detalle"
+                    android:layout_width="match_parent"
+                    android:padding="8dp"
+                    android:layout_height="match_parent">
+                    <LinearLayout
+                        android:id="@+id/ly_card_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorBlackText"
+                            android:layout_marginBottom="5dp"
+                            android:text="Licencia"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/ly_detalleinfo"
+                        android:layout_below="@+id/ly_card_title"
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/textViewOtorgado"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Otorgado a : "/>
+
+                        <TextView
+                            android:id="@+id/textViewTipoLicencia"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Tipo de licencia : "/>
+
+                        <TextView
+                                android:id="@+id/textViewFechaDeCducidad"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Fecha de caducidad : "/>
+
+                        <TextView
+                            android:id="@+id/textViewFechaOtorgado"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Fecha otorgado : "/>
+
+                        <TextView
+                            android:id="@+id/textViewEstadoLicencia"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Estado : activo"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_below="@+id/ly_detalleinfo"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="15dp"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonActualizar"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="5dp"
+                            android:gravity="center"
+                            android:text="Actualizar"
+                            app:cornerRadius="@dimen/buttonCornerRadius"
+                            app:strokeColor="@color/colorPrimary" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonCerrar"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="5dp"
+                            android:text="Cerrar"
+                            app:cornerRadius="@dimen/buttonCornerRadius"
+                            app:strokeColor="@color/colorPrimary" />
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

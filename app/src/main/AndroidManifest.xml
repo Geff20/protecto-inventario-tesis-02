@@ -17,13 +17,17 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".LoginExitActivity"
+        <activity
+            android:name=".LicenseActivity"
             android:theme="@style/AppThemeMaterial"/>
         <activity
+            android:name=".LoginExitActivity"
+            android:theme="@style/AppThemeMaterial" />
+        <activity
             android:name=".DashboardActivity"
+            android:hardwareAccelerated="true"
             android:theme="@style/AppThemeMaterial"
-            android:windowSoftInputMode="adjustPan"
-            android:hardwareAccelerated="true"/>
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".MainActivity"
             android:theme="@style/AppThemeMaterial">

@@ -65,6 +65,13 @@ public class Helpers {
         return dateFormat.format(today);
     }
 
+    public static String getCurrentDateLicencia() {
+        @SuppressLint("SimpleDateFormat") SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        dateFormat.setTimeZone(TimeZone.getTimeZone(app.DATE_TIME_ZONE));
+        Date today = Calendar.getInstance().getTime();
+        return dateFormat.format(today);
+    }
+
     public static void setTitleToolbarTop(Context context, Toolbar toolbar, String title) {
         toolbar.setTitle(title);
         toolbar.setSubtitle("Batería " + getStateBattery(context) + " %");
