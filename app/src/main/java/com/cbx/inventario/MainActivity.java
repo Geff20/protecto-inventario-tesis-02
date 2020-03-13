@@ -14,11 +14,13 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.cbx.inventario.Config.app;
 import com.cbx.inventario.Encryptions.AESEncyption;
@@ -29,6 +31,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
+import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Objects;
@@ -50,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int PERMISSION_COUNT = 3;
     private static final int REQUEST_CODE = 101;
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,7 +72,9 @@ public class MainActivity extends AppCompatActivity {
 
         checkLicense();
 
+
         btnIngresar.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public void onClick(View v) {
                 Helpers.hideKeyboard(MainActivity.this);
@@ -118,7 +124,10 @@ public class MainActivity extends AppCompatActivity {
     private static final String[] PERMISSIONS = {
             Manifest.permission.READ_EXTERNAL_STORAGE,
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            Manifest.permission.READ_PHONE_STATE
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.BLUETOOTH,
+            Manifest.permission.BLUETOOTH_ADMIN,
+            Manifest.permission.ACCESS_FINE_LOCATION,
     };
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -169,6 +178,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public void checkLicense(){
         if (validarLicense()){
             btnIngresar.setEnabled(true);
@@ -188,6 +198,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @SuppressLint({"SetTextI18n", "HardwareIds"})
     public boolean validarLicense() {
         texviewLicencia.setText("");
@@ -214,6 +225,13 @@ public class MainActivity extends AppCompatActivity {
             }
             assert telephonyManager != null;
             imeiPhone = telephonyManager.getDeviceId();
+
+//            Log.i("TAG", "SERIAL: " + Build.SERIAL);
+//            Log.i("TAG","MODEL: " + Build.MODEL);
+//            Log.i("TAG","ID: " + Build.ID);
+//            Log.i("TAG","PRODUCT: " + Build.PRODUCT);
+
+
             if (imeiPhone.length() <= 0) {
                 return false;
             }
