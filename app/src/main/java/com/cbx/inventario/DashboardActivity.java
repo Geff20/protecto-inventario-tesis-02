@@ -8,7 +8,11 @@ import androidx.fragment.app.FragmentTransaction;
 
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
+import android.bluetooth.BluetoothAdapter;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
@@ -43,6 +47,7 @@ public class DashboardActivity extends AppCompatActivity {
     FragmentHelp fragmentHelp;
     LinearLayout relativeLayoutProgress;
     RelativeLayout relativeLayoutMain;
+    PrinterFragment printerFragment;
 
     private String numTerminal = "0";
 
@@ -59,7 +64,7 @@ public class DashboardActivity extends AppCompatActivity {
             getSupportFragmentManager().beginTransaction().add(R.id.fragmentMainContainer, firstFragment).commit();
         }
 
-        if (SettingHelper.getCountSetting()){
+        if (SettingHelper.getCountSetting()) {
             numTerminal = GlobalEstatic.settingList.get(0).getStrValor();
         }
 
@@ -70,6 +75,7 @@ public class DashboardActivity extends AppCompatActivity {
         fragmentUtilities = new FragmentUtilities();
         fragmentGenerateFile = new FragmentGenerateFile();
         fragmentHelp = new FragmentHelp();
+        printerFragment = new PrinterFragment();
 
         toolbarTop = findViewById(R.id.toolbar);
 
@@ -114,13 +120,11 @@ public class DashboardActivity extends AppCompatActivity {
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Inventario");
                         break;
                     case R.id.menuConsultaDetalladaToolbar:
+                    case R.id.menuConsultaDetallada:
                         transaction.replace(R.id.fragmentMainContainer, fragmentConsultDetailed);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Consulta detallada");
                         break;
                     case R.id.menuAlmacenToolbar:
-                        transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
-                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Registro de almacén");
-                        break;
                     case R.id.menuAlmacenBottomBar:
                         transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Registro de almacén");
@@ -129,10 +133,6 @@ public class DashboardActivity extends AppCompatActivity {
                         transaction.replace(R.id.fragmentMainContainer, fragmentUtilities);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Utilitarios");
                         break;
-                    case R.id.menuConsultaDetallada:
-                        transaction.replace(R.id.fragmentMainContainer, fragmentConsultDetailed);
-                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Consulta detallada");
-                        break;
                     case R.id.menuConsultaResumida:
                         transaction.replace(R.id.fragmentMainContainer, fragmentConsultSummary);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Consulta resumida");
@@ -140,6 +140,10 @@ public class DashboardActivity extends AppCompatActivity {
                     case R.id.menuGenerarArchivo:
                         transaction.replace(R.id.fragmentMainContainer, fragmentGenerateFile);
                         Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Generar archivo");
+                        break;
+                    case R.id.menuImpresora:
+                        transaction.replace(R.id.fragmentMainContainer, printerFragment);
+                        Helpers.setTitleToolbarTop(getApplicationContext(), toolbarTop, "Configurar impresora");
                         break;
                     case R.id.menuCerrarSesion:
                         Helpers.closeSessionApp(DashboardActivity.this);
@@ -157,31 +161,34 @@ public class DashboardActivity extends AppCompatActivity {
 
     public void showRelativeLayout() {
         relativeLayoutProgress.setVisibility(View.VISIBLE);
-    };
+    }
+
+    ;
 
     public void hideRelativeLayout() {
         relativeLayoutProgress.setVisibility(View.GONE);
-    };
+    }
+
+    ;
 
     public void setNumTerminalDashboard() {
-        if (SettingHelper.getCountSetting()){
+        if (SettingHelper.getCountSetting()) {
             numTerminal = GlobalEstatic.settingList.get(0).getStrValor();
         }
     }
 
-    public void changeFragmentAlmacen(){
+    public void changeFragmentAlmacen() {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(R.id.fragmentMainContainer, fragmentWarehouse);
         transaction.commit();
     }
 
     @SuppressLint("ResourceAsColor")
-    public void changeFloatinButtom(boolean state){
-        if (state){
+    public void changeFloatinButtom(boolean state) {
+        if (state) {
             floatingActionButton.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#ff4444")));
         }
     }
-
 
 
     @Override
@@ -204,7 +211,7 @@ public class DashboardActivity extends AppCompatActivity {
             case R.id.menuNumberTerminal:
                 new MaterialAlertDialogBuilder(DashboardActivity.this)
                         .setTitle("Numero de terminal")
-                        .setMessage("Su numero de terminal es : "+numTerminal)
+                        .setMessage("Su numero de terminal es : " + numTerminal)
                         .setPositiveButton("Cerrar", /* listener = */ null).show();
                 return true;
             case R.id.menuAyudaTopBar:
@@ -226,4 +233,48 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        registerReceiver(mReceiver, new IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED));
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        unregisterReceiver(mReceiver);
+    }
+
+    private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
+
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+
+            if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(action)) {
+                int state = intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1);
+
+                switch (state) {
+                    case BluetoothAdapter.STATE_OFF:
+                        //Indica que el adaptador Bluetooth local está apagado.
+                        break;
+
+                    case BluetoothAdapter.STATE_TURNING_ON:
+                        //Indica que el adaptador Bluetooth local está encendido. Sin embargo, los clientes locales deben esperar a STATE_ON antes de intentar usar el adaptador.
+                        break;
+
+                    case BluetoothAdapter.STATE_ON:
+                        //Indica que el adaptador Bluetooth local está encendido y listo para usar.
+                        Helpers.ToastSuccessIcon(getApplicationContext(), "Bluetooth activado.");
+                        break;
+
+                    case BluetoothAdapter.STATE_TURNING_OFF:
+                        Helpers.ToastWarningIcon(getApplicationContext(), "Bluetooth desactivado.");
+                        //Indica que el adaptador Bluetooth local se está apagando. Los clientes locales deben intentar inmediatamente la desconexión elegante de cualquier enlace remoto.
+                        break;
+                }
+            }
+        }
+    };
 }

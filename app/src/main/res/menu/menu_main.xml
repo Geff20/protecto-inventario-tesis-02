@@ -44,6 +44,10 @@
             android:id="@+id/menuUtilitario"
             android:title="Utilitarios">
         </item>
+        <item
+            android:id="@+id/menuImpresora"
+            android:title="Impresora">
+        </item>
     </group>
 
     <group android:id="@+id/userGroup">

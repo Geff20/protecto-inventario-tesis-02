@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorWhite"
+    tools:context=".PrinterFragment">
+
+   <RelativeLayout
+       android:layout_width="match_parent"
+       android:layout_height="match_parent"
+       tools:ignore="UselessParent">
+
+       <LinearLayout
+           android:id="@+id/ly_conetado"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:orientation="horizontal"
+           android:paddingBottom="8dp"
+           android:gravity="center|left"
+           android:paddingLeft="6dp"
+           android:paddingRight="6dp"
+           android:paddingTop="8dp">
+
+           <ImageView
+               android:id="@+id/iv_avatar"
+               android:layout_width="24dp"
+               android:layout_height="24dp"
+               android:src="@drawable/ic_add_to_home_screen_24px" />
+
+           <TextView
+               android:id="@+id/tvNombreDispositivo"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:layout_marginStart="35dp"
+               android:gravity="center"
+               android:textAppearance="?attr/textAppearanceListItem"
+               tools:text="Impresora uno" />
+
+
+       </LinearLayout>
+
+       <LinearLayout
+           android:id="@+id/ly_titleConectados"
+           android:layout_below="@+id/ly_conetado"
+           android:layout_width="match_parent"
+           android:padding="6dp"
+           android:gravity="center"
+           android:layout_height="wrap_content">
+
+           <TextView
+               android:layout_width="match_parent"
+               android:layout_height="match_parent"
+               android:text="DISPOSITIVOS VINCULADOS"
+               android:textColor="@color/colorPrimary"/>
+       </LinearLayout>
+
+       <LinearLayout
+           android:layout_below="@+id/ly_titleConectados"
+           android:layout_width="match_parent"
+           android:layout_height="match_parent">
+           <ListView
+               android:id="@+id/listViewImpresoras"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"/>
+       </LinearLayout>
+   </RelativeLayout>
+
+</FrameLayout>

@@ -226,6 +226,7 @@ public class MainActivity extends AppCompatActivity {
             assert telephonyManager != null;
             imeiPhone = telephonyManager.getDeviceId();
 
+           //Log.i("TAG", "SERIAL: " + imeiPhone);
 //            Log.i("TAG", "SERIAL: " + Build.SERIAL);
 //            Log.i("TAG","MODEL: " + Build.MODEL);
 //            Log.i("TAG","ID: " + Build.ID);

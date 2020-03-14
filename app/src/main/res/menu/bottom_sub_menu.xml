@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:title="Imprimir"
+        android:id="@+id/bottomNavigationAlarmMenuId"
+        android:icon="@drawable/ic_add_white_24dp"/>
+
+    <item
+        android:title="Vebta"
+        android:id="@+id/bottomNavigationClockMenuId"
+        android:icon="@drawable/ic_print_24px"/>
+
+</menu>

@@ -2,16 +2,15 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/relativeLayoutMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bgAppPrimary"
-    android:id="@+id/relativeLayoutMain"
     android:fillViewport="true">
 
     <RelativeLayout
         android:id="@+id/bar"
         android:layout_width="match_parent"
-
         android:layout_height="wrap_content">
 
         <include
@@ -28,17 +27,17 @@
         android:layout_height="match_parent"
         android:layout_below="@+id/bar">
 
-            <LinearLayout
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/fragmentMainContainer"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
+                android:layout_height="match_parent" />
 
-                <FrameLayout
-                    android:id="@+id/fragmentMainContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
-
-            </LinearLayout>
+        </LinearLayout>
 
     </RelativeLayout>
 
@@ -48,18 +47,49 @@
 
         <com.google.android.material.bottomappbar.BottomAppBar
             android:id="@+id/bottomAppBar"
+            style="@style/Widget.MaterialComponents.BottomAppBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             app:backgroundTint="@color/colorPrimary"
             app:buttonGravity="bottom|top"
+            app:contentInsetLeft="0dp"
+            app:contentInsetStart="0dp"
             app:fabAlignmentMode="center"
             app:fabAnimationMode="scale"
             app:hideOnScroll="true"
             app:itemIconTint="@color/colorIcons"
             app:itemTextColor="@color/colorPrimaryText"
+            app:layout_scrollFlags="scroll|enterAlways"
             app:navigationIcon="@drawable/ic_settings_24px"
-            app:title="Utilitarios"/>
+            app:title="Utilitarios">
+
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                app:icon="@drawable/ic_print_24px"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="24dp"
+                android:background="?attr/actionBarItemBackground"
+                app:iconTint="@color/colorWhite"
+                app:backgroundTint="@color/colorPrimary"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyApp.Button.Circle"
+                app:strokeWidth="0dp"
+                tools:ignore="MissingConstraints"
+                android:clickable="true"
+                android:focusable="true" />
+
+
+        </com.google.android.material.bottomappbar.BottomAppBar>
+
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab"
@@ -73,31 +103,32 @@
             app:layout_anchor="@id/bottomAppBar"
             app:tint="@color/colorIcons" />
 
+
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <LinearLayout
         android:id="@+id/ly_progressBg"
         android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:background="#EE000000"
-        android:gravity="center"
         android:clickable="true"
-        android:visibility="gone"
+        android:gravity="center"
         android:orientation="vertical"
-        android:layout_height="match_parent">
+        android:visibility="gone">
 
         <ProgressBar
             android:id="@+id/importBarProgress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:visibility="visible"
-            android:progress="25"/>
+            android:progress="25"
+            android:visibility="visible" />
 
         <TextView
-            android:layout_marginTop="5dp"
             android:layout_width="match_parent"
-            android:text="Importando..."
-            android:textColor="@color/colorWhite"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
             android:gravity="center"
-            android:layout_height="wrap_content"/>
+            android:text="Importando..."
+            android:textColor="@color/colorWhite" />
     </LinearLayout>
 </RelativeLayout>
