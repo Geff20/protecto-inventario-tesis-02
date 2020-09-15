@@ -80,10 +80,10 @@ public class MainActivity extends AppCompatActivity {
                 Helpers.hideKeyboard(MainActivity.this);
                 String lvclave = txtPassword.getEditText().getText().toString();
 
-                if (!validarLicense()){
+                /*if (!validarLicense()){
                     checkLicense();
                     return;
-                }
+                }*/
 
                 if (lvclave.equals("")) {
                     Helpers.ToastErrorIcon(MainActivity.this, "Ingrese su contraseña");

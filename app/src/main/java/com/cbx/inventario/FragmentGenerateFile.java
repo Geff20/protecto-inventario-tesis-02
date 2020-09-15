@@ -343,26 +343,26 @@ public class FragmentGenerateFile extends Fragment {
 
         if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoDelimitadoPorComa) {
             // tipo archivo txt delimitado por coma
-            exportTXT(sqliteQuery, headerWriter, "txt", true, eliminarInventariado, almacenSpin);
+            exportTXT(sqliteQuery, headerWriter, "txt", false, eliminarInventariado, almacenSpin);
         }
 
         if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioTextoSoloCodigo) {
             // tipo archivo txt solo codigo
             sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
             headerWriter = new String[]{"Producto"};
-            exportTXT(sqliteQuery, headerWriter, "txt", false, eliminarInventariado, almacenSpin);
+            exportTXT(sqliteQuery, headerWriter, "txt", true, eliminarInventariado, almacenSpin);
         }
 
         if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVDelimitadoPorComa) {
             // tipo archivo csv delimitado por coma
-            exportDB(sqliteQuery, headerWriter, "csv", true, eliminarInventariado, almacenSpin);
+            exportDB(sqliteQuery, headerWriter, "csv", false, eliminarInventariado, almacenSpin);
         }
 
         if (opcionesTipoArchivo.getCheckedRadioButtonId() == R.id.radioCSVSoloCodigo) {
             // tipo archivo csv solo codigo
             sqliteQuery = "SELECT nvcCoProdu FROM " + tableNameSQL + " WHERE nvcNoAlmac='" + almacenSpin + "'";
             headerWriter = new String[]{"Producto"};
-            exportDB(sqliteQuery, headerWriter, "csv", false, eliminarInventariado, almacenSpin);
+            exportDB(sqliteQuery, headerWriter, "csv", true, eliminarInventariado, almacenSpin);
         }
     }
 
@@ -534,9 +534,10 @@ public class FragmentGenerateFile extends Fragment {
         try {
             curCSV = db.rawQuery(sqliteQuery, null);
 
-            File saveFile = new File(urlFilePath, createFileName() + typeFileExtencion);
-            FileWriter fw = new FileWriter(saveFile);
-
+            String archivo=createFileName() + typeFileExtencion;
+            File saveFile = new File(urlFilePath, archivo);
+            FileWriter fw = new FileWriter(saveFile,true);
+            Log.e("ArchivoTXT", String.valueOf(saveFile));
             BufferedWriter bw = new BufferedWriter(fw);
             int rowcount = curCSV.getCount();
             int colcount = curCSV.getColumnCount();
@@ -546,9 +547,22 @@ public class FragmentGenerateFile extends Fragment {
                 if (cabezeraHead && soloCodigo) {
                     for(int i=0;i<colcount;i++) {
                         if (i != colcount - 1) {
-                            bw.write(headerWriter[i] + separadorStr);
+                            bw.write(headerWriter[i] + separadorStr);//bw.write(headerWriter[i] + separadorStr);
+                            Log.e("DataTXT", headerWriter[i] + separadorStr);
                         } else {
                             bw.write(headerWriter[i]);
+                            Log.e("DataTXT", headerWriter[i] + separadorStr);
+                        }
+                    }
+                    bw.append("\r\n");
+                }else{
+                    for(int i=0;i<colcount;i++) {
+                        if (i != colcount - 1) {
+                            bw.write(headerWriter[i] + separadorStr);
+                            Log.e("DataTXT", headerWriter[i] + separadorStr);
+                        } else {
+                            bw.write(headerWriter[i]);
+                            Log.e("DataTXT", headerWriter[i] + separadorStr);
                         }
                     }
                     bw.append("\r\n");
@@ -557,10 +571,13 @@ public class FragmentGenerateFile extends Fragment {
                 for (int i = 0; i < rowcount; i++) {
                     curCSV.moveToPosition(i);
                     for (int j = 0; j < colcount; j++) {
-                        if (j != colcount - 1)
+                        if (j != colcount - 1) {
                             bw.write(curCSV.getString(j) + separadorStr);
-                        else
+                            Log.e("DataTXT", curCSV.getString(j) + separadorStr);
+                        } else{
                             bw.write(curCSV.getString(j));
+                            Log.e("DataTXT", curCSV.getString(j) + separadorStr);
+                        }
                     }
                     bw.append("\r\n");
                 }
