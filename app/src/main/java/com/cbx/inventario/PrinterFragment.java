@@ -199,7 +199,7 @@ public class PrinterFragment extends Fragment {
     void disconnectBT() throws IOException {
         try {
             stopWorker = true;
-            
+
             bluetoothSocket.close();
         } catch (Exception ex) {
             ex.printStackTrace();
