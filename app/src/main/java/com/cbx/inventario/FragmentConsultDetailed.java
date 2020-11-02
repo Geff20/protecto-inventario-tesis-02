@@ -24,11 +24,13 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.cbx.inventario.Adapters.SpinAlmacenAdapter;
 import com.cbx.inventario.Adapters.TmInventarioAdapter;
 import com.cbx.inventario.DAO.TmInventarioDAO;
 import com.cbx.inventario.DAO.WarehouseDAO;
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.TmInventario;
 import com.cbx.inventario.Models.Warehouse;
@@ -134,8 +136,36 @@ public class FragmentConsultDetailed extends Fragment {
             }
         });
 
-        listviewProductos.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+        //Julio Cambio el setOnItemLongClickListener por
+        listviewProductos.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                TextView textView = view.findViewById(R.id.tv_codigo);
+                ClipboardManager cm = (ClipboardManager) Objects.requireNonNull(getContext()).getSystemService(Context.CLIPBOARD_SERVICE);
+                assert cm != null;
+                cm.setText(textView.getText().toString());
+                Vibrator v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    assert v != null;
+                    v.vibrate(VibrationEffect.createOneShot(300, VibrationEffect.DEFAULT_AMPLITUDE));
+                } else {
+                    assert v != null;
+                    v.vibrate(300);
+                }
+                //Julio inicio
+                if(GlobalEstatic.bitDelete==1){
+                    new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
+                            .setTitle("Eliminar Código")
+                            .setMessage("¿Seguro que desea eliminar este registro?")
+                            .setPositiveButton("Sí", (dialog, which) ->
+                                    DeleteRegById(tmInventarioData.get(position).getId()))
+                            .setNegativeButton("No",null)
+                            .show();
+                }
+                //Julio fin
+            }
+
+            /*@Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 TextView textView = view.findViewById(R.id.tv_codigo);
                 ClipboardManager cm = (ClipboardManager) Objects.requireNonNull(getContext()).getSystemService(Context.CLIPBOARD_SERVICE);
@@ -149,14 +179,31 @@ public class FragmentConsultDetailed extends Fragment {
                     assert v != null;
                     v.vibrate(300);
                 }
-                Helpers.Toast(getContext(), "Codigo de producto copiado en portapapeles");
+
+                //Julio
+                new MaterialAlertDialogBuilder(getContext(), R.style.materialAlertCustom)
+                        .setTitle("Eliminar Código")
+                        .setMessage("¿Seguro que desea eliminar este registro?")
+                        .setPositiveButton("Sí", (dialog, which) ->
+                                Toast.makeText(getContext(), String.valueOf(tmInventarioData.get(position).getId()), Toast.LENGTH_SHORT).show())
+                        .setNegativeButton("No",null)
+                        .show();
+                //Helpers.Toast(getContext(), "Codigo de producto copiado en portapapeles");
                 return false;
-            }
+            }*/
         });
 
         return view;
     }
-
+    // Julio
+    private void DeleteRegById(int Id){
+        TmInventarioDAO dbDeleteInventario = new TmInventarioDAO(getContext()).openSQLite(true);
+        dbDeleteInventario.deleteTmInventarioRegister(Id);
+        dbDeleteInventario.closeSQLite();
+        Helpers.Toast(getContext(),"EL registro se eliminó correctamente.");
+        //Actualiza la lista de registro
+        btnBuscarInventario.callOnClick();
+    }
 
     @Override
     public void onActivityCreated(Bundle state) {

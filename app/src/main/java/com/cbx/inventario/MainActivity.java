@@ -30,9 +30,15 @@ import com.cbx.inventario.Helpers.SettingHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
+import java.util.Base64;
 import java.util.Date;
 import java.util.Objects;
 import java.util.TimeZone;
@@ -199,6 +205,50 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
+    public boolean validarLicense() {
+        boolean respuesta = false;
+        String LicenceReaded = "";
+        String urlFile = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/";
+        String urlFileLicense = urlFile + "License.lic";
+        File dir = new File(urlFile);
+        File fileLicense = new File(urlFileLicense);
+        boolean isDirectoryCreated = dir.exists();
+        if (!isDirectoryCreated) {
+            dir.mkdirs();
+        }
+
+        if (!fileLicense.exists()) {
+            Helpers.ToastErrorIcon(MainActivity.this, "Archivo de licencia no encontrado.");
+            respuesta = false;
+        }else {
+            try {
+                BufferedReader fin = new BufferedReader(new InputStreamReader(
+                        new FileInputStream(urlFileLicense)
+                ));
+
+                LicenceReaded = fin.readLine();
+
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            String id = encriptarBase64("Tecflex-CAcceso-"+Settings.Secure.getString(getBaseContext().getContentResolver(), Settings.Secure.ANDROID_ID));
+
+            if(id.equals(LicenceReaded)){
+                respuesta = true;
+            }
+        }
+        return respuesta;
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private String encriptarBase64(String texto){
+        String valor = Base64.getEncoder().encodeToString(texto.getBytes());
+        return valor;
+    }
+    /*@RequiresApi(api = Build.VERSION_CODES.O)
     @SuppressLint({"SetTextI18n", "HardwareIds"})
     public boolean validarLicense() {
         texviewLicencia.setText("");
@@ -289,6 +339,6 @@ public class MainActivity extends AppCompatActivity {
         }
 
         return false;
-    }
+    }*/
 
 }

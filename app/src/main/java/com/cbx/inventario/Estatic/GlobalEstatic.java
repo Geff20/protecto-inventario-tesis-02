@@ -9,4 +9,7 @@ public final class GlobalEstatic {
     public static  int idUser;
     public static List<User> userList;
     public static  List<Setting> settingList;
+
+    //Julio
+    public static int bitDelete=0;
 }

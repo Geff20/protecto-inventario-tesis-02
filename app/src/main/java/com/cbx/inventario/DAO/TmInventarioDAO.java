@@ -73,6 +73,26 @@ public class TmInventarioDAO {
         return i > 0;
     }
 
+    //julio jara inicio
+    public int bitEliminado(){
+        int bitValor=0;
+        String campo="'Permitir eliminar códigos'";
+        Cursor c = midb.rawQuery("select flgEstado from tmconfig WHERE strDescripcion="+ campo, null);
+        if(c.moveToFirst()){
+            bitValor=c.getInt(0);
+        }
+        return bitValor;
+    }
+    public void deleteTmInventarioRegister(int id) {
+        midb.execSQL("delete from tminventario where id=" + id);
+
+        int cantReg = midb.rawQuery("SELECT * FROM tminventario",null).getCount();
+
+        if(cantReg<1){
+            midb.execSQL("delete from sqlite_sequence where name='" + tableName + "'");
+        }
+    }
+    // julio jara fin
     public ArrayList<TmInventario> getInventarioList() {
         Cursor c = midb.rawQuery("select * from " + tableName + " ORDER BY id DESC", null);
         ArrayList<TmInventario> lista = new ArrayList<>();

@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Environment;
+import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.view.View;
 import android.widget.RelativeLayout;
@@ -50,12 +51,12 @@ public class LicenseActivity extends AppCompatActivity {
         buttonActualizar = findViewById(R.id.buttonActualizar);
         buttonCerrar = findViewById(R.id.buttonCerrar);
 
-        validarLicense();
+        validarLicense2();
 
         buttonActualizar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                validarLicense();
+                validarLicense2();
             }
         });
 
@@ -69,8 +70,32 @@ public class LicenseActivity extends AppCompatActivity {
         });
     }
 
+    private boolean validarLicense2(){
 
-    @SuppressLint({"SetTextI18n", "HardwareIds", "ResourceAsColor"})
+        String urlFile = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/";
+        String urlFileLicense = urlFile + "License.lic";
+        File dir = new File(urlFile);
+        File fileLicense = new File(urlFileLicense);
+        boolean isDirectoryCreated = dir.exists();
+        if (!isDirectoryCreated) {
+            dir.mkdirs();
+        }
+
+        if (!fileLicense.exists()) {
+            Helpers.ToastErrorIcon(LicenseActivity.this, "Archivo de licencia no encontrado.");
+            rl_error.setVisibility(View.VISIBLE);
+            rl_detalle.setVisibility(View.GONE);
+            textViewErrror.setText("Archivo de licencia no encontrado.");
+            return false;
+        }
+
+        String id = Settings.Secure.getString(getBaseContext().getContentResolver(), Settings.Secure.ANDROID_ID);
+        textViewOtorgado.setText("Otorgado a: "+id);
+
+        return false;
+    }
+
+    /*@SuppressLint({"SetTextI18n", "HardwareIds", "ResourceAsColor"})
     public boolean validarLicense() {
         String imeiPhone = "";
         String urlFile = Environment.getExternalStorageDirectory() + "/Tecflex SAC/Inventario/";
@@ -193,5 +218,5 @@ public class LicenseActivity extends AppCompatActivity {
         }
 
         return false;
-    }
+    }*/
 }

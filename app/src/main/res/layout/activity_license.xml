@@ -47,6 +47,7 @@
                     android:id="@+id/rl_error"
                     android:layout_width="match_parent"
                     android:padding="8dp"
+                    android:visibility="gone"
                     android:layout_height="match_parent">
 
                     <TextView

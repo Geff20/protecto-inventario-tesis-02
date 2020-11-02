@@ -481,6 +481,9 @@ public class FragmentInventory extends Fragment {
         buttonRemplazarInventario.setStrokeColorResource(R.color.colorSecondary);
         buttonAgregarInventario.setStrokeColorResource(R.color.colorSecondary);
         editTextProduct.requestFocus();
+
+        editTextUbicacion.setEnabled(false);
+        editTextCampoAuxiliar.setEnabled(false);
     }
 
     private void setDataSpinnerAlm() {
