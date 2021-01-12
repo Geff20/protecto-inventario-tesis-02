@@ -53,8 +53,8 @@
                         android:layout_weight="1"
                         android:background="@drawable/edit_text_border"
                         android:ems="10"
-                        android:inputType="number"
                         android:paddingLeft="8dp"
+                        android:inputType="number"
                         android:text="0" />
 
                     <com.google.android.material.button.MaterialButton
@@ -108,6 +108,13 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     >
+
+                    <CheckBox
+                        android:id="@+id/checkBoxPermitirCodigoBarrido"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/input_height"
+                        android:text="Permitir códigos repetidos en Barridos"
+                        android:theme="@style/MyCheckBox" />
 
                     <CheckBox
                         android:id="@+id/checkBoxPermitirCodigoRepetidos"
@@ -171,6 +178,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/input_height"
                         android:text="Mantener activo ingreso cantidad"
+                        android:theme="@style/MyCheckBox" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxOcultarCampoCantidad"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/input_height"
+                        android:text="Ocultar campos de cantidad"
                         android:theme="@style/MyCheckBox" />
 
                 </LinearLayout>

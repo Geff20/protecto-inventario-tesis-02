@@ -11,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.cbx.inventario.Config.app;
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Auth;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
@@ -19,7 +20,7 @@ public class LoginExitActivity extends AppCompatActivity {
 
     TextInputLayout txtPassword;
     TextView txtViewVersion;
-    Button btnSalir;
+    Button btnSalir,loginVolver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +30,7 @@ public class LoginExitActivity extends AppCompatActivity {
         txtViewVersion = findViewById(R.id.textVersionApp);
         txtPassword = findViewById(R.id.loginPassword);
         btnSalir = findViewById(R.id.loginSalidaBtn);
+        loginVolver = findViewById(R.id.loginVolver);
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
@@ -42,6 +44,21 @@ public class LoginExitActivity extends AppCompatActivity {
                     return;
                 } else {
                     authExitUser(lvclave);
+                }
+            }
+        });
+
+        loginVolver.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(GlobalEstatic.activity==1){
+                    Intent intent = new Intent(LoginExitActivity.this, MainActivity.class);
+                    startActivity(intent);
+                    finish();
+                }else{
+                    Intent intent = new Intent(LoginExitActivity.this, DashboardActivity.class);
+                    startActivity(intent);
+                    finish();
                 }
             }
         });

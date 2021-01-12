@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import com.cbx.inventario.DAO.SettingDAO;
 import com.cbx.inventario.DAO.TmproduDAO;
@@ -33,7 +34,7 @@ public class FragmentSetting extends Fragment {
     CheckBox checkBoxCodRepetido,
             checkBoxEliminarCodigo, checkBoxHabilitarCampo,
             checkBoxDescripcionProducto, checkBoxMostrarTotalProductos,
-            checkBoxMantenerActivoIngresoCantidad;
+            checkBoxMantenerActivoIngresoCantidad,checkBoxPermitirCodigoBarrido, checkBoxOcultarCampoCantidad;
     EditText editTextNumeroDeTerminal, editTextCampoNuevo;
 
     List<Setting> settingList;
@@ -82,10 +83,15 @@ public class FragmentSetting extends Fragment {
         checkBoxDescripcionProducto = view.findViewById(R.id.checkBoxDescripcionProductos);
         checkBoxMostrarTotalProductos = view.findViewById(R.id.checkBoxMostrarTotalRegistros);
         checkBoxMantenerActivoIngresoCantidad = view.findViewById(R.id.checkBoxMantenerActivoCantidad);
+        //Julio 11 12 2020
+        checkBoxPermitirCodigoBarrido = view.findViewById(R.id.checkBoxPermitirCodigoBarrido);
+        //Julio 14 12 2020
+        checkBoxOcultarCampoCantidad = view.findViewById(R.id.checkBoxOcultarCampoCantidad);
 
         SettingDAO dbTwo = new SettingDAO(getContext()).openSQLite(false);
         settingList = dbTwo.getSettingList();
-        if (settingList.size() != 7) {
+        int cant = settingList.size();
+        if (settingList.size() != 7) {//antes 7 cambiado por julio 11 12 2020
             GlobalEstatic.settingList = dbTwo.getSettingList();
             setCheckBox();
         }
@@ -135,12 +141,38 @@ public class FragmentSetting extends Fragment {
             }
         });
 
+        //Julio 11 12 2020
+        checkBoxPermitirCodigoBarrido.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(checkBoxPermitirCodigoBarrido.isChecked()){
+                    if(checkBoxCodRepetido.isChecked()){
+                        Helpers.ToastErrorIcon(getContext(),"Deseleccionar Permitir códigos repetidos");
+                        checkBoxPermitirCodigoBarrido.setChecked(false);
+                    }
+                }
+            }
+        });
+
+        //Julio 11 12 2020
+        checkBoxCodRepetido.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(checkBoxCodRepetido.isChecked()){
+                    if(checkBoxPermitirCodigoBarrido.isChecked()){
+                        Helpers.ToastErrorIcon(getContext(),"Deseleccionar Permitir códigos repetidos en Barrido");
+                        checkBoxCodRepetido.setChecked(false);
+                    }
+                }
+            }
+        });
+
 
         return view;
     }
 
     private void setCheckBox() {
-        if (settingList.size() == 7) {
+        if (settingList.size() == 9) {//antes 7, se cambio por julio el dia 11 12 2020
             GlobalEstatic.settingList = settingList;
             editTextNumeroDeTerminal.setText(settingList.get(0).getStrValor());
             checkBoxCodRepetido.setChecked((settingList.get(1).getFlgEstado() == 1));
@@ -149,7 +181,11 @@ public class FragmentSetting extends Fragment {
             checkBoxDescripcionProducto.setChecked((settingList.get(4).getFlgEstado() == 1));
             checkBoxMostrarTotalProductos.setChecked((settingList.get(5).getFlgEstado() == 1));
             checkBoxMantenerActivoIngresoCantidad.setChecked((settingList.get(6).getFlgEstado() == 1));
-
+            //julio 11 12 2020
+            checkBoxPermitirCodigoBarrido.setChecked((settingList.get(7).getFlgEstado() == 1));
+            //julio 14 12 2020
+            checkBoxOcultarCampoCantidad.setChecked((settingList.get(8).getFlgEstado() == 1));
+            Toast.makeText(getContext(), ""+settingList.get(8).getFlgEstado(), Toast.LENGTH_SHORT).show();
             if (checkBoxHabilitarCampo.isChecked()) {
                 editTextCampoNuevo.setVisibility(View.VISIBLE);
                 editTextCampoNuevo.setText(settingList.get(3).getStrValor());
@@ -188,6 +224,10 @@ public class FragmentSetting extends Fragment {
             int updDescripcionProducto = (checkBoxDescripcionProducto.isChecked()) ? 1 : 0;
             int updMostrarTotalRegistro = (checkBoxMostrarTotalProductos.isChecked()) ? 1 : 0;
             int updMantenerActivoIngreso = (checkBoxMantenerActivoIngresoCantidad.isChecked()) ? 1 : 0;
+            //julio 11 12 2020
+            int upCodigoBarrido = (checkBoxPermitirCodigoBarrido.isChecked()) ? 1 : 0;
+            //julio 14 12 2020
+            int upHabilitarCampoCantidad = (checkBoxOcultarCampoCantidad.isChecked()) ? 1 : 0;
 
             SettingDAO objData = new SettingDAO(getContext());
             objData.openSQLite(true);
@@ -198,6 +238,8 @@ public class FragmentSetting extends Fragment {
             objData.updateSettingId(new Setting(settingList.get(4).getId(), updDescripcionProducto, dateTime));
             objData.updateSettingId(new Setting(settingList.get(5).getId(), updMostrarTotalRegistro, dateTime));
             objData.updateSettingId(new Setting(settingList.get(6).getId(), updMantenerActivoIngreso, dateTime));
+            objData.updateSettingId(new Setting(settingList.get(7).getId(), upCodigoBarrido, dateTime));
+            objData.updateSettingId(new Setting(settingList.get(8).getId(), upHabilitarCampoCantidad, dateTime));
             objData.closeSQLite();
             Helpers.Toast(getContext(),"Datos de configuración actualizado.");
         } else {

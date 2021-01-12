@@ -22,9 +22,18 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:paddingLeft="24dp"
-                android:paddingTop="56dp"
                 android:paddingRight="24dp">
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/loginSalir"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_gravity="right"
+                    android:text="Salir"
+                    app:cornerRadius="5dp"
+                    app:strokeColor="@color/colorPrimary" />
 
                 <ImageView
                     android:id="@+id/imageViewLogo"
@@ -32,6 +41,7 @@
                     android:layout_height="150dp"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="24dp"
+                    android:layout_marginTop="56dp"
                     android:contentDescription="Logo cbx"
                     android:src="@drawable/cbxlogo" />
 

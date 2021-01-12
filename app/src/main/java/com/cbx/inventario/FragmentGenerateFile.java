@@ -56,6 +56,7 @@ import java.util.TimeZone;
 
 
 public class FragmentGenerateFile extends Fragment {
+    //12012021 julio jara
     private static final String tableNameSQL = "tminventario";
     private static final int LED_NOTIFICATION_ID = 0;
     Button buttonShowConfig, buttonShowExport;
@@ -200,8 +201,19 @@ public class FragmentGenerateFile extends Fragment {
         int positionSpinner = spinnerAlmacen.getSelectedItemPosition();
         String almacenSpin = spinnerData.get(positionSpinner).getNombre();
         String sqliteQuery = "";
+        String sqliteQuerySelect;
+        String[] headerWriter;
+        /*
         String sqliteQuerySelect = "nvcCoProdu, intNuRegis";
         String[] headerWriter = {"Producto", "Cantidad"};
+        */
+        if(GlobalEstatic.settingList.get(7).getFlgEstado() == 1){
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, intNuTermi, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacén", "Ubicación", "Terminal", "Fecha"};
+        }else{
+            sqliteQuerySelect = "nvcCoProdu, intNuRegis, nvcNoAlmac, nvcNoUbica, intNuTermi, dttFeRegis";
+            headerWriter = new String[]{"Producto", "Cantidad", "Almacén", "Ubicación", "Terminal", "Fecha"};
+        }
 
         boolean almacenCheck = checkBoxAlmacen.isChecked();
         boolean fechaCheck = checkBoxFecha.isChecked();
@@ -471,7 +483,15 @@ public class FragmentGenerateFile extends Fragment {
                 curCSV = db.rawQuery(sqliteQuery, null);
                 int colcount = curCSV.getColumnCount();
 
-                if (cabezeraHead && soloCodigo) {
+                if(cabezeraHead == false){
+                    if(GlobalEstatic.settingList.get(7).getFlgEstado() == 1){
+                        String[] cabecera = {"Producto", "Cantidad", "Almacén", "Ubicación", "Terminal", "Fecha"};
+                        csvWrite.writeNext(cabecera);
+                    }else{
+                        String[] cabecera = {"Producto", "Cantidad", "Almacén", "Ubicación", "Terminal", "Fecha"};
+                        csvWrite.writeNext(cabecera);
+                    }
+                }else if (cabezeraHead && soloCodigo) {
                     csvWrite.writeNext(headerWriter);
                 }
                 while (curCSV.moveToNext()) {
@@ -522,7 +542,7 @@ public class FragmentGenerateFile extends Fragment {
         List<Setting> configArrayList;
         if (SettingHelper.getCountSetting()) {
             configArrayList = GlobalEstatic.settingList;
-            if (configArrayList.get(0).getIntCabecera() == 1) {
+            if (configArrayList.get(0).getIntCabecera() == 1) {// == 1
                 cabezeraHead = true;
             }
             separadorStr = configArrayList.get(0).getStrSeparador();
@@ -547,41 +567,41 @@ public class FragmentGenerateFile extends Fragment {
                 if (cabezeraHead && soloCodigo) {
                     for(int i=0;i<colcount;i++) {
                         if (i != colcount - 1) {
-                            bw.write(headerWriter[i] + separadorStr);//bw.write(headerWriter[i] + separadorStr);
+                            fw.write(headerWriter[i] + separadorStr);//bw.write(headerWriter[i] + separadorStr);
                             Log.e("DataTXT", headerWriter[i] + separadorStr);
                         } else {
-                            bw.write(headerWriter[i]);
+                            fw.write(headerWriter[i]);
                             Log.e("DataTXT", headerWriter[i] + separadorStr);
                         }
                     }
-                    bw.append("\r\n");
+                    fw.append("\r\n");
                 }else{
                     for(int i=0;i<colcount;i++) {
                         if (i != colcount - 1) {
-                            bw.write(headerWriter[i] + separadorStr);
+                            fw.write(headerWriter[i] + separadorStr);
                             Log.e("DataTXT", headerWriter[i] + separadorStr);
                         } else {
-                            bw.write(headerWriter[i]);
+                            fw.write(headerWriter[i]);
                             Log.e("DataTXT", headerWriter[i] + separadorStr);
                         }
                     }
-                    bw.append("\r\n");
+                    fw.append("\r\n");
                 }
 
                 for (int i = 0; i < rowcount; i++) {
                     curCSV.moveToPosition(i);
                     for (int j = 0; j < colcount; j++) {
                         if (j != colcount - 1) {
-                            bw.write(curCSV.getString(j) + separadorStr);
+                            fw.write(curCSV.getString(j) + separadorStr);
                             Log.e("DataTXT", curCSV.getString(j) + separadorStr);
                         } else{
-                            bw.write(curCSV.getString(j));
+                            fw.write(curCSV.getString(j));
                             Log.e("DataTXT", curCSV.getString(j) + separadorStr);
                         }
                     }
-                    bw.append("\r\n");
+                    fw.append("\r\n");
                 }
-                bw.flush();
+                fw.flush();
 
                 if (eliminarInventariado) {
                     SQLiteDatabase dbDelete = helperDB.getWritableDatabase();

@@ -13,6 +13,7 @@ public class TmInventario {
     private String deleted_at;
     private String created_at;
     private String updated_at;
+    private int estadoRepetido;
 
 
     private String consultAlmacen;
@@ -49,7 +50,7 @@ public class TmInventario {
         this.intFlNuevo = intFlNuevo;
     }
 
-    public TmInventario(String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, int intNuRegis, String intNuTermi, int intFlNuevo) {
+    public TmInventario(String nvcNoAlmac, String nvcNoUbica, String nvcCoCampoAux, String nvcCoProdu, int intNuRegis, String intNuTermi, int intFlNuevo, int estadoRepetido) {
         this.nvcNoAlmac = nvcNoAlmac;
         this.nvcNoUbica = nvcNoUbica;
         this.nvcCoCampoAux = nvcCoCampoAux;
@@ -57,6 +58,7 @@ public class TmInventario {
         this.intNuRegis = intNuRegis;
         this.intNuTermi = intNuTermi;
         this.intFlNuevo = intFlNuevo;
+        this.estadoRepetido = estadoRepetido;
     }
 
     public TmInventario(String nvcNoAlmac, String nvcNoUbica, int intNuRegis) {
@@ -200,4 +202,11 @@ public class TmInventario {
         this.consultProductoInventariado = consultProductoInventariado;
     }
 
+    public int getEstadoRepetido() {
+        return estadoRepetido;
+    }
+
+    public void setEstadoRepetido(int estadoRepetido) {
+        this.estadoRepetido = estadoRepetido;
+    }
 }

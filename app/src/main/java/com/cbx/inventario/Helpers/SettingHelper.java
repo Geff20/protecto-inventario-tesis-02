@@ -11,7 +11,7 @@ import java.util.List;
 public class SettingHelper {
 
     public static boolean getCountSetting(){
-        return GlobalEstatic.settingList.size() == 7;
+        return GlobalEstatic.settingList.size() == 9;
     }
 
     public static void setSettingGlobal(Context context){
@@ -117,6 +117,32 @@ public class SettingHelper {
                 dateTime
         );
 
+        //Julio 11 12 2020
+        Setting objSetting7 = new Setting(
+                0,
+                "Permitir códigos repetidos en Barridos",
+                0,
+                null,
+                null,
+                0,
+                null,
+                dateTime,
+                dateTime
+        );
+
+        //Julio 11 12 2020
+        Setting objSetting8 = new Setting(
+                0,
+                "Ocultar Campos de Cantidad",
+                0,
+                null,
+                null,
+                0,
+                null,
+                dateTime,
+                dateTime
+        );
+
         SettingDAO objData = new SettingDAO(context);
         objData.openSQLite(true);
         objData.createSetting(objSetting0);
@@ -126,6 +152,8 @@ public class SettingHelper {
         objData.createSetting(objSetting4);
         objData.createSetting(objSetting5);
         objData.createSetting(objSetting6);
+        objData.createSetting(objSetting7);
+        objData.createSetting(objSetting8);
         objData.closeSQLite();
     }
 }

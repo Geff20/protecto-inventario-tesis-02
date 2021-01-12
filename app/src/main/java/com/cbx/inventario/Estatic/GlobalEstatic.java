@@ -12,4 +12,5 @@ public final class GlobalEstatic {
 
     //Julio
     public static int bitDelete=0;
+    public static int activity = 1;// 1:login 2:home
 }

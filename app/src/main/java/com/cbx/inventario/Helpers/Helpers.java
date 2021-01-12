@@ -23,6 +23,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.LoginExitActivity;
 import com.cbx.inventario.MainActivity;
 import com.cbx.inventario.R;
@@ -91,6 +92,7 @@ public class Helpers {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         //Intent intent = new Intent(context, MainActivity.class);
+                        GlobalEstatic.activity=2;
                         Intent intent = new Intent(context, LoginExitActivity.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                         context.startActivity(intent);

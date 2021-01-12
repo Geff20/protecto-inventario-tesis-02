@@ -6,7 +6,7 @@ import android.database.sqlite.*;
 public class HelperDB extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "DBInventario";
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 6;
 
     private static final String TABLE_USERS = "users";
     private static final String TABLE_ALMACEN = "tmalmacen";
@@ -15,6 +15,7 @@ public class HelperDB extends SQLiteOpenHelper {
     private static final String TABLE_TMPRODU = "tmprodu";
     private static final String TABLE_TMTIPOARCHIVO = "tmtipoarchivo";
     private static final String TABLE_TB_APP_GENERAR = "tb_app_generar";
+    private static final String TABLE_TMP_BARRIDO = "tmpbarrido";
 
     private static final String timestamp = "deleted_at VARCHAR(50) DEFAULT NULL, created_at varchar(50) DEFAULT NULL, updated_at VARCHAR(50) DEFAULT NULL";
 
@@ -33,7 +34,7 @@ public class HelperDB extends SQLiteOpenHelper {
     private static final String table_tminven = "CREATE TABLE " + TABLE_TMINVEN + "(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL," +
             "nvcNoAlmac VARCHAR(191) DEFAULT NULL," +
             "nvcNoUbica VARCHAR(191) DEFAULT NULL, nvcCoCampoAux VARCHAR(191) DEFAULT NULL, nvcCoProdu VARCHAR(191) DEFAULT NULL," +
-            "intNuRegis INTEGER NOT NULL DEFAULT 0, intNuTermi VARCHAR(191) DEFAULT NULL, dttFeRegis VARCHAR (191) DEFAULT NULL, intFlNuevo INTEGER DEFAULT NULL," +
+            "intNuRegis INTEGER NOT NULL DEFAULT 0, intNuTermi VARCHAR(191) DEFAULT NULL, dttFeRegis VARCHAR (191) DEFAULT NULL, intFlNuevo INTEGER DEFAULT NULL, intFlRepetido INTEGER DEFAULT NULL," +
             timestamp +
             ");";
 
@@ -58,6 +59,10 @@ public class HelperDB extends SQLiteOpenHelper {
             timestamp +
             ");";
 
+    private static final String table_tmp_barrido = "CREATE TABLE " + TABLE_TMP_BARRIDO + "(codProduc VARCHAR(190), cantidad integer," +
+            timestamp +
+            ");";
+
     SQLiteDatabase db;
 
     public HelperDB(Context context) {
@@ -73,6 +78,7 @@ public class HelperDB extends SQLiteOpenHelper {
         db.execSQL(table_tmprodu);
         db.execSQL(table_tmtipoarchivo);
         db.execSQL(table_tb_app_generar);
+        db.execSQL(table_tmp_barrido);
     }
 
     @Override
@@ -84,6 +90,7 @@ public class HelperDB extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_TMPRODU);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_TMTIPOARCHIVO);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_TB_APP_GENERAR);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TMP_BARRIDO);
 
         onCreate(db);
     }

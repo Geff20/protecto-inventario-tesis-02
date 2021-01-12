@@ -86,8 +86,6 @@
                 tools:ignore="MissingConstraints"
                 android:clickable="true"
                 android:focusable="true" />
-
-
         </com.google.android.material.bottomappbar.BottomAppBar>
 
 
@@ -102,8 +100,6 @@
             app:fabSize="auto"
             app:layout_anchor="@id/bottomAppBar"
             app:tint="@color/colorIcons" />
-
-
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <LinearLayout
@@ -131,4 +127,5 @@
             android:text="Importando..."
             android:textColor="@color/colorWhite" />
     </LinearLayout>
+
 </RelativeLayout>

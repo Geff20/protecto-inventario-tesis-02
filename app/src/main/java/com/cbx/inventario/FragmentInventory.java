@@ -46,13 +46,14 @@ public class FragmentInventory extends Fragment {
 
     ArrayList<TmInventario> inventarioData = new ArrayList<>();
     TmInventario tmInventario;
+    List<Setting> settingList;
 
     Spinner spinnerAlmacen;
     MaterialButton btnAgregarNuevoAlmacen, btnCheckProducto, btnCancelarInventario, buttonAgregarInventario, buttonRemplazarInventario;
     TextView textViewCampoAuxiliar, textViewDescripcionProducto, txtTotalGeneralDescripcion;
     EditText editTextUbicacion, editTextCampoAuxiliar, editTextProduct, editTextCantidadProducto;
     CheckBox checkBoxUbic, checkBoxCampoAuxiliar, checkBoxActivoCantidad;
-    LinearLayout ly_campoAuxiliarContainer;
+    LinearLayout ly_campoAuxiliarContainer, li_textDescripcion, li_cantidadContainer;
     TextView txtCodProdUltimoRegistro, txtTotalProducto, txtTotalGeneral;
     List<Warehouse> spinnerData;
     SpinAlmacenAdapter mySpinAdapter;
@@ -129,6 +130,17 @@ public class FragmentInventory extends Fragment {
         txtTotalProducto = view.findViewById(R.id.txtTotalProducto);
         txtTotalGeneral = view.findViewById(R.id.txtTotalGeneral);
         txtTotalGeneralDescripcion = view.findViewById(R.id.txtTotalGeneralDescripcion);
+        //julio 14 11 2020
+        li_textDescripcion = view.findViewById(R.id.li_textDescripcion);
+        li_cantidadContainer = view.findViewById(R.id.li_cantidadContainer);
+
+        if(GlobalEstatic.settingList.get(8).getFlgEstado() == 1){
+            li_textDescripcion.setVisibility(View.GONE);
+            li_cantidadContainer.setVisibility(View.GONE);
+        }else{
+            li_textDescripcion.setVisibility(View.VISIBLE);
+            li_cantidadContainer.setVisibility(View.VISIBLE);
+        }
 
         txtCodProdUltimoRegistro.setText("");
         txtTotalProducto.setText("");
@@ -538,6 +550,7 @@ public class FragmentInventory extends Fragment {
 
             // Mostrar checbox si esta activo PERMITIR CODIGO REPETIDO
             if (settingList.get(1).getFlgEstado() == 1) {
+                checkBoxActivoCantidad.setChecked(true);
                 checkBoxActivoCantidad.setVisibility(View.VISIBLE);
             }
 
@@ -734,6 +747,38 @@ public class FragmentInventory extends Fragment {
                     }
 
 
+                }else if (settingList.get(7).getFlgEstado() == 1) { //cuando esta activado el "permitir codigos repetidos barrido"
+
+                    registroSiExisteData.clear();
+                    registroSiExisteData = dbTmInventario.getSiExisteUnRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+
+                    boolean registerResponse = createInventario(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, 1, numTerminal);
+                    if (registerResponse) {
+                        getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                    } else {
+                        Helpers.ToastErrorIcon(getContext(), "No se pudo registrar");
+                        mp3SoundError.start();
+                    }
+                    /*if (registroSiExisteData.size() > 0) {
+                        if (registroSiExisteData.get(0).getNvcCoProdu().equals(codigoProducto)) {
+                            TmInventarioDAO dbTmInventarioUpdate = new TmInventarioDAO(getContext()).openSQLite(true);
+                            dbTmInventarioUpdate.updateCantidadPorCodigoProducto(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, cantidadProducto);
+                            dbTmInventarioUpdate.closeSQLite();
+                            // SE ACTUALIZA CUANDO YA EXISTE EN BD
+                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                        }
+                    } else {
+                        //CUANDO NO EXISTE EN BD SE REGISTRA
+                        boolean registerResponse = createInventario(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto, cantidadProducto, numTerminal);
+                        if (registerResponse) {
+                            getUltimoRegistro(nombreAlmacen, ubicacionProducto, campoAuxiliar, codigoProducto);
+                        } else {
+                            Helpers.ToastErrorIcon(getContext(), "No se pudo registrar");
+                            mp3SoundError.start();
+                        }
+                    }*/
+
+
                 } else if (settingList.get(1).getFlgEstado() == 0) {
 
                     registroSiExisteData.clear();
@@ -761,6 +806,11 @@ public class FragmentInventory extends Fragment {
     private boolean createInventario(String almacen, String ubicacionProducto,
                                      String campoAuxiliar, String codigoProducto, int cantidadProducto, String numeroTerminal) {
         TmInventarioDAO dataDAO = new TmInventarioDAO(getContext()).openSQLite(true);
+
+        int estadoBarrido = 0;
+        if(GlobalEstatic.settingList.get(7).getFlgEstado() == 1){
+            estadoBarrido = 1;
+        }
         int resultCode = (int) dataDAO.createInventario(new TmInventario(
                 almacen.trim(),
                 ubicacionProducto.trim(),
@@ -768,7 +818,8 @@ public class FragmentInventory extends Fragment {
                 codigoProducto.trim(),
                 cantidadProducto,
                 numeroTerminal.trim(),
-                0
+                0,
+                estadoBarrido
         ));
         dataDAO.closeSQLite();
         return resultCode >= 1;

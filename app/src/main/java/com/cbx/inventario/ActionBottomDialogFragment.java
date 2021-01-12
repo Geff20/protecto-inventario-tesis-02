@@ -140,7 +140,7 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
     private void updateGlobalSetting(){
         SettingDAO dbTwo = new SettingDAO(getContext()).openSQLite(false);
         settingList = dbTwo.getSettingList();
-        if (settingList.size() == 7) {
+        if (settingList.size() == 9) {//antes: 7 julio 11 12 2020
             GlobalEstatic.settingList = dbTwo.getSettingList();
         }
     }
@@ -148,7 +148,7 @@ public class ActionBottomDialogFragment extends BottomSheetDialogFragment implem
     @SuppressLint("SetTextI18n")
     private void setButtomData()
     {
-        if (settingList.size() == 7) {
+        if (settingList.size() == 9) {//antes: 7 julio 11 12 2020
             if (settingList.get(0).getIntCabecera()==1){
                 radioConCabecera.setChecked(true);
                 radioSinCabecera.setChecked(false);

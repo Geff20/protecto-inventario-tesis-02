@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteStatement;
 
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Models.TmInventario;
 
@@ -48,6 +49,7 @@ public class TmInventarioDAO {
         content.put("intNuTermi", objE.getIntNuTermi());
         content.put("dttFeRegis", dateTime);
         content.put("intFlNuevo", objE.getIntFlNuevo());
+        content.put("intFlRepetido", objE.getEstadoRepetido());
         content.put("created_at", dateTime);
         content.put("updated_at", dateTime);
         return midb.insert(tableName, null, content);
@@ -55,7 +57,7 @@ public class TmInventarioDAO {
     }
 
     public boolean updateCantidadPorCodigoProducto(String nombreAlmacen, String ubicacionProducto, String campoAuxiliar, String codigoProducto, int cantidadProducto) {
-        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis=intNuRegis + " + cantidadProducto + ", updated_at='" + dateTime + "' WHERE nvcNoAlmac='" + nombreAlmacen + "' AND  nvcNoUbica='" + ubicacionProducto + "' AND nvcCoCampoAux='" + campoAuxiliar + "' AND nvcCoProdu='" + codigoProducto + "';");
+        midb.execSQL("UPDATE " + tableName + " SET  intNuRegis=intNuRegis + " + cantidadProducto + ", updated_at='" + dateTime + "' WHERE nvcNoAlmac='" + nombreAlmacen + "' AND  nvcNoUbica='" + ubicacionProducto + "' AND nvcCoCampoAux='" + campoAuxiliar + "' AND intFlRepetido='" + 0 +"' AND nvcCoProdu='" + codigoProducto + "';");
         midb.close();
         return true;
     }
@@ -83,6 +85,7 @@ public class TmInventarioDAO {
         }
         return bitValor;
     }
+
     public void deleteTmInventarioRegister(int id) {
         midb.execSQL("delete from tminventario where id=" + id);
 
@@ -92,6 +95,7 @@ public class TmInventarioDAO {
             midb.execSQL("delete from sqlite_sequence where name='" + tableName + "'");
         }
     }
+
     // julio jara fin
     public ArrayList<TmInventario> getInventarioList() {
         Cursor c = midb.rawQuery("select * from " + tableName + " ORDER BY id DESC", null);
@@ -209,7 +213,48 @@ public class TmInventarioDAO {
     }
 
     public List<TmInventario> getUltimoRegistro(String alamcen, String ubicacion, String campoAuxiliar, String codigoProducto) {
-        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND nvcCoProdu ='" + codigoProducto.trim() + "' ORDER BY id DESC LIMIT 1", null);
+        List<TmInventario> lista = new ArrayList<>();
+        if(GlobalEstatic.settingList.get(7).getFlgEstado() == 1){
+            Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND nvcCoProdu ='" + codigoProducto.trim() + "' ORDER BY id DESC LIMIT 1", null);
+            while (c.moveToNext()) {
+                lista.add(new TmInventario(
+                        c.getInt(0),
+                        c.getString(1),
+                        c.getString(2),
+                        c.getString(3),
+                        c.getString(4),
+                        c.getInt(5),
+                        c.getString(6),
+                        c.getString(7),
+                        c.getInt(8),
+                        c.getString(9),
+                        c.getString(10),
+                        c.getString(11)
+                ));
+            }
+            c.close();
+        }else {
+            Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND intFlRepetido ='" + 0 +"' AND nvcCoProdu ='" + codigoProducto.trim() + "' ORDER BY id DESC LIMIT 1", null);
+            while (c.moveToNext()) {
+                lista.add(new TmInventario(
+                        c.getInt(0),
+                        c.getString(1),
+                        c.getString(2),
+                        c.getString(3),
+                        c.getString(4),
+                        c.getInt(5),
+                        c.getString(6),
+                        c.getString(7),
+                        c.getInt(8),
+                        c.getString(9),
+                        c.getString(10),
+                        c.getString(11)
+                ));
+            }
+            c.close();
+
+        }
+        /*Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND nvcCoProdu ='" + codigoProducto.trim() + "' ORDER BY id DESC LIMIT 1", null);
         List<TmInventario> lista = new ArrayList<>();
         while (c.moveToNext()) {
             lista.add(new TmInventario(
@@ -227,7 +272,7 @@ public class TmInventarioDAO {
                     c.getString(11)
             ));
         }
-        c.close();
+        c.close();*/
         return lista;
     }
 
@@ -266,7 +311,7 @@ public class TmInventarioDAO {
     // para validar datos
 
     public List<TmInventario> getSiExisteUnRegistro(String alamcen, String ubicacion, String campoAuxiliar, String codigoProducto) {
-        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND nvcCoProdu='" + codigoProducto.trim() + "' ", null);
+        Cursor c = midb.rawQuery("select * from " + tableName + " WHERE  nvcNoAlmac='" + alamcen.trim() + "' AND nvcNoUbica='" + ubicacion.trim() + "' AND nvcCoCampoAux='" + campoAuxiliar.trim() + "' AND intFlRepetido='"+ 0 +"' AND nvcCoProdu='" + codigoProducto.trim() + "' ", null);
         List<TmInventario> lista = new ArrayList<>();
         while (c.moveToNext()) {
             lista.add(new TmInventario(

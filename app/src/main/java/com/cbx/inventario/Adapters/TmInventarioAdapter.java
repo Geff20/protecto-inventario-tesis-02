@@ -88,7 +88,7 @@ public class TmInventarioAdapter extends BaseAdapter {
             int btEliminado = tmInventarioDAO.bitEliminado();
 
             mHolder = (ViewHolder) convertView.getTag();
-            mHolder.mTextId.setText(tmInventario.get(position).getId());
+            mHolder.mTextId.setText(tmInventario.get(position).getId()+"");
             mHolder.mTextCodigo.setText(tmInventario.get(position).getNvcCoProdu());
             mHolder.mTextAlmacen.setText(tmInventario.get(position).getNvcNoAlmac());
             mHolder.mTextUbicacion.setText(tmInventario.get(position).getNvcNoUbica());

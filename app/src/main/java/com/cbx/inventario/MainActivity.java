@@ -24,6 +24,7 @@ import android.widget.Toast;
 
 import com.cbx.inventario.Config.app;
 import com.cbx.inventario.Encryptions.AESEncyption;
+import com.cbx.inventario.Estatic.GlobalEstatic;
 import com.cbx.inventario.Helpers.Auth;
 import com.cbx.inventario.Helpers.Helpers;
 import com.cbx.inventario.Helpers.SettingHelper;
@@ -48,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
     TextInputLayout txtPassword;
     TextView txtViewVersion, texviewLicencia;
-    Button btnIngresar;
+    Button btnIngresar, loginSalir;
     Button buttonCheckLicencia;
     String urlFile = String.valueOf(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)) + "/Tecflex Sac/Inventario/";
 
@@ -72,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
         texviewLicencia = findViewById(R.id.texviewLicencia);
         txtPassword = findViewById(R.id.loginPassword);
         btnIngresar = findViewById(R.id.loginBtn);
+        loginSalir = findViewById(R.id.loginSalir);
 
         txtViewVersion.setText("Versión " + app.VERSION_NAME);
 
@@ -101,7 +103,12 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-
+        loginSalir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBackPressed();
+            }
+        });
     }
 
     public void authUser(String password) {
@@ -115,6 +122,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        GlobalEstatic.activity=1;
         new MaterialAlertDialogBuilder(MainActivity.this, R.style.materialAlertCustom)
                 .setTitle("Cerrar aplicación")
                 .setMessage("¿Desea salir de la aplicación?")
@@ -122,7 +130,10 @@ public class MainActivity extends AppCompatActivity {
                 .setPositiveButton("Cerrar", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        MainActivity.this.finishAndRemoveTask();
+                        //MainActivity.this.finishAndRemoveTask();
+                        Intent intent = new Intent(MainActivity.this, LoginExitActivity.class);
+                        startActivity(intent);
+                        finish();
                     }
                 }).show();
     }
